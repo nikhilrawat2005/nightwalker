@@ -1,68 +1,39 @@
-# NIGHTWALKER // ARCHIVE & MANIFESTO
-> **"This is not a portfolio. This is my soul thrown against a cold wall at 3 AM."**
+# Nikhil Rawat // 3D Systems, Ventures & Photography Portfolio
 
-An immersive personal creative portfolio, art archive, and digital literary space by **Nightwalker** (Nikhil Rawat). Built with raw street-art energy, authentic Devanagari & Hindi literature, vintage polaroids, and turn-by-turn reading spreads.
+An editorial dark-and-cream 3D interactive portfolio built with **React 19 + TypeScript + Vite 6 + Tailwind CSS v4 + Three.js (`@react-three/fiber` & `@react-three/drei`) + GSAP ScrollTrigger + Lenis Smooth Scroll**.
 
 ---
 
-## ⚡ Architecture & Structure
+## Architecture & Chapters
 
-```
-nightwalker/
-├── index.html          # Street Alley Hero, Kinetic Manifesto, Portals & Mismatched Cutout Stream
-├── poetry.html         # 99 Original Verses on Alternating Black Slates & Paper Chits
-├── novel.html          # The Novel: "The Skills I Don’t Use Anymore" (Index Board + 100-150 words/page reader)
-├── blog.html           # The Blog Place: Directory Grid + Turn-by-Turn StoryGram Reader with Photos
-├── photos.html         # Light Table: 27 Curated Polaroids, Film Strips & Marker Reflections
-│
-├── css/
-│   └── street.css      # Single Unified Design System (Midnight Wall palette, Bungee & Marker fonts)
-│
-├── js/
-│   ├── street.js           # Street engine: Light Table, Bookshop reader, Lightbox modal, SW registration
-│   ├── poems.js            # 99 Original Hindi/Hinglish poems & verses
-│   ├── chapters.js         # Novel data for "The Skills I Don’t Use Anymore"
-│   ├── novels_data.js      # Dedicated novel library definition
-│   ├── novel_content.js    # Chapter content bridge
-│   ├── posts.js            # Personal blog stories & photo slides ("म्यूर पहाड़")
-│   └── photos.js           # 27 Curated photo gallery items & marker captions
-│
-├── assets/
-│   └── photos/         # Original high-res photographs from Uttarakhand & Delhi
-├── icons/              # Favicons and web app icons
-├── manifest.webmanifest# Progressive Web App manifest
-├── sw.js               # Service Worker: Stale-While-Revalidate for instant page transitions & offline reading
-└── offline.html        # Fallback offline display
+```mermaid
+flowchart TB
+    STAGE["CinemaStage3D (Persistent WebGL Backdrop)\nScroll-reactive Three.js wireframe mountain ridges + metallic monoliths + orbital rings"]
+    HERO["00 // PrologueHero\nStacked Syne display typography + Himalayan Peak interactive 3D arch portrait + 8-artifact Orbit Stage"]
+    ABOUT["01 // AboutChapter\nAsymmetric curved arch studio portrait + editorial serif-sans manifesto"]
+    WORK["02 // WorkChapter\nScroll-drawn vermilion SVG spline + alternating showcases:\nBoB AI OS · Find Me · Bloom · Pookie Wishes · Yagya Foods · The Falcon Tour · Abracore Global\n+ Interactive BobTelemetryStage UI"]
+    SKILLS["03 // SkillsChapter\nExpandable engineering capability accordion & ABESEC CSE profile"]
+    LENS["04-05 // LensChapter\nInverted cream certification ledger + Interactive 3D Spatial Photo Exhibition + Hyperframes Film Reel"]
+    CONTACT["06 // ContactFooterChapter\nRising cream circular dome canvas + Print-ready ATS Resume Spec modal"]
+
+    STAGE -.-> HERO --> ABOUT --> WORK --> SKILLS --> LENS --> CONTACT
 ```
 
 ---
 
-## 🎨 Creative Philosophy & Design Rules
+## Highlights
 
-- **Midnight Wall Palette**: Concrete `#0E0F10`, Old Paper `#F4ECD8`, Acid Yellow `#D7FF1F`, Signal Red `#FF2D2D`, Ink `#0A0A0A`.
-- **Loud Typography**: `Bungee` for loud street display, `Permanent Marker` for tags, `Yatra One` & `Rozha One` for Devanagari Hindi, `Space Mono` for labels, and `Caveat` for handwritten markers.
-- **Strict Content Separation**:
-  - **The Novel** is strictly reserved for *The Skills I Don’t Use Anymore* (Chapters 0 & 1).
-  - **The Blog Place** hosts *म्यूर पहाड़* and all future essays/travel memoirs with integrated photo reels.
-- **Turn-by-Turn Reading Mode**: Long vertical scrolling has been replaced with authentic book spreads and keyboard navigation (`←` `→` arrow keys).
-- **No Fillers**: No generic stock photos, no corporate copy, and no fake upcoming tags.
+- **Interactive Three.js 3D Stages:** Above-the-fold draggable 8-artifact 3D ring (`HeroCanvas3D.tsx`), curved 3D museum exhibition (`PhotoCarousel3D.tsx`), cursor-tracked 3D card tilt (`PerspectiveCard3D.tsx`), and scroll-driven 3D terrain backdrop (`CinemaStage3D.tsx`), all capped at `dpr={[1, 1.5]}` with `WebGLErrorBoundary`, `IntersectionObserver` idle pausing, and `prefers-reduced-motion` fallbacks.
+- **Kinetic Scroll Choreography:** Lenis (`autoRaf: false`) synchronized to `gsap.ticker`, powering the scroll-drawn SVG spline in `WorkChapter.tsx` and horizontal desktop Light Table strip in `LensChapter.tsx`.
+- **Authentic Media Showcase:** Embedded live captures and `.mp4` reels across **BoB**, **Find Me**, **Bloom**, **Pookie Wishes**, **Yagya Foods**, **The Falcon Tour**, and **Abracore Global Pvt. Ltd.**
+- **Print-Ready ATS Resume Spec:** Instant 1-page printable resume modal (`ResumeSpecModal.tsx`).
 
 ---
 
-## 🚀 Running Locally
+## Local Development & Build
 
-You can serve the project using any static file server:
-
-```powershell
-# Using Python
-python -m http.server 8000
-
-# Using Node / npx
-npx serve .
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # tsc -b && vite build -> dist/
 ```
-
-Then visit `http://localhost:8000` in your browser.
-
----
-
-© Nightwalker Archive. Sprayed and coded at 3 AM.

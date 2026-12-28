@@ -1,3 +1,14 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & Build
+node_modules/
+dist/
+*.tsbuildinfo
+.taste-audit/
+
 # Large archives
 assets/photos.zip
 
