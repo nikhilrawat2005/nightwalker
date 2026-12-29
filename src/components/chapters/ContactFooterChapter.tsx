@@ -68,11 +68,11 @@ export function ContactFooterChapter() {
               <PerspectiveCard3D intensity={8}>
                 <div className="relative aspect-[4/5] max-w-sm mx-auto rounded overflow-hidden border border-[#242219]/10 bg-[#131210] shadow-md">
                   <img
-                    src="./assets/media/nikhil-footer-horizon.jpg"
-                    alt="Nikhil Rawat overlooking Himalayan sunrise peaks"
+                    src="./assets/media/nikhil-footer-bg.jpg"
+                    alt="Nikhil Rawat monochrome portrait"
                     width={780}
                     height={1040}
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover object-center grayscale"
                   />
                 </div>
               </PerspectiveCard3D>
@@ -103,8 +103,8 @@ export function ContactFooterChapter() {
       {/* Full-Bleed Atmospheric Footer with Aurora Flow */}
       <footer className="relative bg-[#0C0B09] text-[#EDEADF] overflow-hidden min-h-[520px] sm:min-h-[600px] flex flex-col justify-between px-4 sm:px-6 pt-20 pb-10">
         <img
-          src="./assets/media/nikhil-footer-bg.jpg"
-          alt="Nikhil Rawat atmospheric footer photograph"
+          src="./assets/media/nikhil-footer-horizon.jpg"
+          alt="Nikhil Rawat overlooking Himalayan sunrise peaks"
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-70"
         />
