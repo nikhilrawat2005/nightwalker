@@ -6,10 +6,9 @@ import { SHOWCASE_ARTIFACTS_3D } from '../../data/portfolio';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Scroll-driven connected train + center circle orbit:
- * Cards flow like one continuous spaced line from the right edge,
- * loop smoothly in a tight non-overlapping circle around "That's not all I have done.",
- * and glide out smoothly to the left edge.
+ * Scroll-driven diagonal train + 1.5-circle (3π) center orbit:
+ * Cards enter diagonally from bottom-right, complete 1.5 smooth circles
+ * around "That's not all I have done.", and exit cleanly toward top-left.
  */
 export function ProjectOrbitShowcase() {
   const projects = SHOWCASE_ARTIFACTS_3D.filter((item) => item.id !== 'portrait');
@@ -27,7 +26,7 @@ export function ProjectOrbitShowcase() {
 
       cardsRef.current.forEach((el) => {
         if (!el) return;
-        gsap.set(el, { x: 900, y: 0, scale: 0.72, opacity: 0, rotateY: -22 });
+        gsap.set(el, { x: 900, y: 220, scale: 0.72, opacity: 0, rotateY: -22 });
       });
 
       if (centerLineRef.current) {
@@ -37,21 +36,22 @@ export function ProjectOrbitShowcase() {
       ScrollTrigger.create({
         trigger: stage,
         start: 'top top+=36',
-        end: '+=2600',
+        end: '+=3000',
         pin: true,
-        scrub: 1.1,
+        scrub: 1.15,
         anticipatePin: 1,
         onUpdate: (self) => {
           const p = self.progress; // 0 -> 1
           const vw = window.innerWidth;
           const vh = window.innerHeight;
-          const radiusX = Math.min(vw * 0.34, 400);
-          const radiusY = Math.min(vh * 0.27, 200);
+          const radiusX = Math.min(vw * 0.33, 390);
+          const radiusY = Math.min(vh * 0.25, 185);
           const edgeX = vw * 0.66;
+          const diagSlope = 0.24; // positive x -> lower (bottom-right), negative x -> higher (top-left)
 
-          // Center line appears as the train enters the orbit and stays visible
+          // Center line appears as cards enter the orbit and remains visible
           if (centerLineRef.current) {
-            const lineAlpha = gsap.utils.clamp(0, 1, (p - 0.08) / 0.14);
+            const lineAlpha = gsap.utils.clamp(0, 1, (p - 0.07) / 0.13);
             gsap.set(centerLineRef.current, {
               opacity: lineAlpha,
               scale: 0.92 + lineAlpha * 0.08,
@@ -59,9 +59,8 @@ export function ProjectOrbitShowcase() {
             });
           }
 
-          // Tightly connected train spacing (~52 deg apart on orbit, zero overlap)
-          const staggerStep = 0.06;
-          const cardSpan = 1 - staggerStep * Math.max(1, count - 1); // 0.64 for 7 cards
+          const staggerStep = 0.056;
+          const cardSpan = 1 - staggerStep * Math.max(1, count - 1); // ~0.664 for 7 cards
 
           cardsRef.current.forEach((el, idx) => {
             if (!el) return;
@@ -69,7 +68,8 @@ export function ProjectOrbitShowcase() {
             const t = gsap.utils.clamp(0, 1, (p - startAt) / cardSpan);
 
             if (t <= 0.004 || t >= 0.996) {
-              gsap.set(el, { opacity: 0, x: t < 0.5 ? edgeX : -edgeX });
+              const ex = t < 0.5 ? edgeX : -edgeX;
+              gsap.set(el, { opacity: 0, x: ex, y: ex * diagSlope });
               return;
             }
 
@@ -77,39 +77,41 @@ export function ProjectOrbitShowcase() {
             let y = 0;
             let scale = 0.86;
             let rotateY = 0;
-            let rotateZ = 0;
+            let rotateZ = -6;
             let opacity = 1;
             let zIndex = 10;
 
-            if (t < 0.18) {
-              // Phase 1: Smooth train entry from right edge into orbit tangent (radiusX, 0)
-              const k = t / 0.18;
+            if (t < 0.16) {
+              // Phase 1: Diagonal train entry from bottom-right -> (radiusX, radiusX * diagSlope)
+              const k = t / 0.16;
               const smoothK = k * k * (3 - 2 * k);
               x = gsap.utils.interpolate(edgeX, radiusX, smoothK);
-              y = gsap.utils.interpolate(24, 0, smoothK);
-              scale = gsap.utils.interpolate(0.74, 0.86, smoothK);
+              y = x * diagSlope;
+              scale = gsap.utils.interpolate(0.74, 0.88, smoothK);
               rotateY = gsap.utils.interpolate(-22, -10, smoothK);
+              rotateZ = -6;
               opacity = gsap.utils.clamp(0, 1, k * 2.5);
               zIndex = 15;
-            } else if (t <= 0.82) {
-              // Phase 2: Smooth 360-degree circular orbit around center sentence
-              const k = (t - 0.18) / 0.64; // 0 -> 1
-              const angle = k * Math.PI * 2;
+            } else if (t <= 0.84) {
+              // Phase 2: 1.5 circles (3π) around the center sentence on a diagonal plane
+              const k = (t - 0.16) / 0.68; // 0 -> 1
+              const angle = k * Math.PI * 3; // 0 -> 3π (starts right, ends left)
               x = Math.cos(angle) * radiusX;
-              y = Math.sin(angle) * radiusY;
+              y = Math.sin(angle) * radiusY + x * diagSlope;
               const depth = Math.sin(angle);
-              scale = 0.86 + depth * 0.12;
+              scale = 0.88 + depth * 0.12;
               rotateY = -Math.sin(angle) * 18;
-              rotateZ = Math.cos(angle) * 3.5;
+              rotateZ = -6 + Math.cos(angle) * 4;
               zIndex = Math.round(20 + depth * 12);
             } else {
-              // Phase 3: Smooth train exit from (radiusX, 0) to left edge
-              const k = (t - 0.82) / 0.18;
+              // Phase 3: Diagonal train exit from (-radiusX, -radiusX * diagSlope) -> top-left
+              const k = (t - 0.84) / 0.16;
               const smoothK = k * k * (3 - 2 * k);
-              x = gsap.utils.interpolate(radiusX, -edgeX, smoothK);
-              y = gsap.utils.interpolate(0, -24, smoothK);
-              scale = gsap.utils.interpolate(0.86, 0.72, smoothK);
-              rotateY = gsap.utils.interpolate(-10, 24, smoothK);
+              x = gsap.utils.interpolate(-radiusX, -edgeX, smoothK);
+              y = x * diagSlope;
+              scale = gsap.utils.interpolate(0.88, 0.72, smoothK);
+              rotateY = gsap.utils.interpolate(10, 24, smoothK);
+              rotateZ = -6;
               opacity = gsap.utils.clamp(0, 1, (1 - k) * 2.5);
               zIndex = 15;
             }
@@ -161,7 +163,7 @@ export function ProjectOrbitShowcase() {
         </h3>
       </div>
 
-      {/* Connected Orbiting Train Cards */}
+      {/* Connected Diagonal Orbiting Train Cards */}
       {projects.map((item, idx) => (
         <div
           key={item.id}
