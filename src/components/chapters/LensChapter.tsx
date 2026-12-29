@@ -192,7 +192,7 @@ export function LensChapter() {
       {/* Full-Viewport Natural-Shape Pinboard (Zero Text, Natural Colors, Tight Gaps) */}
       <div className="max-w-[96rem] mx-auto px-3 sm:px-5">
         <div className="relative rounded-2xl border border-[#242219] bg-[#0C0B09] p-3 sm:p-5 shadow-2xl overflow-hidden">
-          <div className="columns-3 sm:columns-5 lg:columns-7 xl:columns-9 gap-2 sm:gap-2.5 space-y-2 sm:space-y-2.5">
+          <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-7 gap-2 sm:gap-2.5 items-center">
             {PINBOARD_PHOTOS.map((src, idx) => {
               const rot = PINBOARD_TILTS[idx % PINBOARD_TILTS.length];
               return (
@@ -209,9 +209,9 @@ export function LensChapter() {
                     type: 'spring',
                     stiffness: 240,
                     damping: 22,
-                    delay: (idx % 6) * 0.02,
+                    delay: (idx % 7) * 0.02,
                   }}
-                  className="cursor-pointer relative block w-full break-inside-avoid p-1 bg-[#EDEADF] shadow-[0_10px_24px_rgba(0,0,0,0.8)] rounded-[2px]"
+                  className="cursor-pointer relative block w-full p-1 bg-[#EDEADF] shadow-[0_10px_24px_rgba(0,0,0,0.8)] rounded-[2px]"
                 >
                   <span
                     aria-hidden="true"
