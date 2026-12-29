@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import {
   ArrowUpRight,
   Briefcase,
-  Camera,
   Cloud,
   Database,
   ExternalLink,
@@ -14,13 +13,10 @@ import {
   X,
 } from 'lucide-react';
 import {
-  FEATURED_PHOTOS,
   HONORS_LEDGER,
-  loadScriptGlobal,
   PINBOARD_PHOTOS,
   PROFILE,
   type HonorItem,
-  type PhotoCapture,
 } from '../../data/portfolio';
 
 function HonorIcon({ icon }: { icon: HonorItem['icon'] }) {
@@ -43,41 +39,35 @@ function HonorIcon({ icon }: { icon: HonorItem['icon'] }) {
   }
 }
 
-// Subtle organic pinboard tilts without forcing uniform aspect ratios
-const PINBOARD_TILTS = [-2.6, 2.1, -1.7, 2.8, -2.2, 1.8, -3.0, 2.4];
+// Deterministic organic scatter on a 7x5 table grid so all 35 photos fit in one screen
+// with realistic overlaps and no adjacent B&W or Mountain clusters
+function getScatteredSpot(idx: number) {
+  const col = idx % 7;
+  const row = Math.floor(idx / 7);
+  const hashA = Math.sin(idx * 12.9898) * 43758.5453;
+  const hashB = Math.sin(idx * 78.233) * 43758.5453;
+  const hashC = Math.sin(idx * 39.425) * 43758.5453;
+  const r1 = hashA - Math.floor(hashA);
+  const r2 = hashB - Math.floor(hashB);
+  const r3 = hashC - Math.floor(hashC);
+
+  const leftPct = 3 + col * 13.2 + (r1 - 0.5) * 4.8;
+  const topPct = 4 + row * 16.5 + (r2 - 0.5) * 6.5;
+  const rot = (r3 - 0.5) * 26; // -13deg to +13deg
+  const zIndex = 5 + ((idx * 7) % 15);
+
+  return { leftPct, topPct, rot, zIndex };
+}
 
 export function LensChapter() {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
-  const [allPhotosOpen, setAllPhotosOpen] = useState(false);
-  const [allPhotos, setAllPhotos] = useState<PhotoCapture[]>(FEATURED_PHOTOS);
-
-  const handleOpenAllPhotos = async () => {
-    setAllPhotosOpen(true);
-    const loaded = await loadScriptGlobal<{
-      items?: Array<{ img: string; title: string; place?: string; date?: string; caption?: string; alt?: string; bw?: boolean }>;
-    }>('./js/photos.js', 'GALLERY');
-    if (loaded?.items?.length) {
-      setAllPhotos(
-        loaded.items.map((item, idx) => ({
-          id: `full_${idx}`,
-          src: item.img.startsWith('./') ? item.img : `./${item.img}`,
-          title: item.title,
-          place: item.place || 'Archive',
-          date: item.date,
-          caption: item.caption || '',
-          alt: item.alt || item.title,
-          bw: item.bw,
-        }))
-      );
-    }
-  };
 
   return (
     <section
       id="act-lens"
       className="relative py-16 lg:py-24 bg-[#0C0B09] border-t border-[#1C1B14] overflow-x-clip"
     >
-      {/* Part 1: Compact Certificates & Achievements with Icons */}
+      {/* Part 1: Compact Certificates & Achievements with Wishwa-style horizontal sweep */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
@@ -104,7 +94,6 @@ export function LensChapter() {
               transition={{ duration: 0.4, delay: idx * 0.03 }}
               className="group relative overflow-hidden cursor-pointer px-3 sm:px-5 py-4 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-5 items-center bg-[#0C0B09]"
             >
-              {/* Wishwa-style horizontal scale-x inverted cream sweep overlay */}
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-[#EDEADF] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-0"
@@ -152,12 +141,12 @@ export function LensChapter() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="max-w-7xl mx-auto px-4 sm:px-6 mb-10"
+        className="max-w-7xl mx-auto px-4 sm:px-6 mb-8"
       >
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#E8521A]/50 to-transparent mb-12" />
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#E8521A]/50 to-transparent mb-10" />
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2 max-w-2xl">
             <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#E8521A]">
               // 05 // PHOTOGRAPHY
             </span>
@@ -167,67 +156,62 @@ export function LensChapter() {
             </h3>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={handleOpenAllPhotos}
-              className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E8521A] text-[#0C0B09] font-bold text-xs hover:bg-[#ff6d38] transition-colors"
-            >
-              <Camera className="w-3.5 h-3.5" />
-              <span>Open Full Light Table</span>
-            </button>
-            <a
-              href={PROFILE.links.instaPhoto}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#242219] text-xs font-mono-tech text-[#EDEADF] hover:border-[#E8521A] transition-colors"
-            >
-              <span>@nikhil_through_lens</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
+          <a
+            href={PROFILE.links.instaPhoto}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#242219] text-xs font-mono-tech text-[#EDEADF] hover:border-[#E8521A] transition-colors self-start md:self-auto"
+          >
+            <span>@nikhil_through_lens</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
         </div>
       </motion.div>
 
-      {/* Full-Viewport Natural-Shape Pinboard (Zero Text, Natural Colors, Tight Gaps) */}
-      <div className="max-w-[96rem] mx-auto px-3 sm:px-5">
-        <div className="relative rounded-2xl border border-[#242219] bg-[#0C0B09] p-3 sm:p-5 shadow-2xl overflow-hidden">
-          <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-7 gap-2 sm:gap-2.5 items-center">
-            {PINBOARD_PHOTOS.map((src, idx) => {
-              const rot = PINBOARD_TILTS[idx % PINBOARD_TILTS.length];
-              return (
-                <motion.button
-                  key={`${src}_${idx}`}
-                  type="button"
-                  onClick={() => setLightboxSrc(src)}
-                  aria-label={`View pinned photograph ${idx + 1}`}
-                  initial={{ opacity: 0, scale: 0.9, rotate: rot * 1.4 }}
-                  whileInView={{ opacity: 1, scale: 1, rotate: rot }}
-                  whileHover={{ scale: 1.08, rotate: 0, zIndex: 30 }}
-                  viewport={{ once: true, margin: '-20px' }}
-                  transition={{
-                    type: 'spring',
-                    stiffness: 240,
-                    damping: 22,
-                    delay: (idx % 7) * 0.02,
-                  }}
-                  className="cursor-pointer relative block w-full p-1 bg-[#EDEADF] shadow-[0_10px_24px_rgba(0,0,0,0.8)] rounded-[2px]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#E8521A] border border-[#EDEADF]/80 shadow"
-                  />
-                  <img
-                    src={src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-auto block"
-                  />
-                </motion.button>
-              );
-            })}
-          </div>
+      {/* Single-Screen Randomly Dropped Table Scatter (All 35 Photos Visible in One Viewport) */}
+      <div className="max-w-[96rem] mx-auto px-3 sm:px-6">
+        <div
+          className="relative h-[68dvh] min-h-[480px] max-h-[720px] w-full rounded-2xl border border-[#242219] bg-[#080706] shadow-2xl overflow-hidden"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 50% 45%, rgba(232, 82, 26, 0.06), transparent 65%)',
+          }}
+        >
+          {PINBOARD_PHOTOS.map((src, idx) => {
+            const spot = getScatteredSpot(idx);
+            return (
+              <motion.button
+                key={`${src}_${idx}`}
+                type="button"
+                onClick={() => setLightboxSrc(src)}
+                aria-label={`View photograph ${idx + 1}`}
+                initial={{ opacity: 0, scale: 0.75, y: -30, rotate: spot.rot * 1.6 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0, rotate: spot.rot }}
+                whileHover={{ scale: 1.18, rotate: 0, zIndex: 80 }}
+                viewport={{ once: true, margin: '-20px' }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 240,
+                  damping: 20,
+                  delay: (idx % 10) * 0.025,
+                }}
+                style={{
+                  left: `${spot.leftPct}%`,
+                  top: `${spot.topPct}%`,
+                  zIndex: spot.zIndex,
+                }}
+                className="cursor-pointer absolute w-[22vw] sm:w-[14vw] lg:w-[10.5vw] max-w-[165px] p-1 bg-[#EDEADF] shadow-[0_14px_30px_rgba(0,0,0,0.85)] rounded-[2px] will-change-transform"
+              >
+                <img
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto block"
+                />
+              </motion.button>
+            );
+          })}
         </div>
       </div>
 
@@ -261,62 +245,6 @@ export function LensChapter() {
                 height={900}
                 className="max-h-[75dvh] w-auto object-contain"
               />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Full Light Table Drawer */}
-      {allPhotosOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 bg-[#0C0B09]/95 backdrop-blur-md overflow-y-auto p-4 sm:p-8"
-        >
-          <div className="max-w-6xl mx-auto space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#242219] pb-4">
-              <div>
-                <span className="font-mono-tech text-xs text-[#E8521A]">COMPLETE LIGHT TABLE</span>
-                <h3 className="font-display font-bold text-2xl text-[#EDEADF]">
-                  All Curated Photographs ({allPhotos.length})
-                </h3>
-              </div>
-              <div className="flex items-center gap-2">
-                <a
-                  href="./photos.html"
-                  className="cursor-pointer px-3.5 py-2 rounded-lg border border-[#242219] font-mono-tech text-xs text-[#E8521A]"
-                >
-                  Open Classic Light Table
-                </a>
-                <button
-                  type="button"
-                  aria-label="Close light table"
-                  onClick={() => setAllPhotosOpen(false)}
-                  className="cursor-pointer min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg border border-[#242219] text-[#EDEADF]"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {allPhotos.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => {
-                    setAllPhotosOpen(false);
-                    setLightboxSrc(p.src);
-                  }}
-                  className="cursor-pointer text-left cinema-panel rounded-xl p-3 space-y-2 hover:border-[#E8521A]/55"
-                >
-                  <div className="aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#0C0B09]">
-                    <img src={p.src} alt={p.alt} width={800} height={600} decoding="async" className="w-full h-full object-cover" />
-                  </div>
-                  <p className="font-display font-semibold text-sm text-[#EDEADF]">{p.title}</p>
-                  <p className="text-xs text-[#9A9182] line-clamp-2">{p.caption}</p>
-                </button>
-              ))}
             </div>
           </div>
         </div>
