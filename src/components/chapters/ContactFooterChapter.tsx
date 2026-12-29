@@ -163,7 +163,7 @@ export function ContactFooterChapter() {
               NIKHIL RAWAT
             </p>
             <p className="font-mono-tech text-xs tracking-[0.24em] text-[#EDEADF]/80 uppercase drop-shadow">
-              || INDIRAPURAM, GHAZIABAD · ABESEC · RANIKHET ||
+              || RANIKHET, UTTARAKHAND ||
             </p>
           </div>
 
