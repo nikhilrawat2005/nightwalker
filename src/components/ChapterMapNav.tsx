@@ -46,7 +46,7 @@ export function ChapterMapNav({
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 h-14 border-b border-[#242219] bg-[#0C0B09]/85 backdrop-blur-md">
+      <header className="fixed top-0 inset-x-0 z-50 h-14 border-b border-[#2C1824] bg-[#080709]/85 backdrop-blur-md">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
           <nav aria-label="Primary chapters" className="hidden lg:flex items-center gap-5">
             {CHAPTER_MARKS.slice(1).map((mark) => {
@@ -57,7 +57,7 @@ export function ChapterMapNav({
                   type="button"
                   onClick={() => handleJump(mark.id)}
                   className={`cursor-pointer font-mono-tech text-[11px] uppercase tracking-[0.18em] transition-colors whitespace-nowrap py-2 ${
-                    isActive ? 'text-[#E8521A] font-semibold' : 'text-[#9A9182] hover:text-[#EDEADF]'
+                    isActive ? 'text-[#C8E61E] font-semibold' : 'text-[#A69FA4] hover:text-[#F4F3EE]'
                   }`}
                 >
                   <SplitHoverText text={mark.label} />
@@ -74,10 +74,10 @@ export function ChapterMapNav({
             }}
             className="cursor-pointer flex items-center gap-2.5 group shrink-0 lg:mx-auto"
           >
-            <span className="w-7 h-7 rounded bg-[#E8521A] text-[#0C0B09] font-display font-extrabold text-xs flex items-center justify-center tracking-tight">
+            <span className="w-7 h-7 rounded bg-[#C8E61E] text-[#080709] font-display font-extrabold text-xs flex items-center justify-center tracking-tight">
               NR
             </span>
-            <span className="font-display font-extrabold text-sm tracking-[0.12em] text-[#EDEADF] group-hover:text-[#E8521A] transition-colors uppercase whitespace-nowrap">
+            <span className="font-display font-extrabold text-sm tracking-[0.12em] text-[#F4F3EE] group-hover:text-[#C8E61E] transition-colors uppercase whitespace-nowrap">
               NIKHIL RAWAT
             </span>
           </a>
@@ -86,9 +86,9 @@ export function ChapterMapNav({
             <button
               type="button"
               onClick={onOpenResume}
-              className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#E8521A]/45 bg-[#E8521A]/10 text-[#EDEADF] hover:bg-[#E8521A] hover:text-[#0C0B09] font-mono-tech text-[11px] uppercase tracking-wider font-medium transition-colors whitespace-nowrap"
+              className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#C8E61E]/45 bg-[#C8E61E]/10 text-[#F4F3EE] hover:bg-[#C8E61E] hover:text-[#080709] font-mono-tech text-[11px] uppercase tracking-wider font-medium transition-colors whitespace-nowrap"
             >
-              <FileText className="w-3.5 h-3.5 text-[#E8521A] group-hover:text-current" />
+              <FileText className="w-3.5 h-3.5 text-[#C8E61E] group-hover:text-current" />
               <span>Resume PDF</span>
             </button>
 
@@ -96,7 +96,7 @@ export function ChapterMapNav({
               type="button"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden cursor-pointer p-2.5 rounded-lg border border-[#242219] text-[#EDEADF] hover:border-[#E8521A]"
+              className="lg:hidden cursor-pointer p-2.5 rounded-lg border border-[#2C1824] text-[#F4F3EE] hover:border-[#C8E61E]"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -104,19 +104,19 @@ export function ChapterMapNav({
         </div>
 
         {mobileOpen && (
-          <div className="lg:hidden bg-[#0C0B09]/95 backdrop-blur-lg border-b border-[#242219] px-4 py-4 space-y-2">
+          <div className="lg:hidden bg-[#080709]/95 backdrop-blur-lg border-b border-[#2C1824] px-4 py-4 space-y-2">
             {CHAPTER_MARKS.map((mark) => (
               <button
                 key={mark.id}
                 type="button"
                 onClick={() => handleJump(mark.id)}
-                className="w-full cursor-pointer flex items-center justify-between px-3 py-3 rounded-lg bg-[#131210] border border-[#242219] text-left font-mono-tech text-xs text-[#EDEADF] uppercase tracking-wider"
+                className="w-full cursor-pointer flex items-center justify-between px-3 py-3 rounded-lg bg-[#110C10] border border-[#2C1824] text-left font-mono-tech text-xs text-[#F4F3EE] uppercase tracking-wider"
               >
                 <span>
-                  <span className="text-[#E8521A] mr-2">// {mark.code}</span>
+                  <span className="text-[#C8E61E] mr-2">// {mark.code}</span>
                   {mark.label}
                 </span>
-                <span className="text-[#9A9182]">Jump</span>
+                <span className="text-[#A69FA4]">Jump</span>
               </button>
             ))}
           </div>
@@ -141,14 +141,14 @@ export function ChapterMapNav({
             >
               <span
                 className={`font-mono-tech text-[9px] uppercase tracking-widest transition-opacity ${
-                  active ? 'opacity-100 text-[#E8521A]' : 'opacity-0 group-hover:opacity-80 text-[#9A9182]'
+                  active ? 'opacity-100 text-[#C8E61E]' : 'opacity-0 group-hover:opacity-80 text-[#A69FA4]'
                 }`}
               >
                 {mark.label}
               </span>
               <span
                 className={`block rounded-full transition-all duration-300 ${
-                  active ? 'w-1 h-7 bg-[#E8521A]' : 'w-0.5 h-5 bg-[#242219] group-hover:bg-[#9A9182]'
+                  active ? 'w-1 h-7 bg-[#C8E61E]' : 'w-0.5 h-5 bg-[#2C1824] group-hover:bg-[#A69FA4]'
                 }`}
               />
             </button>

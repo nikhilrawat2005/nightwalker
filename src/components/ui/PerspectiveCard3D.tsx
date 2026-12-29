@@ -64,7 +64,7 @@ export function PerspectiveCard3D({
           className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
           style={{
             opacity: tilt.hovered ? 0.55 : 0,
-            background: `radial-gradient(circle 280px at ${tilt.gx}% ${tilt.gy}%, rgba(232, 82, 26, 0.16), transparent 72%)`,
+            background: `radial-gradient(circle 280px at ${tilt.gx}% ${tilt.gy}%, rgba(94, 26, 62, 0.16), transparent 72%)`,
           }}
         />
       )}

@@ -49,12 +49,12 @@ export function EditorialCursor() {
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-50 hidden lg:block">
       <div
         ref={ringRef}
-        className="w-7 h-7 rounded-full border border-[#E8521A]/75 transition-opacity duration-200 will-change-transform"
+        className="w-8 h-8 rounded-full border border-[#C8E61E]/80 shadow-[0_0_16px_rgba(94,26,62,0.55)] transition-opacity duration-200 will-change-transform"
         style={{ transform: 'translate3d(-100px, -100px, 0)' }}
       />
       <div
         ref={dotRef}
-        className="w-1.5 h-1.5 rounded-full bg-[#E8521A] fixed top-0 left-0 will-change-transform"
+        className="w-1.5 h-1.5 rounded-full bg-[#C8E61E] fixed top-0 left-0 will-change-transform"
         style={{ transform: 'translate3d(-100px, -100px, 0)' }}
       />
     </div>

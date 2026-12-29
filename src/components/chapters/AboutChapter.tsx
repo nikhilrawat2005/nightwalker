@@ -7,7 +7,7 @@ export function AboutChapter({ onOpenResume }: { onOpenResume: () => void }) {
   return (
     <section
       id="act-about"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 bg-[#0C0B09] border-t border-[#1C1B14]"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 bg-[#080709] border-t border-[#1F121A]"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         {/* Left Editorial Column matching wishwa.site About composition */}
@@ -19,12 +19,12 @@ export function AboutChapter({ onOpenResume }: { onOpenResume: () => void }) {
           className="md:col-span-1 lg:col-span-6 space-y-8"
         >
           <div className="space-y-4">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#9A9182]">
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#A69FA4]">
               // 01 // ABOUT
             </span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#EDEADF] leading-[1.1] tracking-tight">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#F4F3EE] leading-[1.1] tracking-tight">
               As a{' '}
-              <span className="font-editorial italic font-normal text-[#E8521A]">
+              <span className="font-editorial italic font-normal text-[#C8E61E]">
                 systems builder
               </span>
               , I craft distributed web worlds, blending AI precision and{' '}
@@ -33,8 +33,8 @@ export function AboutChapter({ onOpenResume }: { onOpenResume: () => void }) {
           </div>
 
           <div className="flex items-start gap-6 pt-2">
-            <span className="font-mono-tech text-xs text-[#4A4840] pt-1">(20)</span>
-            <div className="space-y-4 max-w-md text-sm sm:text-base text-[#9A9182] leading-relaxed">
+            <span className="font-mono-tech text-xs text-[#5C4B54] pt-1">(20)</span>
+            <div className="space-y-4 max-w-md text-sm sm:text-base text-[#A69FA4] leading-relaxed">
               <p>
                 My name is Nikhil Rawat. Studying Computer Science at ABES Engineering College while shipping multi-client AI platforms, ArcFace computer vision engines, and revenue-generating storefronts.
               </p>
@@ -45,10 +45,10 @@ export function AboutChapter({ onOpenResume }: { onOpenResume: () => void }) {
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.2em] text-[#EDEADF] hover:text-[#E8521A] transition-colors py-2"
+                  className="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.2em] text-[#F4F3EE] hover:text-[#C8E61E] transition-colors py-2"
                 >
                   <span>Full Resume Spec</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#E8521A]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#C8E61E]" />
                 </button>
               </div>
             </div>
@@ -64,7 +64,7 @@ export function AboutChapter({ onOpenResume }: { onOpenResume: () => void }) {
           className="md:col-span-1 lg:col-span-6"
         >
           <PerspectiveCard3D intensity={7}>
-            <div className="relative rounded-tl-[160px] rounded-bl-[160px] rounded-tr-3xl rounded-br-3xl overflow-hidden border border-[#242219] bg-[#18170F] max-w-lg ml-auto shadow-2xl">
+            <div className="relative rounded-tl-[160px] rounded-bl-[160px] rounded-tr-3xl rounded-br-3xl overflow-hidden border border-[#2C1824] bg-[#170F15] max-w-lg ml-auto shadow-2xl">
               <div className="aspect-[4/4.8] w-full relative overflow-hidden">
                 <img
                   src={PROFILE.portrait}
@@ -79,17 +79,17 @@ export function AboutChapter({ onOpenResume }: { onOpenResume: () => void }) {
                   className="absolute inset-0 pointer-events-none"
                   style={{
                     background:
-                      'radial-gradient(circle at 25% 50%, rgba(232, 82, 26, 0.34), transparent 65%), linear-gradient(180deg, rgba(12,11,9,0.05) 50%, rgba(12,11,9,0.86) 100%)',
+                      'radial-gradient(circle at 25% 50%, rgba(94, 26, 62, 0.34), transparent 65%), linear-gradient(180deg, rgba(12,11,9,0.05) 50%, rgba(12,11,9,0.86) 100%)',
                   }}
                 />
               </div>
 
               <div className="absolute bottom-5 left-28 sm:left-32 right-5 flex items-center justify-between gap-2">
-                <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#EDEADF]">
+                <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#F4F3EE]">
                   GHZ · RANIKHET
                 </span>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0C0B09]/85 border border-[#E8521A]/50 font-mono-tech text-[10px] uppercase tracking-widest text-[#E8521A]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#E8521A]" />
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#080709]/85 border border-[#C8E61E]/50 font-mono-tech text-[10px] uppercase tracking-widest text-[#C8E61E]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C8E61E]" />
                   OPEN TO WORK
                 </span>
               </div>

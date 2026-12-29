@@ -1,15 +1,64 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Camera, ExternalLink, Maximize2, X } from 'lucide-react';
-import { FEATURED_PHOTOS, HONORS_LEDGER, loadScriptGlobal, PROFILE, type PhotoCapture } from '../../data/portfolio';
+import {
+  ArrowUpRight,
+  Briefcase,
+  Camera,
+  Cloud,
+  Database,
+  ExternalLink,
+  Linkedin,
+  ShieldCheck,
+  Sparkles,
+  Trophy,
+  X,
+} from 'lucide-react';
+import {
+  FEATURED_PHOTOS,
+  HONORS_LEDGER,
+  loadScriptGlobal,
+  PINBOARD_PHOTOS,
+  PROFILE,
+  type HonorItem,
+  type PhotoCapture,
+} from '../../data/portfolio';
 
-const PHOTO_DUMP_TILTS = [-4.2, 3.1, -2.4, 4.4, -3.5, 2.6, -4.6, 3.4];
+function HonorIcon({ icon }: { icon: HonorItem['icon'] }) {
+  const cls = 'w-4 h-4';
+  switch (icon) {
+    case 'cloud':
+      return <Cloud className={cls} />;
+    case 'database':
+      return <Database className={cls} />;
+    case 'trophy':
+      return <Trophy className={cls} />;
+    case 'briefcase':
+      return <Briefcase className={cls} />;
+    case 'shield':
+      return <ShieldCheck className={cls} />;
+    case 'linkedin':
+      return <Linkedin className={cls} />;
+    default:
+      return <Sparkles className={cls} />;
+  }
+}
+
+// Irregular, organic pinboard slots (uneven widths, heights, tilts, slight overlaps)
+const PINBOARD_LAYOUT = [
+  { w: 'w-44 sm:w-56', aspect: 'aspect-[4/5]', rot: -5.5, mt: 'mt-2' },
+  { w: 'w-52 sm:w-64', aspect: 'aspect-[16/10]', rot: 3.2, mt: '-mt-3' },
+  { w: 'w-40 sm:w-48', aspect: 'aspect-square', rot: -2.8, mt: 'mt-6' },
+  { w: 'w-48 sm:w-60', aspect: 'aspect-[3/4]', rot: 4.8, mt: 'mt-0' },
+  { w: 'w-56 sm:w-72', aspect: 'aspect-[16/9]', rot: -3.6, mt: 'mt-4' },
+  { w: 'w-36 sm:w-44', aspect: 'aspect-[3/4]', rot: 6.2, mt: '-mt-2' },
+  { w: 'w-48 sm:w-56', aspect: 'aspect-square', rot: -4.4, mt: 'mt-5' },
+  { w: 'w-52 sm:w-64', aspect: 'aspect-[4/3]', rot: 2.5, mt: 'mt-1' },
+];
 
 export function LensChapter() {
-  const [lightboxPhoto, setLightboxPhoto] = useState<PhotoCapture | null>(null);
+  const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const [allPhotosOpen, setAllPhotosOpen] = useState(false);
   const [allPhotos, setAllPhotos] = useState<PhotoCapture[]>(FEATURED_PHOTOS);
-  const [activeHonor, setActiveHonor] = useState<number>(2);
 
   const handleOpenAllPhotos = async () => {
     setAllPhotosOpen(true);
@@ -35,66 +84,70 @@ export function LensChapter() {
   return (
     <section
       id="act-lens"
-      className="relative py-20 lg:py-28 bg-[#0C0B09] border-t border-[#1C1B14] overflow-x-clip"
+      className="relative py-16 lg:py-24 bg-[#080709] border-t border-[#1F121A] overflow-x-clip"
     >
-      {/* Part 1: High-Contrast Inverted Cream Honors & Credentials Ledger */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-24 space-y-6">
+      {/* Part 1: Compact Certificates & Achievements with Icons */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-2">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#9A9182]">
-              // 04 // CREDENTIALS &amp; RECOGNITION
+          <div className="space-y-1.5">
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#A69FA4]">
+              // 04 // CERTIFICATES &amp; ACHIEVEMENTS
             </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[#EDEADF] tracking-tight">
-              Certifications &amp; Lens Craft
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#F4F3EE] tracking-tight">
+              Certificates &amp; Achievements
             </h2>
           </div>
-          <span className="font-mono-tech text-xs text-[#4A4840]">({HONORS_LEDGER.length})</span>
+          <span className="font-mono-tech text-xs text-[#5C4B54]">({HONORS_LEDGER.length})</span>
         </div>
 
-        <div className="border-t border-b border-[#242219] divide-y divide-[#242219]">
-          {HONORS_LEDGER.map((row, idx) => {
-            const highlighted = activeHonor === idx;
-            return (
-              <button
-                key={row.title}
-                type="button"
-                onMouseEnter={() => setActiveHonor(idx)}
-                onClick={() => setActiveHonor(idx)}
-                className={`w-full cursor-pointer text-left px-4 sm:px-6 py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center transition-colors duration-200 ${
-                  highlighted ? 'bg-[#EDEADF] text-[#0C0B09]' : 'bg-[#0C0B09] text-[#EDEADF] hover:bg-[#131210]'
-                }`}
-              >
-                <span className="md:col-span-3 font-display font-bold text-xl sm:text-2xl">
-                  {row.title}
-                </span>
-                <span
-                  className={`md:col-span-3 font-mono-tech text-xs uppercase tracking-wider ${
-                    highlighted ? 'text-[#0C0B09]/75' : 'text-[#9A9182]'
-                  }`}
-                >
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {HONORS_LEDGER.map((row, idx) => (
+            <motion.a
+              key={row.title}
+              href={row.href || '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.45, delay: idx * 0.04 }}
+              className="group cursor-pointer rounded-xl border border-[#2C1824] bg-[#110C10] p-4 flex items-start gap-3.5 hover:border-[#C8E61E]/70 hover:bg-[#170F15] transition-colors"
+            >
+              {/* Icon or Certificate Badge Thumbnail */}
+              <div className="w-10 h-10 rounded-lg bg-[#080709] border border-[#2C1824] flex items-center justify-center text-[#C8E61E] shrink-0 overflow-hidden">
+                {row.badgeImg ? (
+                  <img
+                    src={row.badgeImg}
+                    alt={`${row.title} badge`}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <HonorIcon icon={row.icon} />
+                )}
+              </div>
+
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display font-bold text-sm text-[#F4F3EE] truncate">
+                    {row.title}
+                  </h3>
+                  <span className="font-mono-tech text-[10px] text-[#A69FA4] shrink-0">
+                    {row.year}
+                  </span>
+                </div>
+                <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#C8E61E] truncate">
                   {row.role}
-                </span>
-                <span
-                  className={`md:col-span-5 text-xs sm:text-sm ${
-                    highlighted ? 'text-[#0C0B09]/85' : 'text-[#9A9182]'
-                  }`}
-                >
-                  {row.detail}
-                </span>
-                <span
-                  className={`md:col-span-1 md:text-right font-mono-tech text-xs ${
-                    highlighted ? 'text-[#E8521A] font-bold' : 'text-[#9A9182]'
-                  }`}
-                >
-                  {row.year}
-                </span>
-              </button>
-            );
-          })}
+                </p>
+                <p className="text-xs text-[#A69FA4] line-clamp-2">{row.detail}</p>
+              </div>
+
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#5C4B54] group-hover:text-[#C8E61E] shrink-0 mt-0.5 transition-colors" />
+            </motion.a>
+          ))}
         </div>
       </div>
 
-      {/* Smooth Transition Divider & Header into Captured Between Code & Dawn */}
+      {/* Smooth Transition Header into Captured Between Code & Dawn */}
       <motion.div
         initial={{ opacity: 0, y: 36 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -102,27 +155,24 @@ export function LensChapter() {
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         className="max-w-7xl mx-auto px-4 sm:px-6 mb-10"
       >
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#E8521A]/50 to-transparent mb-12" />
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#C8E61E]/50 to-transparent mb-12" />
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#E8521A]">
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#C8E61E]">
               // 05 // PHOTOGRAPHY
             </span>
-            <h3 className="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-[#EDEADF] tracking-tight leading-[0.95]">
+            <h3 className="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-[#F4F3EE] tracking-tight leading-[0.95]">
               Captured Between Code &amp;{' '}
-              <span className="font-editorial italic font-normal text-[#E8521A]">Dawn.</span>
+              <span className="font-editorial italic font-normal text-[#C8E61E]">Dawn.</span>
             </h3>
-            <p className="text-sm sm:text-base text-[#9A9182]">
-              Original Himalayan ridgelines from Ranikhet and monochrome Delhi street frames.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={handleOpenAllPhotos}
-              className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E8521A] text-[#0C0B09] font-bold text-xs hover:bg-[#ff6d38] transition-colors"
+              className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C8E61E] text-[#080709] font-bold text-xs hover:bg-[#d8f536] transition-colors"
             >
               <Camera className="w-3.5 h-3.5" />
               <span>Open Full Light Table</span>
@@ -131,7 +181,7 @@ export function LensChapter() {
               href={PROFILE.links.instaPhoto}
               target="_blank"
               rel="noopener noreferrer"
-              className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#242219] text-xs font-mono-tech text-[#EDEADF] hover:border-[#E8521A] transition-colors"
+              className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#2C1824] text-xs font-mono-tech text-[#F4F3EE] hover:border-[#C8E61E] transition-colors"
             >
               <span>@nikhil_through_lens</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -140,73 +190,48 @@ export function LensChapter() {
         </div>
       </motion.div>
 
-      {/* Black Cardboard Photo Dump */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      {/* Monochrome Black & White Unstructured Pinboard (Zero Text, Uneven Scattered Shapes) */}
+      <div className="max-w-[90rem] mx-auto px-3 sm:px-6">
         <div
-          className="relative rounded-3xl border border-[#242219] bg-[#080706] p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden"
+          className="relative rounded-3xl border border-white/15 bg-[#090909] p-5 sm:p-10 lg:p-14 shadow-2xl overflow-hidden"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 20% 20%, rgba(232, 82, 26, 0.06), transparent 45%), radial-gradient(circle at 80% 80%, rgba(237, 234, 223, 0.04), transparent 50%)',
+              'radial-gradient(circle at 25% 20%, rgba(255,255,255,0.05), transparent 45%), radial-gradient(circle at 75% 80%, rgba(255,255,255,0.04), transparent 50%)',
           }}
         >
-          {/* Cardboard Corner Labels */}
-          <div className="flex items-center justify-between gap-2 pb-6 mb-6 border-b border-[#1E1C17] font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#6D6659]">
-            <span>BOARD // DARKROOM PHOTO DUMP</span>
-            <span>{FEATURED_PHOTOS.length} PINNED PRINTS</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 items-start">
-            {FEATURED_PHOTOS.map((photo, idx) => {
-              const tilt = PHOTO_DUMP_TILTS[idx % PHOTO_DUMP_TILTS.length];
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 lg:gap-6">
+            {PINBOARD_PHOTOS.map((src, idx) => {
+              const slot = PINBOARD_LAYOUT[idx % PINBOARD_LAYOUT.length];
               return (
                 <motion.button
-                  key={photo.id}
+                  key={`${src}_${idx}`}
                   type="button"
-                  onClick={() => setLightboxPhoto(photo)}
-                  initial={{ opacity: 0, y: 40, scale: 0.92, rotate: tilt * 1.4 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1, rotate: tilt }}
-                  whileHover={{ y: -8, scale: 1.03, rotate: 0, zIndex: 20 }}
-                  viewport={{ once: true, margin: '-40px' }}
+                  onClick={() => setLightboxSrc(src)}
+                  aria-label={`View pinned photograph ${idx + 1}`}
+                  initial={{ opacity: 0, scale: 0.88, rotate: slot.rot * 1.5 }}
+                  whileInView={{ opacity: 1, scale: 1, rotate: slot.rot }}
+                  whileHover={{ scale: 1.07, rotate: 0, zIndex: 30 }}
+                  viewport={{ once: true, margin: '-30px' }}
                   transition={{
                     type: 'spring',
                     stiffness: 220,
                     damping: 20,
-                    delay: (idx % 4) * 0.07,
+                    delay: (idx % 6) * 0.035,
                   }}
-                  className="cursor-pointer text-left group relative rounded-xl bg-[#141310] border border-[#2B2820] p-3 pb-4 shadow-[0_18px_40px_rgba(0,0,0,0.75)] hover:border-[#E8521A]/70 transition-colors"
+                  className={`cursor-pointer relative ${slot.w} ${slot.aspect} ${slot.mt} p-1.5 sm:p-2 bg-white shadow-[0_18px_40px_rgba(0,0,0,0.85)] rounded-sm shrink-0`}
                 >
-                  {/* Masking tape accent */}
+                  {/* Pin dot */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 w-12 h-3.5 rounded-sm bg-[#EDEADF]/15 border border-[#EDEADF]/10 backdrop-blur-sm"
+                    className="pointer-events-none absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#111] border border-white/70 shadow"
                   />
-
-                  <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#0C0B09]">
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      width={800}
-                      height={600}
-                      decoding="async"
-                      className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-                        photo.bw ? 'grayscale' : ''
-                      }`}
-                    />
-                    <span className="absolute top-2 right-2 p-1.5 rounded-lg bg-[#0C0B09]/80 border border-[#242219] text-[#EDEADF] opacity-75 group-hover:opacity-100">
-                      <Maximize2 className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-
-                  <div className="pt-3 space-y-1">
-                    <div className="flex items-center justify-between gap-2 font-mono-tech text-[10px] text-[#E8521A]">
-                      <span className="truncate">{photo.place}</span>
-                      {photo.date && <span className="text-[#9A9182] shrink-0">{photo.date}</span>}
-                    </div>
-                    <h4 className="font-display font-bold text-sm sm:text-base text-[#EDEADF]">
-                      {photo.title}
-                    </h4>
-                    <p className="text-xs text-[#9A9182] line-clamp-2">{photo.caption}</p>
-                  </div>
+                  <img
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-500"
+                  />
                 </motion.button>
               );
             })}
@@ -215,41 +240,36 @@ export function LensChapter() {
       </div>
 
       {/* Photo Lightbox Modal */}
-      {lightboxPhoto && (
+      {lightboxSrc && (
         <div
           role="dialog"
           aria-modal="true"
-          onClick={() => setLightboxPhoto(null)}
-          className="fixed inset-0 z-50 bg-[#0C0B09]/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          onClick={() => setLightboxSrc(null)}
+          className="fixed inset-0 z-50 bg-[#080709]/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-4xl w-full cinema-panel rounded-2xl p-4 sm:p-6 space-y-4"
+            className="max-w-4xl w-full cinema-panel rounded-2xl p-4 sm:p-6 space-y-3"
           >
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="font-mono-tech text-xs text-[#E8521A]">{lightboxPhoto.place}</p>
-                <h3 className="font-display font-bold text-xl text-[#EDEADF]">{lightboxPhoto.title}</h3>
-              </div>
+            <div className="flex justify-end">
               <button
                 type="button"
-                onClick={() => setLightboxPhoto(null)}
+                onClick={() => setLightboxSrc(null)}
                 aria-label="Close photo preview"
-                className="cursor-pointer min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg border border-[#242219] text-[#EDEADF] hover:border-[#E8521A]"
+                className="cursor-pointer min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg border border-[#2C1824] text-[#F4F3EE] hover:border-[#C8E61E]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="max-h-[70dvh] rounded-xl overflow-hidden bg-black flex items-center justify-center">
+            <div className="max-h-[75dvh] rounded-xl overflow-hidden bg-black flex items-center justify-center">
               <img
-                src={lightboxPhoto.src}
-                alt={lightboxPhoto.alt}
+                src={lightboxSrc}
+                alt="Pinned photograph"
                 width={1200}
                 height={900}
-                className="max-h-[70dvh] w-auto object-contain"
+                className="max-h-[75dvh] w-auto object-contain"
               />
             </div>
-            <p className="text-sm text-[#9A9182]">{lightboxPhoto.caption}</p>
           </div>
         </div>
       )}
@@ -259,20 +279,20 @@ export function LensChapter() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-[#0C0B09]/95 backdrop-blur-md overflow-y-auto p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-[#080709]/95 backdrop-blur-md overflow-y-auto p-4 sm:p-8"
         >
           <div className="max-w-6xl mx-auto space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#242219] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#2C1824] pb-4">
               <div>
-                <span className="font-mono-tech text-xs text-[#E8521A]">COMPLETE LIGHT TABLE</span>
-                <h3 className="font-display font-bold text-2xl text-[#EDEADF]">
+                <span className="font-mono-tech text-xs text-[#C8E61E]">COMPLETE LIGHT TABLE</span>
+                <h3 className="font-display font-bold text-2xl text-[#F4F3EE]">
                   All Curated Photographs ({allPhotos.length})
                 </h3>
               </div>
               <div className="flex items-center gap-2">
                 <a
                   href="./photos.html"
-                  className="cursor-pointer px-3.5 py-2 rounded-lg border border-[#242219] font-mono-tech text-xs text-[#E8521A]"
+                  className="cursor-pointer px-3.5 py-2 rounded-lg border border-[#2C1824] font-mono-tech text-xs text-[#C8E61E]"
                 >
                   Open Classic Light Table
                 </a>
@@ -280,7 +300,7 @@ export function LensChapter() {
                   type="button"
                   aria-label="Close light table"
                   onClick={() => setAllPhotosOpen(false)}
-                  className="cursor-pointer min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg border border-[#242219] text-[#EDEADF]"
+                  className="cursor-pointer min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg border border-[#2C1824] text-[#F4F3EE]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -294,15 +314,15 @@ export function LensChapter() {
                   type="button"
                   onClick={() => {
                     setAllPhotosOpen(false);
-                    setLightboxPhoto(p);
+                    setLightboxSrc(p.src);
                   }}
-                  className="cursor-pointer text-left cinema-panel rounded-xl p-3 space-y-2 hover:border-[#E8521A]/55"
+                  className="cursor-pointer text-left cinema-panel rounded-xl p-3 space-y-2 hover:border-[#C8E61E]/55"
                 >
-                  <div className="aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#0C0B09]">
+                  <div className="aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#080709]">
                     <img src={p.src} alt={p.alt} width={800} height={600} decoding="async" className="w-full h-full object-cover" />
                   </div>
-                  <p className="font-display font-semibold text-sm text-[#EDEADF]">{p.title}</p>
-                  <p className="text-xs text-[#9A9182] line-clamp-2">{p.caption}</p>
+                  <p className="font-display font-semibold text-sm text-[#F4F3EE]">{p.title}</p>
+                  <p className="text-xs text-[#A69FA4] line-clamp-2">{p.caption}</p>
                 </button>
               ))}
             </div>

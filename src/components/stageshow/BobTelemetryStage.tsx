@@ -67,14 +67,14 @@ export function BobTelemetryStage({ activeTab, onSelectTab }: { activeTab: Stage
   return (
     <div className="cinema-panel-accent rounded-2xl overflow-hidden shadow-2xl">
       {/* Window Chrome */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[#242219] bg-[#131210]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-[#2C1824] bg-[#110C10]">
         <div className="flex items-center gap-2.5">
           <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E8521A]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#EDEADF]/50" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#C8E61E]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F4F3EE]/50" />
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
           </div>
-          <span className="font-mono-tech text-xs text-[#9A9182]">{scene.windowTitle}</span>
+          <span className="font-mono-tech text-xs text-[#A69FA4]">{scene.windowTitle}</span>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -88,8 +88,8 @@ export function BobTelemetryStage({ activeTab, onSelectTab }: { activeTab: Stage
               }}
               className={`cursor-pointer px-2.5 py-1 rounded-md font-mono-tech text-[11px] uppercase tracking-wider transition-colors ${
                 activeTab === tab
-                  ? 'bg-[#E8521A] text-[#0C0B09] font-bold'
-                  : 'text-[#9A9182] hover:text-[#EDEADF] bg-[#18170F]'
+                  ? 'bg-[#C8E61E] text-[#080709] font-bold'
+                  : 'text-[#A69FA4] hover:text-[#F4F3EE] bg-[#170F15]'
               }`}
             >
               {tab === 'bob' ? 'BoB' : tab === 'findme' ? 'Find Me' : 'Bloom'}
@@ -100,13 +100,13 @@ export function BobTelemetryStage({ activeTab, onSelectTab }: { activeTab: Stage
 
       {/* Interactive Stageshow Interior */}
       <div className="p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#242219]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#2C1824]">
           <div className="flex items-center gap-2 min-w-0">
-            <Cpu className="w-4 h-4 text-[#E8521A] shrink-0" />
-            <span className="font-mono-tech text-xs text-[#EDEADF] truncate">{scene.endpoint}</span>
+            <Cpu className="w-4 h-4 text-[#C8E61E] shrink-0" />
+            <span className="font-mono-tech text-xs text-[#F4F3EE] truncate">{scene.endpoint}</span>
           </div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E8521A]/15 border border-[#E8521A]/40 font-mono-tech text-[11px] text-[#EDEADF]">
-            <Activity className="w-3 h-3 text-[#E8521A]" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C8E61E]/15 border border-[#C8E61E]/40 font-mono-tech text-[11px] text-[#F4F3EE]">
+            <Activity className="w-3 h-3 text-[#C8E61E]" />
             {scene.statusLabel}
           </span>
         </div>
@@ -121,22 +121,22 @@ export function BobTelemetryStage({ activeTab, onSelectTab }: { activeTab: Stage
                 onMouseEnter={() => setActiveBeat(idx)}
                 className={`relative rounded-xl p-3 border transition-colors duration-200 ${
                   focused
-                    ? 'bg-[#E8521A]/12 border-[#E8521A]/65'
-                    : 'bg-[#131210]/85 border-[#242219]'
+                    ? 'bg-[#C8E61E]/12 border-[#C8E61E]/65'
+                    : 'bg-[#110C10]/85 border-[#2C1824]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <div className="flex items-center gap-2">
-                    <Icon className={`w-3.5 h-3.5 ${focused ? 'text-[#E8521A]' : 'text-[#9A9182]'}`} />
-                    <span className="text-xs font-semibold text-[#EDEADF]">{step.label}</span>
+                    <Icon className={`w-3.5 h-3.5 ${focused ? 'text-[#C8E61E]' : 'text-[#A69FA4]'}`} />
+                    <span className="text-xs font-semibold text-[#F4F3EE]">{step.label}</span>
                   </div>
-                  <span className="font-mono-tech text-[10px] text-[#E8521A]">{step.metric}</span>
+                  <span className="font-mono-tech text-[10px] text-[#C8E61E]">{step.metric}</span>
                 </div>
-                <p className="text-[11px] text-[#9A9182] leading-relaxed">{step.detail}</p>
+                <p className="text-[11px] text-[#A69FA4] leading-relaxed">{step.detail}</p>
                 {focused && (
                   <MousePointer2
                     aria-hidden="true"
-                    className="w-3.5 h-3.5 text-[#E8521A] absolute -bottom-1.5 right-3 drop-shadow"
+                    className="w-3.5 h-3.5 text-[#C8E61E] absolute -bottom-1.5 right-3 drop-shadow"
                   />
                 )}
               </div>
@@ -145,9 +145,9 @@ export function BobTelemetryStage({ activeTab, onSelectTab }: { activeTab: Stage
         </div>
 
         {/* Live Telemetry Terminal Strip */}
-        <div className="rounded-lg bg-[#0C0B09] border border-[#242219] px-3 py-2.5 flex items-center gap-2.5">
-          <Eye className="w-3.5 h-3.5 text-[#E8521A] shrink-0" />
-          <code className="font-mono-tech text-[11px] text-[#9A9182] break-all">{scene.logLine}</code>
+        <div className="rounded-lg bg-[#080709] border border-[#2C1824] px-3 py-2.5 flex items-center gap-2.5">
+          <Eye className="w-3.5 h-3.5 text-[#C8E61E] shrink-0" />
+          <code className="font-mono-tech text-[11px] text-[#A69FA4] break-all">{scene.logLine}</code>
         </div>
       </div>
     </div>

@@ -1,110 +1,167 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SHOWCASE_ARTIFACTS_3D } from '../../data/portfolio';
 
+gsap.registerPlugin(ScrollTrigger);
+
 /**
- * Smooth Wishwa-style 3D rotating ring of shipped project screenshots
- * centered around the editorial statement "That's not all I have done."
+ * Scroll-driven train showcase: cards enter from one end one behind another,
+ * rotate through a smooth 3D arc at the center while revealing "That's not all I have done.",
+ * and exit smoothly toward the opposite end.
  */
 export function ProjectOrbitShowcase() {
   const projects = SHOWCASE_ARTIFACTS_3D.filter((item) => item.id !== 'portrait');
-  const [paused, setPaused] = useState(false);
-  const angleRef = useRef(0);
-  const ringRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<Array<HTMLDivElement | null>>([]);
+  const centerLineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
+    const stage = stageRef.current;
+    if (!stage || reduced) return;
 
-    let rafId = 0;
-    let last = performance.now();
+    const ctx = gsap.context(() => {
+      const count = projects.length;
+      const totalSpan = 1.65; // normalized scroll window across all cards
 
-    const step = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      if (!paused) {
-        angleRef.current = (angleRef.current + dt * 14) % 360;
-      } else {
-        angleRef.current = (angleRef.current + dt * 3) % 360;
+      // Set initial positions off-screen right
+      cardsRef.current.forEach((el) => {
+        if (!el) return;
+        gsap.set(el, {
+          xPercent: 260,
+          y: 70,
+          rotateY: -36,
+          rotateZ: 7,
+          scale: 0.78,
+          opacity: 0,
+        });
+      });
+
+      if (centerLineRef.current) {
+        gsap.set(centerLineRef.current, { opacity: 0, y: 24, scale: 0.94 });
       }
-      if (ringRef.current) {
-        ringRef.current.style.transform = `rotateX(-6deg) rotateY(${angleRef.current}deg)`;
-      }
-      rafId = requestAnimationFrame(step);
-    };
 
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, [paused]);
+      ScrollTrigger.create({
+        trigger: stage,
+        start: 'top top+=40',
+        end: '+=2200',
+        pin: true,
+        scrub: 0.75,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          const p = self.progress; // 0 -> 1
 
-  const count = projects.length;
+          // Reveal center line as first cards reach center, then keep it visible
+          if (centerLineRef.current) {
+            const lineAlpha = gsap.utils.clamp(0, 1, (p - 0.14) / 0.18);
+            gsap.set(centerLineRef.current, {
+              opacity: lineAlpha,
+              y: (1 - lineAlpha) * 24,
+              scale: 0.94 + lineAlpha * 0.06,
+            });
+          }
+
+          // Animate each card like a train car passing through a center rotation arc
+          cardsRef.current.forEach((el, idx) => {
+            if (!el) return;
+            const stagger = (idx / Math.max(1, count - 1)) * 0.58;
+            // Local progress t in [0, 1] for this card's journey across screen
+            const t = gsap.utils.clamp(0, 1, (p * totalSpan - stagger) / 0.92);
+
+            // Horizontal train travel: right (+260%) -> center (0%) -> left (-260%)
+            const xPercent = gsap.utils.interpolate(260, -260, t);
+
+            // Smooth parabolic arc: peaks at center (t = 0.5)
+            const distFromCenter = Math.abs(t - 0.5) * 2; // 0 at center, 1 at ends
+            const arcLift = (1 - distFromCenter * distFromCenter) * -54;
+            const scale = 0.76 + (1 - distFromCenter * distFromCenter) * 0.3;
+
+            // Smooth 3D rotation through the center
+            const rotateY = gsap.utils.interpolate(-38, 38, t);
+            const rotateZ = gsap.utils.interpolate(8, -8, t);
+
+            // Fade in at entry, fade out at exit
+            const opacity =
+              t <= 0.02 || t >= 0.98
+                ? 0
+                : t < 0.15
+                  ? t / 0.15
+                  : t > 0.85
+                    ? (1 - t) / 0.15
+                    : 1;
+
+            gsap.set(el, {
+              xPercent,
+              y: 40 + arcLift,
+              scale,
+              rotateY,
+              rotateZ,
+              opacity,
+              zIndex: Math.round((1 - distFromCenter) * 30),
+            });
+          });
+        },
+      });
+    }, stageRef);
+
+    return () => ctx.revert();
+  }, [projects.length]);
 
   return (
     <div
-      className="relative py-16 sm:py-24 overflow-hidden select-none"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      ref={stageRef}
+      className="relative h-[86dvh] min-h-[540px] flex flex-col items-center justify-center overflow-hidden select-none"
+      style={{ perspective: '1300px' }}
     >
-      {/* 3D Perspective Orbit Ring */}
+      {/* Subtle track glow */}
       <div
-        className="relative h-[240px] sm:h-[300px] flex items-center justify-center"
-        style={{ perspective: '1300px' }}
-      >
-        <div
-          ref={ringRef}
-          className="relative w-[220px] sm:w-[270px] h-[140px] sm:h-[170px]"
-          style={{
-            transformStyle: 'preserve-3d',
-            transform: 'rotateX(-6deg) rotateY(0deg)',
-          }}
-        >
-          {projects.map((item, idx) => {
-            const deg = (360 / count) * idx;
-            return (
-              <div
-                key={item.id}
-                className="absolute inset-0 rounded-xl overflow-hidden border border-[#242219] bg-[#0B0A08] shadow-2xl"
-                style={{
-                  transform: `rotateY(${deg}deg) translateZ(340px)`,
-                  backfaceVisibility: 'hidden',
-                }}
-              >
-                <img
-                  src={item.texture}
-                  alt={item.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-contain p-1.5"
-                />
-                <div className="absolute inset-x-0 bottom-0 px-2.5 py-1.5 bg-gradient-to-t from-[#0C0B09] via-[#0C0B09]/80 to-transparent flex items-center justify-between">
-                  <span className="font-mono-tech text-[9px] uppercase tracking-wider text-[#EDEADF] truncate">
-                    {item.label}
-                  </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#E8521A] shrink-0" />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 45% at 50% 45%, rgba(94, 26, 62, 0.11), transparent 70%)',
+        }}
+      />
 
-        {/* Soft edge vignette */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 50%, transparent 30%, rgba(12, 11, 9, 0.85) 85%)',
-          }}
-        />
+      {/* Train Track Container */}
+      <div className="relative w-full h-[230px] sm:h-[280px] flex items-center justify-center">
+        {projects.map((item, idx) => (
+          <div
+            key={item.id}
+            ref={(el) => {
+              cardsRef.current[idx] = el;
+            }}
+            className="absolute w-[240px] sm:w-[320px] aspect-[16/10] rounded-xl overflow-hidden border border-[#2C1824] bg-[#0B0A08] shadow-[0_24px_60px_rgba(0,0,0,0.85)] will-change-transform"
+          >
+            <img
+              src={item.texture}
+              alt={item.title}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-contain p-1.5"
+            />
+            <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-gradient-to-t from-[#080709] via-[#080709]/80 to-transparent flex items-center justify-between">
+              <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F4F3EE] truncate">
+                {item.label}
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C8E61E] shrink-0" />
+            </div>
+          </div>
+        ))}
       </div>
 
-      {/* Center Editorial Line */}
-      <div className="relative z-10 text-center max-w-3xl mx-auto px-4 pt-6 space-y-2">
-        <span className="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-[#E8521A]">
-          // BEYOND THE FLAGSHIPS
+      {/* Persistent Center Line revealed during center rotation */}
+      <div
+        ref={centerLineRef}
+        className="relative z-40 text-center max-w-3xl mx-auto px-4 pt-6 space-y-2 will-change-transform"
+      >
+        <span className="font-mono-tech text-[11px] uppercase tracking-[0.26em] text-[#C8E61E]">
+          // SCROLL TO CONTINUE
         </span>
-        <h3 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-[#EDEADF]">
+        <h3 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-[#F4F3EE]">
           That&apos;s not all{' '}
-          <span className="font-editorial italic font-normal text-[#E8521A]">I have done.</span>
+          <span className="font-editorial italic font-normal text-[#C8E61E]">I have done.</span>
         </h3>
       </div>
     </div>

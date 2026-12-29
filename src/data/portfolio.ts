@@ -294,7 +294,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'Nikhil Rawat',
     subtitle: 'AI Systems Engineer, Freelance Builder & Ranikhet Lens',
     texture: './assets/media/nikhil-mountain-hero.webp',
-    accent: '#E8521A',
+    accent: '#C8E61E',
     targetSection: 'act-prologue',
   },
   {
@@ -304,7 +304,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'BoB (Bob & Builder)',
     subtitle: '3 Clients · 11 x 16GB Runners · 99.9% Uptime',
     texture: './assets/media/bob.png',
-    accent: '#E8521A',
+    accent: '#C8E61E',
     targetSection: 'act-work',
   },
   {
@@ -314,7 +314,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'Find Me ArcFace Engine',
     subtitle: '5,000+ Indexed Photos · 98.5%+ Precision · FAISS',
     texture: './assets/media/findme-live.webp',
-    accent: '#FF7A45',
+    accent: '#C8E61E',
     targetSection: 'act-work',
   },
   {
@@ -324,7 +324,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'Bloom Career Platform',
     subtitle: '400+ Live Listings · 11 Domain Scrapers',
     texture: './assets/media/nexora.png',
-    accent: '#E8521A',
+    accent: '#C8E61E',
     targetSection: 'act-work',
   },
   {
@@ -334,7 +334,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'Pookie Wishes Commerce',
     subtitle: 'Automated Custom Gift Reels · Razorpay & Shiprocket',
     texture: './assets/media/pookiewishes.png',
-    accent: '#F472B6',
+    accent: '#C8E61E',
     targetSection: 'act-work',
   },
   {
@@ -344,7 +344,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'Yagya Foods',
     subtitle: '35 Artisan Selections · D2C Storefront',
     texture: './assets/media/yagya.png',
-    accent: '#E8521A',
+    accent: '#C8E61E',
     targetSection: 'act-work',
   },
   {
@@ -354,7 +354,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'The Falcon Tour',
     subtitle: 'Next.js 16 Travel Platform · 35+ Destinations',
     texture: './assets/media/thefalcontour.png',
-    accent: '#E8521A',
+    accent: '#C8E61E',
     targetSection: 'act-work',
   },
   {
@@ -364,7 +364,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'Abracore Global Pvt. Ltd.',
     subtitle: 'Enterprise HSE Advisory · 18 Services · CRM Backend',
     texture: './assets/media/abracoreglobal.png',
-    accent: '#E8521A',
+    accent: '#C8E61E',
     targetSection: 'act-work',
   },
 ];
@@ -385,14 +385,107 @@ export const TECHNICAL_SKILLS = [
   { group: 'Cloud, Security & Tools', items: ['Firebase Auth & Firestore', 'Supabase PostgreSQL', 'GitHub Actions (11 x 16GB)', 'AWS Cloud Architecting', 'Docker (PentAGI Lab)', 'Vercel', 'Cloudinary', 'Playwright QA'] },
 ];
 
-export const HONORS_LEDGER = [
-  { title: 'AWS Academy', role: 'Cloud Architecting', detail: 'Graduated verified AWS Academy Cloud Architecting architectural track.', year: '2026' },
-  { title: 'NASSCOM', role: 'Data Engineering (Silver)', detail: 'Exploratory Data Analysis Silver Category certified under MeitY FutureSkills Prime.', year: '2026' },
-  { title: 'ABTalks', role: 'ViCoDathon Finalist', detail: 'Selected finalist in ABTalks 2026 competitive engineering hackathon.', year: '2026' },
-  { title: 'Deloitte', role: 'Tech Simulation', detail: 'Completed Deloitte Australia & Global Technology enterprise engineering simulation.', year: '2026' },
-  { title: 'AWS Foundations', role: 'Cloud Infrastructure', detail: 'Verified AWS Academy Cloud Foundations core infrastructure certification.', year: '2025' },
-  { title: 'VBYLD', role: 'Young Leaders', detail: 'Represented in Viksit Bharat Young Leaders Dialogue (Ministry of Youth Affairs).', year: '2027' },
-  { title: 'Through Lens', role: 'Photography', detail: 'Original Ranikhet mountain frames and Delhi street monochrome.', year: 'Ongoing' },
+export interface HonorItem {
+  title: string;
+  role: string;
+  detail: string;
+  year: string;
+  icon: 'cloud' | 'database' | 'trophy' | 'briefcase' | 'shield' | 'sparkles' | 'linkedin';
+  href?: string;
+  badgeImg?: string;
+}
+
+export const HONORS_LEDGER: HonorItem[] = [
+  {
+    title: 'AWS Academy',
+    role: 'Cloud Architecting',
+    detail: 'Graduated verified AWS Academy Cloud Architecting architectural track.',
+    year: '2026',
+    icon: 'cloud',
+    href: './assets/certificates/aws-cloud-architecting.pdf',
+    badgeImg: './assets/certificates/aws-certificate.png',
+  },
+  {
+    title: 'NASSCOM',
+    role: 'Data Engineering (Silver)',
+    detail: 'Exploratory Data Analysis Silver Category certified under MeitY FutureSkills Prime.',
+    year: '2026',
+    icon: 'database',
+    href: './assets/certificates/cert-1.pdf',
+  },
+  {
+    title: 'ABTalks',
+    role: 'ViCoDathon Finalist',
+    detail: 'Selected finalist in ABTalks 2026 competitive engineering hackathon.',
+    year: '2026',
+    icon: 'trophy',
+    href: './assets/certificates/cert-2.pdf',
+  },
+  {
+    title: 'Deloitte',
+    role: 'Tech Simulation',
+    detail: 'Completed Deloitte Australia & Global Technology enterprise engineering simulation.',
+    year: '2026',
+    icon: 'briefcase',
+    href: './assets/certificates/deloitte-simulation.pdf',
+  },
+  {
+    title: 'AWS Foundations',
+    role: 'Cloud Infrastructure',
+    detail: 'Verified AWS Academy Cloud Foundations core infrastructure certification.',
+    year: '2025',
+    icon: 'shield',
+    href: './assets/certificates/cert-3.pdf',
+  },
+  {
+    title: 'VBYLD',
+    role: 'Young Leaders',
+    detail: 'Represented in Viksit Bharat Young Leaders Dialogue (Ministry of Youth Affairs).',
+    year: '2027',
+    icon: 'sparkles',
+    href: 'https://lnkd.in/p/gZ3UGGX8',
+  },
+  {
+    title: 'LinkedIn Highlight',
+    role: 'Achievement Post',
+    detail: 'Verified engineering milestone & recognition shared on LinkedIn.',
+    year: '2026',
+    icon: 'linkedin',
+    href: 'https://lnkd.in/p/gRJEguZw',
+  },
+];
+
+export const PINBOARD_PHOTOS: string[] = [
+  './assets/photos/IMG_20260131_174910606.jpg',
+  './assets/photos/1000088115.jpg.jpeg',
+  './assets/photos/IMG_20260131_141736567.jpg',
+  './assets/photos/1000165039_jpg.webp',
+  './assets/photos/1000165012_jpg.webp',
+  './assets/photos/IMG_20260130_174343405_HDR_AE (1).jpg',
+  './assets/photos/20260325_173931176.webp',
+  './assets/photos/20260330_154104959.webp',
+  './assets/photos/1000076042.jpg.jpeg',
+  './assets/photos/1000086173.jpg.jpeg',
+  './assets/photos/1000103695.jpg.jpeg',
+  './assets/photos/1000165013.jpg.jpeg',
+  './assets/photos/1000165014.jpg.jpeg',
+  './assets/photos/1000165020.jpg.jpeg',
+  './assets/photos/1000165021_jpg.webp',
+  './assets/photos/20251206_111444886_2.webp',
+  './assets/photos/20251230_121916120_6.webp',
+  './assets/photos/20260325_173659294.webp',
+  './assets/photos/20260327_070727328.webp',
+  './assets/photos/20260327_070927995.webp',
+  './assets/photos/20260329_061127620_1.webp',
+  './assets/photos/3.webp',
+  './assets/photos/4.jpeg',
+  './assets/photos/5.webp',
+  './assets/photos/IMG_20260130_171157653.jpg',
+  './assets/photos/IMG_20260130_174202243_HDR_AE.jpg',
+  './assets/photos/IMG_20260131_151851217.jpg',
+  './assets/photos/IMG_20260203_123321156 (2).jpg',
+  './assets/photos/IMG_20260214_111117155.jpg',
+  './assets/photos/IMG_20260306_192604401 (1).jpg',
 ];
 
 export async function loadScriptGlobal<T>(src: string, globalKey: string): Promise<T | null> {

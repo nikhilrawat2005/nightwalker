@@ -45,7 +45,7 @@ export function App() {
 
   return (
     <SmoothScroll scrollProgressRef={scrollProgressRef}>
-      <div className="relative min-h-screen text-[#EDEADF]">
+      <div className="relative min-h-screen text-[#F4F3EE]">
         <div className="cinema-grain" aria-hidden="true" />
         <EditorialCursor />
 
