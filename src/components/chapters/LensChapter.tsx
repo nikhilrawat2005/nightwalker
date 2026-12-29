@@ -102,10 +102,16 @@ export function LensChapter() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.45, delay: idx * 0.04 }}
-              className="group cursor-pointer rounded-xl border border-[#12384F] bg-[#071E2C] p-4 flex items-start gap-3.5 hover:border-[#FF6D04]/70 hover:bg-[#0A2638] transition-colors"
+              className="group relative overflow-hidden cursor-pointer rounded-xl border border-[#12384F] bg-[#071E2C] p-4 flex items-start gap-3.5 transition-colors"
             >
+              {/* Wishwa-style horizontal scale-x sweep overlay */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[#64DBE8] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] z-0"
+              />
+
               {/* Icon or Certificate Badge Thumbnail */}
-              <div className="w-10 h-10 rounded-lg bg-[#04141E] border border-[#12384F] flex items-center justify-center text-[#FF6D04] shrink-0 overflow-hidden">
+              <div className="relative z-10 w-10 h-10 rounded-lg bg-[#04141E] border border-[#12384F] flex items-center justify-center text-[#FF6D04] shrink-0 overflow-hidden">
                 {row.badgeImg ? (
                   <img
                     src={row.badgeImg}
@@ -117,22 +123,24 @@ export function LensChapter() {
                 )}
               </div>
 
-              <div className="min-w-0 flex-1 space-y-1">
+              <div className="relative z-10 min-w-0 flex-1 space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display font-bold text-sm text-[#F4F3EE] truncate">
+                  <h3 className="font-display font-bold text-sm text-[#F4F3EE] group-hover:text-[#04141E] transition-colors truncate">
                     {row.title}
                   </h3>
-                  <span className="font-mono-tech text-[10px] text-[#95BAC6] shrink-0">
+                  <span className="font-mono-tech text-[10px] text-[#95BAC6] group-hover:text-[#04141E]/80 transition-colors shrink-0">
                     {row.year}
                   </span>
                 </div>
-                <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#FF6D04] truncate">
+                <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#FF6D04] group-hover:text-[#04141E] font-semibold transition-colors truncate">
                   {row.role}
                 </p>
-                <p className="text-xs text-[#95BAC6] line-clamp-2">{row.detail}</p>
+                <p className="text-xs text-[#95BAC6] group-hover:text-[#04141E]/85 transition-colors line-clamp-2">
+                  {row.detail}
+                </p>
               </div>
 
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#456E7D] group-hover:text-[#FF6D04] shrink-0 mt-0.5 transition-colors" />
+              <ArrowUpRight className="relative z-10 w-3.5 h-3.5 text-[#456E7D] group-hover:text-[#04141E] shrink-0 mt-0.5 transition-colors" />
             </motion.a>
           ))}
         </div>

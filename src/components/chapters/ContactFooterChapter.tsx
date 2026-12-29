@@ -125,9 +125,17 @@ export function ContactFooterChapter({ onOpenResume }: { onOpenResume: () => voi
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, #04141E 0%, rgba(12,11,9,0.52) 28%, rgba(12,11,9,0.28) 54%, rgba(12,11,9,0.78) 84%, #04141E 100%), radial-gradient(ellipse 65% 55% at 50% 48%, rgba(100, 219, 232, 0.14), transparent 72%)',
+              'linear-gradient(180deg, #04141E 0%, rgba(4,20,30,0.52) 28%, rgba(4,20,30,0.28) 54%, rgba(4,20,30,0.8) 84%, #04141E 100%)',
           }}
         />
+
+        {/* Wishwa-style Animated Aurora Gradient Blobs */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden opacity-45">
+          <div className="aurora-blob-1 absolute -top-16 left-1/4 w-96 h-72 rounded-full bg-[#64DBE8]/20 blur-[110px]" />
+          <div className="aurora-blob-2 absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-[#FF6D04]/18 blur-[120px]" />
+          <div className="aurora-blob-3 absolute bottom-0 left-1/3 w-96 h-64 rounded-full bg-[#64DBE8]/16 blur-[100px]" />
+          <div className="aurora-blob-4 absolute bottom-10 right-1/3 w-72 h-72 rounded-full bg-[#FF6D04]/14 blur-[110px]" />
+        </div>
 
         <div className="relative z-10 max-w-7xl mx-auto w-full flex-1 flex flex-col justify-between space-y-16">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 font-mono-tech text-xs text-[#F4F3EE]/85">
@@ -160,7 +168,7 @@ export function ContactFooterChapter({ onOpenResume }: { onOpenResume: () => voi
           </div>
 
           <div className="text-center space-y-3 py-6">
-            <p className="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-[#F4F3EE] drop-shadow-[0_6px_28px_rgba(12,11,9,0.85)]">
+            <p className="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-[#F4F3EE] drop-shadow-[0_6px_28px_rgba(4,20,30,0.85)]">
               NIKHIL RAWAT
             </p>
             <p className="font-mono-tech text-xs tracking-[0.28em] text-[#F4F3EE]/80 uppercase drop-shadow">

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { PROFILE, TECHNICAL_SKILLS } from '../../data/portfolio';
 import { jumpToSection } from '../ChapterMapNav';
 
@@ -13,13 +13,13 @@ export function SkillsChapter() {
       className="relative py-20 sm:py-28 px-4 sm:px-6 bg-[#04141E] border-t border-[#0E2C3E]"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left Statement Block matching wishwa.site Skills left pane */}
+        {/* Left Sticky Statement Block matching wishwa.site Skills left pane */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6 }}
-          className="md:col-span-1 lg:col-span-5 space-y-6"
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="md:col-span-1 lg:col-span-5 lg:sticky lg:top-24 space-y-6"
         >
           <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#95BAC6]">
             // 03 // SKILLS
@@ -38,14 +38,14 @@ export function SkillsChapter() {
           <button
             type="button"
             onClick={() => jumpToSection('act-contact')}
-            className="cursor-pointer inline-flex items-center gap-3 px-4 py-2.5 border border-[#F4F3EE]/35 text-[#F4F3EE] font-mono-tech text-xs uppercase tracking-[0.18em] hover:border-[#FF6D04] hover:text-[#FF6D04] transition-colors"
+            className="cursor-pointer inline-flex items-center gap-3 px-4 py-2.5 border border-[#64DBE8]/40 text-[#F4F3EE] font-mono-tech text-xs uppercase tracking-[0.18em] hover:border-[#FF6D04] hover:text-[#FF6D04] transition-colors"
           >
             <span>Contact Me</span>
             <Plus className="w-3.5 h-3.5 text-[#FF6D04]" />
           </button>
         </motion.div>
 
-        {/* Right Expandable Accordion Stack */}
+        {/* Right Smooth Expandable Accordion Stack */}
         <div className="md:col-span-1 lg:col-span-7 divide-y divide-[#12384F] border-t border-b border-[#12384F]">
           {TECHNICAL_SKILLS.map((cat, idx) => {
             const isOpen = openIndex === idx;
@@ -73,18 +73,28 @@ export function SkillsChapter() {
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div className="pt-4 pl-1 flex flex-wrap gap-2">
-                    {cat.items.map((item) => (
-                      <span
-                        key={item}
-                        className="px-3 py-1.5 rounded-md bg-[#071E2C] border border-[#12384F] font-mono-tech text-xs text-[#F4F3EE]"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pt-4 pl-1 flex flex-wrap gap-2">
+                        {cat.items.map((item) => (
+                          <span
+                            key={item}
+                            className="px-3 py-1.5 rounded-md bg-[#071E2C] border border-[#12384F] font-mono-tech text-xs text-[#F4F3EE] hover:border-[#64DBE8]/60 transition-colors"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

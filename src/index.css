@@ -47,16 +47,47 @@ body {
   font-family: var(--font-mono);
 }
 
-/* Subtle organic cinema film grain */
+/* Wishwa-style animated SVG fractalNoise film grain */
+@keyframes noise-anim {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 2%); }
+  40% { transform: translate(2%, -2%); }
+  60% { transform: translate(-1%, -2%); }
+  80% { transform: translate(2%, 1%); }
+}
+
 .cinema-grain {
   position: fixed;
-  inset: 0;
+  inset: -10%;
   pointer-events: none;
   z-index: 45;
-  opacity: 0.032;
-  background-image: radial-gradient(rgba(244, 243, 238, 0.72) 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noise-anim 0.45s steps(2) infinite;
 }
+
+/* Wishwa-style footer aurora blobs */
+@keyframes aurora-flow-1 {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  50% { transform: translate(8%, -6%) scale(1.12); }
+}
+@keyframes aurora-flow-2 {
+  0%, 100% { transform: translate(0%, 0%) scale(1.05); }
+  50% { transform: translate(-9%, 7%) scale(0.95); }
+}
+@keyframes aurora-flow-3 {
+  0%, 100% { transform: translate(0%, 0%) scale(0.96); }
+  50% { transform: translate(6%, 8%) scale(1.1); }
+}
+@keyframes aurora-flow-4 {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  50% { transform: translate(-7%, -5%) scale(1.08); }
+}
+
+.aurora-blob-1 { animation: aurora-flow-1 14s ease-in-out infinite; }
+.aurora-blob-2 { animation: aurora-flow-2 17s ease-in-out infinite; }
+.aurora-blob-3 { animation: aurora-flow-3 19s ease-in-out infinite; }
+.aurora-blob-4 { animation: aurora-flow-4 15s ease-in-out infinite; }
 
 /* Surface glass cards */
 .cinema-panel {
@@ -67,10 +98,10 @@ body {
 }
 
 .cinema-panel-accent {
-  background: rgba(100, 219, 232, 0.22);
+  background: rgba(100, 219, 232, 0.14);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 109, 4, 0.32);
+  border: 1px solid rgba(255, 109, 4, 0.34);
 }
 
 .preserve-3d {

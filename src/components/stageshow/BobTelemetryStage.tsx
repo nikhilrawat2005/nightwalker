@@ -72,7 +72,7 @@ export function BobTelemetryStage({ activeTab, onSelectTab }: { activeTab: Stage
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full bg-[#FF6D04]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#F4F3EE]/50" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#64DBE8]/80" />
           </div>
           <span className="font-mono-tech text-xs text-[#95BAC6]">{scene.windowTitle}</span>
         </div>
@@ -116,10 +116,12 @@ export function BobTelemetryStage({ activeTab, onSelectTab }: { activeTab: Stage
             const focused = activeBeat === idx;
             const Icon = idx === 0 ? ShieldCheck : idx === 1 ? Layers : idx === 2 ? GitBranch : Database;
             return (
-              <div
+              <button
                 key={step.label}
+                type="button"
+                onClick={() => setActiveBeat(idx)}
                 onMouseEnter={() => setActiveBeat(idx)}
-                className={`relative rounded-xl p-3 border transition-colors duration-200 ${
+                className={`relative cursor-pointer text-left rounded-xl p-3 border transition-colors duration-200 ${
                   focused
                     ? 'bg-[#FF6D04]/12 border-[#FF6D04]/65'
                     : 'bg-[#071E2C]/85 border-[#12384F]'
@@ -139,7 +141,7 @@ export function BobTelemetryStage({ activeTab, onSelectTab }: { activeTab: Stage
                     className="w-3.5 h-3.5 text-[#FF6D04] absolute -bottom-1.5 right-3 drop-shadow"
                   />
                 )}
-              </div>
+              </button>
             );
           })}
         </div>

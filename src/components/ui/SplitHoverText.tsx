@@ -1,23 +1,33 @@
+/**
+ * Wishwa-style staggered character-by-character vertical slot-machine flip on hover.
+ */
 export function SplitHoverText({ text, className = '' }: { text: string; className?: string }) {
   return (
-    <span className={`group/split inline-flex overflow-hidden relative leading-none ${className}`}>
-      <span className="inline-flex transition-transform duration-300 ease-out group-hover/split:-translate-y-full">
-        {text.split('').map((ch, idx) => (
-          <span key={`a-${idx}`} className="inline-block">
-            {ch === ' ' ? '\u00A0' : ch}
+    <span className={`group/flip relative inline-flex overflow-hidden leading-none ${className}`}>
+      {Array.from(text).map((char, idx) => {
+        const displayChar = char === ' ' ? '\u00A0' : char;
+        return (
+          <span
+            key={idx}
+            className="relative inline-block overflow-hidden"
+            style={{ lineHeight: 1.08 }}
+          >
+            <span
+              className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/flip:-translate-y-full"
+              style={{ transitionDelay: `${idx * 18}ms` }}
+            >
+              {displayChar}
+            </span>
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 inline-block translate-y-full text-[#FF6D04] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/flip:translate-y-0"
+              style={{ transitionDelay: `${idx * 18}ms` }}
+            >
+              {displayChar}
+            </span>
           </span>
-        ))}
-      </span>
-      <span
-        aria-hidden="true"
-        className="inline-flex absolute inset-0 text-[#FF6D04] translate-y-full transition-transform duration-300 ease-out group-hover/split:translate-y-0"
-      >
-        {text.split('').map((ch, idx) => (
-          <span key={`b-${idx}`} className="inline-block">
-            {ch === ' ' ? '\u00A0' : ch}
-          </span>
-        ))}
-      </span>
+        );
+      })}
     </span>
   );
 }

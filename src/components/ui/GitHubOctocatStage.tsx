@@ -125,7 +125,7 @@ export function GitHubOctocatStage() {
         {/* Right: Editorial Copy & Link */}
         <div className="flex-1 space-y-3 text-center sm:text-left">
           <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#071E2C] border border-[#12384F] font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#FF6D04]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6D04] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6D04] motion-safe:animate-pulse" />
             <span>OPEN SOURCE // GITHUB</span>
           </div>
           <p className="font-display font-semibold text-xl sm:text-2xl text-[#F4F3EE] leading-snug">

@@ -11,65 +11,81 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const leftSplitRef = useRef<HTMLDivElement>(null);
-  const centerWordRef = useRef<HTMLSpanElement>(null);
-  const rightSplitRef = useRef<HTMLDivElement>(null);
+  const leftHalvesRef = useRef<Array<HTMLSpanElement | null>>([]);
+  const rightHalvesRef = useRef<Array<HTMLSpanElement | null>>([]);
+  const smokyRef = useRef<HTMLDivElement>(null);
   const seamRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-
     const section = sectionRef.current;
-    if (!section) return;
+    if (!section || reduced) return;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: 'bottom top',
-          scrub: 0.7,
+          end: '+=1150',
+          pin: true,
+          scrub: 0.9,
+          anticipatePin: 1,
         },
       });
 
-      if (leftSplitRef.current) {
-        tl.to(leftSplitRef.current, { xPercent: -22, y: -36, opacity: 0.12, ease: 'none' }, 0);
-      }
-      if (centerWordRef.current) {
-        tl.to(centerWordRef.current, { scale: 1.08, letterSpacing: '0.08em', opacity: 0.18, ease: 'none' }, 0);
-      }
-      if (rightSplitRef.current) {
-        tl.to(rightSplitRef.current, { xPercent: 22, y: 36, opacity: 0.12, ease: 'none' }, 0);
-      }
+      leftHalvesRef.current.forEach((el, i) => {
+        if (!el) return;
+        tl.to(el, { xPercent: -(38 + i * 10), opacity: 0.08, ease: 'none' }, 0);
+      });
+
+      rightHalvesRef.current.forEach((el, i) => {
+        if (!el) return;
+        tl.to(el, { xPercent: 38 + i * 10, opacity: 0.08, ease: 'none' }, 0);
+      });
+
       if (seamRef.current) {
         tl.to(seamRef.current, { scaleX: 1, opacity: 0.9, ease: 'none' }, 0);
+      }
+
+      if (smokyRef.current) {
+        tl.fromTo(
+          smokyRef.current,
+          { opacity: 0, scale: 0.88, filter: 'blur(12px)' },
+          { opacity: 1, scale: 1, filter: 'blur(0px)', ease: 'none' },
+          0.18
+        );
       }
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
+  const words = [
+    { left: 'Nik', right: 'hil', cls: 'text-[#F4F3EE]' },
+    { left: 'Ra', right: 'wat', cls: 'text-[#64DBE8] drop-shadow-[0_0_32px_rgba(100,219,232,0.45)]' },
+    { left: 'Buil', right: 'der', cls: 'text-[#F4F3EE]/30' },
+  ];
+
   return (
     <section
       ref={sectionRef}
       id="act-prologue"
-      className="relative min-h-[100dvh] pt-24 pb-16 px-4 sm:px-6 flex flex-col justify-center items-center overflow-x-clip"
+      className="relative h-[100dvh] pt-20 pb-12 px-4 sm:px-6 flex flex-col justify-center items-center overflow-hidden"
     >
-      {/* Atmospheric Burgundy Spotlight */}
+      {/* Atmospheric Turquoise Spotlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 60% 45% at 50% 45%, rgba(100, 219, 232, 0.36), transparent 70%)',
+            'radial-gradient(ellipse 60% 45% at 50% 45%, rgba(100, 219, 232, 0.2), transparent 70%)',
         }}
       />
 
       {/* Massive Faint Watermark Type */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none hidden md:block absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-display font-extrabold text-[17vw] leading-none text-[#0A2638] tracking-tighter"
+        className="pointer-events-none select-none hidden md:block absolute bottom-2 right-6 font-display font-extrabold text-[12vw] leading-none text-[#0A2638]/70 tracking-tighter"
       >
         SYSTEMS
       </div>
@@ -81,7 +97,18 @@ export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
         className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(92vw,72rem)] h-[2px] bg-gradient-to-r from-[#64DBE8] via-[#FF6D04] to-[#64DBE8] opacity-0 scale-x-0 z-10"
       />
 
-      <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col items-center text-center space-y-10">
+      {/* Smoky Center Overlay Revealed as Name Splits */}
+      <div
+        ref={smokyRef}
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-20 opacity-0"
+      >
+        <p className="font-editorial italic text-3xl sm:text-5xl lg:text-6xl text-[#FF6D04] tracking-wide text-center px-6">
+          Architecting AI &amp; Motion Worlds
+        </p>
+      </div>
+
+      <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col items-center text-center space-y-8">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -92,26 +119,34 @@ export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
         </motion.div>
 
         {/* Grand Full-Width Split Typography */}
-        <h1 className="font-display font-extrabold tracking-tight leading-[0.86] text-[15vw] sm:text-[12vw] lg:text-[9.5rem] xl:text-[11rem] select-none w-full">
-          <div ref={leftSplitRef} className="will-change-transform">
-            <span className="block text-[#F4F3EE]">Nikhil</span>
-          </div>
-          <span
-            ref={centerWordRef}
-            className="block text-[#64DBE8] drop-shadow-[0_0_32px_rgba(100, 219, 232,0.65)] will-change-transform my-1 sm:my-0"
-          >
-            Rawat
-          </span>
-          <div ref={rightSplitRef} className="will-change-transform">
-            <span className="block text-[#F4F3EE]/30">Builder</span>
-          </div>
+        <h1 className="font-display font-extrabold tracking-tight leading-[0.86] text-[14.5vw] sm:text-[11.5vw] lg:text-[9.2rem] xl:text-[10.8rem] select-none w-full">
+          {words.map((w, idx) => (
+            <span key={w.left} className={`flex justify-center whitespace-nowrap ${w.cls}`}>
+              <span
+                ref={(el) => {
+                  leftHalvesRef.current[idx] = el;
+                }}
+                className="inline-block will-change-transform"
+              >
+                {w.left}
+              </span>
+              <span
+                ref={(el) => {
+                  rightHalvesRef.current[idx] = el;
+                }}
+                className="inline-block will-change-transform"
+              >
+                {w.right}
+              </span>
+            </span>
+          ))}
         </h1>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.14 }}
-          className="border-t border-[#12384F] pt-6 space-y-5 max-w-2xl w-full flex flex-col items-center"
+          className="border-t border-[#12384F] pt-5 space-y-4 max-w-2xl w-full flex flex-col items-center"
         >
           <p className="font-mono-tech text-xs sm:text-sm text-[#95BAC6] leading-relaxed lowercase">
             systems engineer building distributed ai platforms, vision pipelines, shipped freelance products, and mountain frames.
@@ -148,7 +183,7 @@ export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
             <span className="text-[#95BAC6]">Delhi NCR, India</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <button
               type="button"
               onClick={() => jumpToSection('act-work')}

@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { ChapterMapNav } from './components/ChapterMapNav';
 import { SmoothScroll } from './components/SmoothScroll';
 import { PrologueHero } from './components/chapters/PrologueHero';
@@ -44,8 +45,9 @@ export function App() {
   }, []);
 
   return (
-    <SmoothScroll scrollProgressRef={scrollProgressRef}>
-      <div className="relative min-h-screen text-[#F4F3EE]">
+    <MotionConfig reducedMotion="user">
+      <SmoothScroll scrollProgressRef={scrollProgressRef}>
+        <div className="relative min-h-[100dvh] text-[#F4F3EE]">
         <div className="cinema-grain" aria-hidden="true" />
         <EditorialCursor />
 
@@ -65,8 +67,9 @@ export function App() {
         </main>
 
         <ResumeSpecModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
-      </div>
-    </SmoothScroll>
+        </div>
+      </SmoothScroll>
+    </MotionConfig>
   );
 }
 
