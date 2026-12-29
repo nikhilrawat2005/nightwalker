@@ -159,7 +159,7 @@ export function PrologueHero() {
               <SplitHoverText text="LeetCode" />
             </a>
             <span className="text-[#4A4840]">·</span>
-            <span className="text-[#9A9182]">Delhi NCR, India</span>
+            <span className="text-[#9A9182]">Indirapuram, Ghaziabad</span>
           </div>
         </motion.div>
       </div>

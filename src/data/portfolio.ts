@@ -50,7 +50,7 @@ export const PROFILE = {
   name: 'Nikhil Rawat',
   title: 'AI Systems Engineer & Freelance Builder',
   subtitle: 'Architecting multi-client AI platforms, computer vision engines, automated digital commerce, production client websites, and mountain photography.',
-  location: 'Ghaziabad, IN',
+  location: 'Indirapuram, Ghaziabad',
   hometown: 'Ranikhet, Uttarakhand',
   coordinates: '28.6692 N / 77.4538 E',
   email: 'nikhil2005114@gmail.com',

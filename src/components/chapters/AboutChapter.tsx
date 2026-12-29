@@ -69,10 +69,10 @@ export function AboutChapter() {
             <span className="font-mono-tech text-xs text-[#4A4840] shrink-0 pt-1">(20)</span>
             <div className="flex flex-col gap-5 max-w-[400px]">
               <p className="text-sm sm:text-base text-[#EDEADF] font-normal leading-[1.7]">
-                My name is Nikhil Rawat. I build distributed AI platforms, ArcFace computer vision engines, and production client websites from Delhi NCR.
+                My name is Nikhil Rawat. Based in Indirapuram, Ghaziabad and studying Computer Science at ABES Engineering College, I build distributed AI platforms, ArcFace computer vision engines, and production client websites.
               </p>
               <p className="text-sm sm:text-base text-[#9A9182] font-normal leading-[1.7]">
-                From orchestrating 11 cloud runners in BoB to shipping Yagya Foods, The Falcon Tour, Abracore Global, and Pookie Wishes, I obsess over clean systems and unforgettable interfaces.
+                Originally from Ranikhet, Uttarakhand, I split my time between engineering systems—from 11 cloud runners in BoB to shipping Yagya Foods, The Falcon Tour, Abracore Global, and Pookie Wishes—and capturing mountain frames.
               </p>
               <button
                 type="button"

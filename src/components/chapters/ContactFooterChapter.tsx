@@ -83,9 +83,11 @@ export function ContactFooterChapter() {
               <p className="font-sans font-semibold text-lg sm:text-xl text-[#0C0B09] leading-snug">
                 Available for SDE roles, <span className="font-editorial italic font-semibold">AI systems</span>, and high-craft full-stack builds.
               </p>
-              <p className="font-mono-tech text-xs text-[#4A4840]">
-                {PROFILE.location} · {PROFILE.hometown}
-              </p>
+              <div className="space-y-1 font-mono-tech text-xs text-[#4A4840]">
+                <p>Based in {PROFILE.location}</p>
+                <p>{PROFILE.education.institution}</p>
+                <p>Hometown: {PROFILE.hometown}</p>
+              </div>
               <div className="flex lg:justify-end">
                 <a
                   href={`mailto:${PROFILE.email}`}
@@ -160,8 +162,8 @@ export function ContactFooterChapter() {
             <p className="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-[#EDEADF] drop-shadow-[0_6px_28px_rgba(12,11,9,0.85)]">
               NIKHIL RAWAT
             </p>
-            <p className="font-mono-tech text-xs tracking-[0.28em] text-[#EDEADF]/80 uppercase drop-shadow">
-              || ABESEC GHAZIABAD · RANIKHET ||
+            <p className="font-mono-tech text-xs tracking-[0.24em] text-[#EDEADF]/80 uppercase drop-shadow">
+              || INDIRAPURAM, GHAZIABAD · ABESEC · RANIKHET ||
             </p>
           </div>
 

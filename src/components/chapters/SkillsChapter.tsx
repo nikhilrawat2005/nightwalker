@@ -26,7 +26,7 @@ export function SkillsChapter() {
           </span>
 
           <h2 className="font-display font-black text-2xl sm:text-3xl lg:text-[2.25rem] uppercase leading-[1.18] tracking-tight text-[#EDEADF] max-w-[540px]">
-            Computer science engineer in Delhi NCR, specialized in AI &amp; full-stack, passionate about distributed systems and 3D web.
+            Computer science undergraduate at ABES Engineering College, based in Indirapuram, Ghaziabad — building distributed AI systems, full-stack products, and 3D web.
           </h2>
 
           <button
