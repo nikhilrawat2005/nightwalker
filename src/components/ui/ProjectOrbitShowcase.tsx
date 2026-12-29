@@ -59,8 +59,8 @@ export function ProjectOrbitShowcase() {
             });
           }
 
-          const staggerStep = 0.056;
-          const cardSpan = 1 - staggerStep * Math.max(1, count - 1); // ~0.664 for 7 cards
+          const staggerStep = 0.044;
+          const cardSpan = 1 - staggerStep * Math.max(1, count - 1);
 
           cardsRef.current.forEach((el, idx) => {
             if (!el) return;
@@ -149,10 +149,10 @@ export function ProjectOrbitShowcase() {
         }}
       />
 
-      {/* Persistent Center Line inside the Orbit */}
+      {/* Persistent Center Line inside the Orbit (No Box) */}
       <div
         ref={centerLineRef}
-        className="relative z-25 text-center max-w-md sm:max-w-xl mx-auto px-6 py-4 rounded-2xl bg-[#0C0B09]/65 backdrop-blur-sm border border-[#E8521A]/25 space-y-1.5 will-change-transform pointer-events-none"
+        className="relative z-25 text-center max-w-md sm:max-w-xl mx-auto px-4 space-y-1.5 will-change-transform pointer-events-none"
       >
         <span className="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#E8521A]">
           // BEYOND THE FLAGSHIPS

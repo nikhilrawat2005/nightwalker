@@ -367,6 +367,26 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     accent: '#E8521A',
     targetSection: 'act-work',
   },
+  {
+    id: 'eksathi',
+    label: 'Ek Sathi',
+    category: '03 // PLATFORM',
+    title: 'Ek Sathi',
+    subtitle: 'Community & Companion Platform',
+    texture: './assets/media/ek-sathi.png',
+    accent: '#E8521A',
+    targetSection: 'act-work',
+  },
+  {
+    id: 'pyaas',
+    label: 'Pyaas',
+    category: '03 // INITIATIVE',
+    title: 'Pyaas',
+    subtitle: 'Editorial Web Experience',
+    texture: './assets/media/pyaas.png',
+    accent: '#E8521A',
+    targetSection: 'act-work',
+  },
 ];
 
 export const CREDENTIALS: CredentialItem[] = [
