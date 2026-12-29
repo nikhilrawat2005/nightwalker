@@ -41,15 +41,15 @@ function HimalayanRidgeMesh({ scrollProgressRef }: { scrollProgressRef: React.Mu
   return (
     <>
       <mesh ref={solidRef} geometry={geometry} position={[0, -3.37, -11]}>
-        <meshStandardMaterial color="#051824" roughness={0.8} metalness={0.35} />
+        <meshStandardMaterial color="#0C0B09" roughness={0.8} metalness={0.35} />
       </mesh>
       <mesh ref={wireRef} geometry={geometry} position={[0, -3.35, -11]}>
         <meshStandardMaterial
-          color="#64DBE8"
+          color="#E8521A"
           wireframe
           transparent
           opacity={0.62}
-          emissive="#64DBE8"
+          emissive="#E8521A"
           emissiveIntensity={0.85}
         />
       </mesh>
@@ -110,21 +110,21 @@ function FloatingMonoliths({ scrollProgressRef }: { scrollProgressRef: React.Mut
         <mesh ref={coreRef}>
           <octahedronGeometry args={[1.25, 1]} />
           <meshStandardMaterial
-            color="#FF6D04"
+            color="#E8521A"
             wireframe
             transparent
             opacity={0.78}
-            emissive="#FF6D04"
+            emissive="#E8521A"
             emissiveIntensity={0.65}
           />
         </mesh>
         <mesh ref={ring1Ref} rotation={[0.65, 0.2, 0]}>
           <torusGeometry args={[2.35, 0.025, 16, 110]} />
-          <meshStandardMaterial color="#F4F3EE" metalness={0.85} roughness={0.22} emissive="#64DBE8" emissiveIntensity={0.45} />
+          <meshStandardMaterial color="#EDEADF" metalness={0.85} roughness={0.22} emissive="#E8521A" emissiveIntensity={0.45} />
         </mesh>
         <mesh ref={ring2Ref} rotation={[-0.45, 0.5, 0.2]}>
           <torusGeometry args={[3.0, 0.02, 16, 110]} />
-          <meshStandardMaterial color="#64DBE8" metalness={0.9} roughness={0.2} emissive="#FF6D04" emissiveIntensity={0.38} />
+          <meshStandardMaterial color="#E8521A" metalness={0.9} roughness={0.2} emissive="#E8521A" emissiveIntensity={0.38} />
         </mesh>
       </group>
 
@@ -139,10 +139,10 @@ function FloatingMonoliths({ scrollProgressRef }: { scrollProgressRef: React.Mut
         >
           <dodecahedronGeometry args={[0.7, 0]} />
           <meshStandardMaterial
-            color="#0A2638"
+            color="#18170F"
             metalness={0.86}
             roughness={0.22}
-            emissive="#64DBE8"
+            emissive="#E8521A"
             emissiveIntensity={0.42}
           />
         </mesh>
@@ -179,7 +179,7 @@ function NightStarDust({ scrollProgressRef }: { scrollProgressRef: React.Mutable
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={0.085} color="#F4F3EE" transparent opacity={0.72} sizeAttenuation />
+      <pointsMaterial size={0.085} color="#EDEADF" transparent opacity={0.72} sizeAttenuation />
     </points>
   );
 }
@@ -240,7 +240,7 @@ export function CinemaStage3D({ scrollProgressRef }: { scrollProgressRef: React.
       className="fixed inset-0 -z-10 pointer-events-none"
       style={{
         background:
-          'radial-gradient(ellipse 75% 55% at 75% 22%, rgba(100, 219, 232, 0.34), transparent 62%), linear-gradient(180deg, #04141E 0%, #071E2C 55%, #04141E 100%)',
+          'radial-gradient(ellipse 75% 55% at 75% 22%, rgba(232, 82, 26, 0.34), transparent 62%), linear-gradient(180deg, #0C0B09 0%, #131210 55%, #0C0B09 100%)',
       }}
     />
   );
@@ -254,7 +254,7 @@ export function CinemaStage3D({ scrollProgressRef }: { scrollProgressRef: React.
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 68% 48% at 72% 20%, rgba(100, 219, 232, 0.26), transparent 65%), radial-gradient(ellipse 40% 35% at 25% 75%, rgba(255, 109, 4, 0.05), transparent 60%)',
+              'radial-gradient(ellipse 68% 48% at 72% 20%, rgba(232, 82, 26, 0.26), transparent 65%), radial-gradient(ellipse 40% 35% at 25% 75%, rgba(232, 82, 26, 0.05), transparent 60%)',
           }}
         />
         <Canvas
@@ -263,10 +263,10 @@ export function CinemaStage3D({ scrollProgressRef }: { scrollProgressRef: React.
           camera={{ position: [0, 1.25, 8.6], fov: 46, near: 0.1, far: 100 }}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         >
-          <fog attach="fog" args={['#04141E', 9, 36]} />
+          <fog attach="fog" args={['#0C0B09', 9, 36]} />
           <ambientLight intensity={0.6} />
-          <directionalLight position={[7, 10, 5]} intensity={1.35} color="#64DBE8" />
-          <pointLight position={[-6, 3, -4]} intensity={0.9} color="#FF6D04" />
+          <directionalLight position={[7, 10, 5]} intensity={1.35} color="#E8521A" />
+          <pointLight position={[-6, 3, -4]} intensity={0.9} color="#E8521A" />
           <CameraRig scrollProgressRef={scrollProgressRef} pointerRef={pointerRef} />
           <HimalayanRidgeMesh scrollProgressRef={scrollProgressRef} />
           <FloatingMonoliths scrollProgressRef={scrollProgressRef} />

@@ -145,21 +145,21 @@ export function ProjectOrbitShowcase() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 50%, rgba(100, 219, 232, 0.16), transparent 65%)',
+            'radial-gradient(circle at 50% 50%, rgba(232, 82, 26, 0.16), transparent 65%)',
         }}
       />
 
       {/* Persistent Center Line inside the Orbit */}
       <div
         ref={centerLineRef}
-        className="relative z-25 text-center max-w-md sm:max-w-xl mx-auto px-6 py-4 rounded-2xl bg-[#04141E]/65 backdrop-blur-sm border border-[#64DBE8]/25 space-y-1.5 will-change-transform pointer-events-none"
+        className="relative z-25 text-center max-w-md sm:max-w-xl mx-auto px-6 py-4 rounded-2xl bg-[#0C0B09]/65 backdrop-blur-sm border border-[#E8521A]/25 space-y-1.5 will-change-transform pointer-events-none"
       >
-        <span className="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#FF6D04]">
+        <span className="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#E8521A]">
           // BEYOND THE FLAGSHIPS
         </span>
-        <h3 className="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl tracking-tight text-[#F4F3EE]">
+        <h3 className="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl tracking-tight text-[#EDEADF]">
           That&apos;s not all{' '}
-          <span className="font-editorial italic font-normal text-[#FF6D04]">I have done.</span>
+          <span className="font-editorial italic font-normal text-[#E8521A]">I have done.</span>
         </h3>
       </div>
 
@@ -170,10 +170,10 @@ export function ProjectOrbitShowcase() {
           ref={(el) => {
             cardsRef.current[idx] = el;
           }}
-          className="absolute w-[150px] sm:w-[195px] aspect-[16/10] rounded-xl overflow-hidden border border-[#64DBE8]/55 bg-[#04141E] will-change-transform"
+          className="absolute w-[150px] sm:w-[195px] aspect-[16/10] rounded-xl overflow-hidden border border-[#E8521A]/55 bg-[#0C0B09] will-change-transform"
           style={{
             boxShadow:
-              '0 0 18px rgba(100, 219, 232, 0.32), 0 0 7px rgba(255, 109, 4, 0.14)',
+              '0 0 18px rgba(232, 82, 26, 0.32), 0 0 7px rgba(232, 82, 26, 0.14)',
           }}
         >
           <img
@@ -183,11 +183,11 @@ export function ProjectOrbitShowcase() {
             decoding="async"
             className="w-full h-full object-contain p-1"
           />
-          <div className="absolute inset-x-0 bottom-0 px-2.5 py-1 bg-gradient-to-t from-[#04141E] via-[#04141E]/80 to-transparent flex items-center justify-between">
-            <span className="font-mono-tech text-[9px] uppercase tracking-wider text-[#F4F3EE] truncate">
+          <div className="absolute inset-x-0 bottom-0 px-2.5 py-1 bg-gradient-to-t from-[#0C0B09] via-[#0C0B09]/80 to-transparent flex items-center justify-between">
+            <span className="font-mono-tech text-[9px] uppercase tracking-wider text-[#EDEADF] truncate">
               {item.label}
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6D04] shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E8521A] shrink-0" />
           </div>
         </div>
       ))}

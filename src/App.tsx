@@ -47,7 +47,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <SmoothScroll scrollProgressRef={scrollProgressRef}>
-        <div className="relative min-h-[100dvh] text-[#F4F3EE]">
+        <div className="relative min-h-[100dvh] text-[#EDEADF]">
         <div className="cinema-grain" aria-hidden="true" />
         <EditorialCursor />
 

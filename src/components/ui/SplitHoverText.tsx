@@ -20,7 +20,7 @@ export function SplitHoverText({ text, className = '' }: { text: string; classNa
             </span>
             <span
               aria-hidden="true"
-              className="absolute inset-0 inline-block translate-y-full text-[#FF6D04] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/flip:translate-y-0"
+              className="absolute inset-0 inline-block translate-y-full text-[#E8521A] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/flip:translate-y-0"
               style={{ transitionDelay: `${idx * 18}ms` }}
             >
               {displayChar}
