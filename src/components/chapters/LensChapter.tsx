@@ -39,12 +39,25 @@ function HonorIcon({ icon }: { icon: HonorItem['icon'] }) {
   }
 }
 
-const FILM_STRIPS = [
-  { photos: PINBOARD_PHOTOS.slice(0, 9), dir: 'ltr' as const, tilt: '-rotate-2', delay: '0s' },
-  { photos: PINBOARD_PHOTOS.slice(9, 17), dir: 'rtl' as const, tilt: 'rotate-[1.6deg]', delay: '-5s' },
-  { photos: PINBOARD_PHOTOS.slice(17, 25), dir: 'ltr' as const, tilt: '-rotate-[1.4deg]', delay: '-9s' },
-  { photos: PINBOARD_PHOTOS.slice(25, 33), dir: 'rtl' as const, tilt: 'rotate-2', delay: '-3s' },
-];
+// Single-screen organic scatter on a 7x5 dark blackboard so all 33 photos fit cleanly
+// with natural drop-like tilts and >60% visibility on every frame
+function getBoardSpot(idx: number) {
+  const col = idx % 7;
+  const row = Math.floor(idx / 7);
+  const hashA = Math.sin(idx * 12.9898) * 43758.5453;
+  const hashB = Math.sin(idx * 78.233) * 43758.5453;
+  const hashC = Math.sin(idx * 39.425) * 43758.5453;
+  const r1 = hashA - Math.floor(hashA);
+  const r2 = hashB - Math.floor(hashB);
+  const r3 = hashC - Math.floor(hashC);
+
+  const leftPct = 2.5 + col * 13.6 + (r1 - 0.5) * 2.2;
+  const topPct = 3 + row * 17.5 + (r2 - 0.5) * 3.0;
+  const rot = (r3 - 0.5) * 18; // -9deg to +9deg
+  const zIndex = 5 + ((idx * 7) % 12);
+
+  return { leftPct, topPct, rot, zIndex };
+}
 
 export function LensChapter() {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
@@ -155,48 +168,51 @@ export function LensChapter() {
         </div>
       </motion.div>
 
-      {/* 4 Tilted 35mm Film Roll Strips Bouncing Side-to-Side */}
-      <div className="w-full py-4 space-y-4 overflow-hidden select-none">
-        {FILM_STRIPS.map((strip, rowIdx) => (
-          <div
-            key={rowIdx}
-            className={`film-strip relative w-[108%] -ml-[4%] bg-[#080706] border-y border-[#242219] py-2 shadow-2xl ${strip.tilt}`}
-          >
-            {/* Top 35mm Sprocket Holes */}
-            <div aria-hidden="true" className="film-sprockets h-2 w-full mb-1.5" />
-
-            {/* Bouncing Film Frames */}
-            <div className="overflow-hidden flex justify-center">
-              <div
-                className={`flex items-center gap-2.5 px-4 w-max will-change-transform ${
-                  strip.dir === 'ltr' ? 'film-track-ltr' : 'film-track-rtl'
-                }`}
-                style={{ animationDelay: strip.delay }}
+      {/* Single-Screen Black Cardboard Photo Dump */}
+      <div className="max-w-[96rem] mx-auto px-3 sm:px-6">
+        <div
+          className="relative h-[74dvh] min-h-[520px] max-h-[780px] w-full rounded-2xl border border-[#242219] bg-[#080706] shadow-2xl overflow-hidden"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 50% 45%, rgba(232, 82, 26, 0.06), transparent 65%)',
+          }}
+        >
+          {PINBOARD_PHOTOS.map((src, idx) => {
+            const spot = getBoardSpot(idx);
+            return (
+              <motion.button
+                key={`${src}_${idx}`}
+                type="button"
+                onClick={() => setLightboxSrc(src)}
+                aria-label={`View photograph ${idx + 1}`}
+                initial={{ opacity: 0, scale: 0.8, y: -24, rotate: spot.rot * 1.5 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0, rotate: spot.rot }}
+                whileHover={{ scale: 1.18, rotate: 0, zIndex: 80 }}
+                viewport={{ once: true, margin: '-20px' }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 240,
+                  damping: 20,
+                  delay: (idx % 10) * 0.025,
+                }}
+                style={{
+                  left: `${spot.leftPct}%`,
+                  top: `${spot.topPct}%`,
+                  zIndex: spot.zIndex,
+                }}
+                className="cursor-pointer absolute w-[19vw] sm:w-[12.5vw] lg:w-[9.5vw] max-w-[148px] p-1 bg-[#EDEADF] shadow-[0_12px_26px_rgba(0,0,0,0.85)] rounded-[2px] will-change-transform"
               >
-                {strip.photos.map((src, idx) => (
-                  <button
-                    key={`${src}_${idx}`}
-                    type="button"
-                    onClick={() => setLightboxSrc(src)}
-                    aria-label={`Inspect film frame ${rowIdx * 8 + idx + 1}`}
-                    className="cursor-pointer group relative shrink-0 h-24 sm:h-32 p-1 bg-[#131210] border border-[#242219] rounded-[2px] hover:border-[#E8521A] hover:scale-105 transition-transform duration-300"
-                  >
-                    <img
-                      src={src}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-auto object-contain block"
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom 35mm Sprocket Holes */}
-            <div aria-hidden="true" className="film-sprockets h-2 w-full mt-1.5" />
-          </div>
-        ))}
+                <img
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto block"
+                />
+              </motion.button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Photo Lightbox Modal */}
@@ -224,7 +240,7 @@ export function LensChapter() {
             <div className="max-h-[75dvh] rounded-xl overflow-hidden bg-black flex items-center justify-center">
               <img
                 src={lightboxSrc}
-                alt="Selected film frame"
+                alt="Selected photograph"
                 width={1200}
                 height={900}
                 className="max-h-[75dvh] w-auto object-contain"
