@@ -100,11 +100,11 @@ export function ContactFooterChapter() {
         </div>
       </section>
 
-      {/* Full-Bleed Merged Horizon Atmospheric Footer with Aurora Flow */}
+      {/* Full-Bleed Atmospheric Footer with Aurora Flow */}
       <footer className="relative bg-[#0C0B09] text-[#EDEADF] overflow-hidden min-h-[520px] sm:min-h-[600px] flex flex-col justify-between px-4 sm:px-6 pt-20 pb-10">
         <img
-          src="./assets/media/nikhil-footer-horizon.jpg"
-          alt="Nikhil Rawat overlooking Himalayan sunrise peaks"
+          src="./assets/media/nikhil-footer-bg.jpg"
+          alt="Nikhil Rawat atmospheric footer photograph"
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-70"
         />
