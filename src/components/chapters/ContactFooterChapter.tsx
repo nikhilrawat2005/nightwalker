@@ -1,13 +1,26 @@
-import { ArrowRight, ArrowUp, ExternalLink, Mail, Phone } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowRight, ArrowUp, ExternalLink, Mail, Phone, RotateCw } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio';
 import { SplitHoverText } from '../ui/SplitHoverText';
-import { PerspectiveCard3D } from '../ui/PerspectiveCard3D';
 import { jumpToSection } from '../ChapterMapNav';
 
+const POETRY_LINES = [
+  'एक पंछी की मैं ख़्वाहिश लिए बैठा हूँ,',
+  'खुले आसमान का जो ख़्वाब है लिए बैठा हूँ।',
+  'तक़दीर बदल दूँ ख़ुद की इन पंखों से,',
+  'ये आस लिए बैठा हूँ।',
+  'अपनी ख़ामोश सी आवाज़ में ये अल्फ़ाज़ लिए बैठा हूँ,',
+  'मुक़द्दर बदल दे फिर वो ख़ुदा —',
+  'इस ज़मीन का मैं आसमान लिए बैठा हूँ।',
+];
+
 export function ContactFooterChapter() {
+  const [flipped, setFlipped] = useState(false);
+
   return (
     <div id="act-contact" className="relative bg-[#0C0B09] pt-10 overflow-x-clip">
-      {/* Rising Cream Circular Dome Transition matching wishwa.site */}
+      {/* Rising Cream Circular Dome Transition */}
       <div className="relative">
         <div
           aria-hidden="true"
@@ -15,7 +28,7 @@ export function ContactFooterChapter() {
         />
       </div>
 
-      {/* Inverted High-Contrast Light Cream Canvas matching wishwa.site */}
+      {/* Inverted High-Contrast Light Cream Canvas */}
       <section className="bg-[#EDEADF] text-[#0C0B09] px-4 sm:px-6 pb-20 sm:pb-28 -mt-2">
         <div className="max-w-7xl mx-auto space-y-12">
           <h2 className="font-display font-black uppercase text-5xl sm:text-7xl lg:text-[7.5rem] leading-[0.88] tracking-tight text-[#0C0B09]">
@@ -63,19 +76,96 @@ export function ContactFooterChapter() {
               </div>
             </div>
 
-            {/* Center Merged Horizon Portrait Frame */}
-            <div className="md:col-span-1 lg:col-span-4">
-              <PerspectiveCard3D intensity={8}>
-                <div className="relative aspect-[4/5] max-w-sm mx-auto rounded overflow-hidden border border-[#242219]/10 bg-[#131210] shadow-md">
-                  <img
-                    src="./assets/media/nikhil-footer-bg.jpg"
-                    alt="Nikhil Rawat monochrome portrait"
-                    width={780}
-                    height={1040}
-                    className="w-full h-full object-cover object-center grayscale"
-                  />
-                </div>
-              </PerspectiveCard3D>
+            {/* Center 3D Flipping Card (Front: B&W Photo | Back: Hindi Poetry) + Aesthetic Nightwalker Line */}
+            <div className="md:col-span-1 lg:col-span-4 flex flex-col items-center space-y-5">
+              <div
+                className="w-full max-w-sm"
+                style={{ perspective: '1200px' }}
+                onMouseEnter={() => setFlipped(true)}
+                onMouseLeave={() => setFlipped(false)}
+              >
+                <button
+                  type="button"
+                  onClick={() => setFlipped((f) => !f)}
+                  aria-label={flipped ? 'Flip card back to photograph' : 'Flip card to read poetry'}
+                  className="cursor-pointer relative w-full aspect-[4/5] text-left transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] preserve-3d"
+                  style={{
+                    transformStyle: 'preserve-3d',
+                    transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+                  }}
+                >
+                  {/* Front: B&W Portrait */}
+                  <div
+                    className="absolute inset-0 rounded-lg overflow-hidden border border-[#242219]/15 bg-[#131210] shadow-xl"
+                    style={{ backfaceVisibility: 'hidden' }}
+                  >
+                    <img
+                      src="./assets/media/nikhil-footer-bg.jpg"
+                      alt="Nikhil Rawat monochrome portrait"
+                      width={780}
+                      height={1040}
+                      className="w-full h-full object-cover object-center grayscale"
+                    />
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0C0B09]/80 text-[#EDEADF] font-mono-tech text-[10px] uppercase tracking-wider">
+                      <RotateCw className="w-3 h-3 text-[#E8521A]" />
+                      <span>Flip</span>
+                    </span>
+                  </div>
+
+                  {/* Back: Hindi Poetry */}
+                  <div
+                    className="absolute inset-0 rounded-lg overflow-hidden border border-[#E8521A]/40 bg-[#0C0B09] text-[#EDEADF] p-6 sm:p-7 flex flex-col justify-between shadow-xl"
+                    style={{
+                      backfaceVisibility: 'hidden',
+                      transform: 'rotateY(180deg)',
+                      backgroundImage:
+                        'radial-gradient(circle at 80% 15%, rgba(232, 82, 26, 0.16), transparent 55%)',
+                    }}
+                  >
+                    <div className="space-y-1 border-b border-[#242219] pb-3">
+                      <span className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#E8521A]">
+                        // ज़मीन का आसमान
+                      </span>
+                      <p className="font-editorial italic text-lg text-[#EDEADF]/85">
+                        Let Me Be Alive
+                      </p>
+                    </div>
+
+                    <div
+                      className="space-y-2.5 text-[14px] sm:text-[15px] leading-[1.75] text-[#EDEADF]/95 my-auto py-2"
+                      style={{ fontFamily: "'Noto Serif Devanagari', Georgia, serif" }}
+                    >
+                      {POETRY_LINES.map((line, i) => (
+                        <p key={i} className={i === 3 || i === 6 ? 'pb-1.5' : ''}>
+                          {line}
+                        </p>
+                      ))}
+                    </div>
+
+                    <div className="pt-3 border-t border-[#242219] flex items-center justify-between">
+                      <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[#9A9182]">
+                        Tap to return
+                      </span>
+                      <span className="font-editorial italic text-base text-[#E8521A]">
+                        — by Nightwalker
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              </div>
+
+              {/* Aesthetic Mixed-Font Nightwalker Line */}
+              <p className="text-center leading-relaxed px-2">
+                <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#4A4840]">
+                  Sometimes,{' '}
+                </span>
+                <span className="font-editorial italic text-xl text-[#0C0B09]/85">
+                  you can also call me{' '}
+                </span>
+                <span className="font-display font-extrabold text-xl tracking-tight text-[#E8521A]">
+                  Nightwalker.
+                </span>
+              </p>
             </div>
 
             {/* Right Availability Brief */}
@@ -102,7 +192,7 @@ export function ContactFooterChapter() {
         </div>
       </section>
 
-      {/* Full-Bleed Atmospheric Footer with Aurora Flow */}
+      {/* Full-Bleed Merged Horizon Atmospheric Footer with Aurora Flow */}
       <footer className="relative bg-[#0C0B09] text-[#EDEADF] overflow-hidden min-h-[520px] sm:min-h-[600px] flex flex-col justify-between px-4 sm:px-6 pt-20 pb-10">
         <img
           src="./assets/media/nikhil-footer-horizon.jpg"
@@ -158,14 +248,24 @@ export function ContactFooterChapter() {
             </div>
           </div>
 
-          <div className="text-center space-y-3 py-6">
-            <p className="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-[#EDEADF] drop-shadow-[0_6px_28px_rgba(12,11,9,0.85)]">
-              NIKHIL RAWAT
+          {/* Hindi Fade-In Transition Signature */}
+          <motion.div
+            initial={{ opacity: 0, y: 28, filter: 'blur(8px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center space-y-3 py-6"
+          >
+            <p
+              className="text-5xl sm:text-7xl lg:text-8xl tracking-wide text-[#EDEADF] drop-shadow-[0_6px_28px_rgba(12,11,9,0.85)]"
+              style={{ fontFamily: "'Rozha One', 'Noto Serif Devanagari', Georgia, serif" }}
+            >
+              निखिल रावत
             </p>
             <p className="font-mono-tech text-xs tracking-[0.24em] text-[#EDEADF]/80 uppercase drop-shadow">
               || RANIKHET, UTTARAKHAND ||
             </p>
-          </div>
+          </motion.div>
 
           <div className="pt-6 border-t border-[#EDEADF]/15 flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] text-[#EDEADF]/80">
             <span>NR // ALL SYSTEMS VERIFIED</span>
