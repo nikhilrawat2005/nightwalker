@@ -489,7 +489,6 @@ export const PINBOARD_PHOTOS: string[] = [
   './assets/photos/IMG_20260131_174018546.jpg',
   './assets/photos/IMG_20260131_175323926 (1).jpg',
   './assets/photos/IMG_20260203_123321156 (2).jpg',
-  './assets/photos/IMG_20260203_123324829.jpg',
   './assets/photos/IMG_20260306_192604401 (1).jpg',
   './assets/photos/IMG_20260331_184654828.jpg',
 ];
