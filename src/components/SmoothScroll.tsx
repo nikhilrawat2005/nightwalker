@@ -20,9 +20,10 @@ export function SmoothScroll({ children, scrollProgressRef }: SmoothScrollProps)
 
     const lenis = new Lenis({
       autoRaf: false,
-      duration: 1.15,
+      lerp: 0.075,
+      duration: 1.35,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 0.9,
     });
 
     const onLenisScroll = ({ progress }: { progress: number }) => {

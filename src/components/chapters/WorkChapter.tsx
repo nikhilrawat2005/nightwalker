@@ -3,9 +3,11 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'motion/react';
 import { ArrowUpRight, Cpu, Github, Pause, Play, Volume2, VolumeX } from 'lucide-react';
-import { FLAGSHIP_PROJECTS, PROFILE, VENTURES_AND_FREELANCE } from '../../data/portfolio';
+import { FLAGSHIP_PROJECTS, VENTURES_AND_FREELANCE } from '../../data/portfolio';
 import { BobTelemetryStage } from '../stageshow/BobTelemetryStage';
+import { GitHubOctocatStage } from '../ui/GitHubOctocatStage';
 import { PerspectiveCard3D } from '../ui/PerspectiveCard3D';
+import { ProjectOrbitShowcase } from '../ui/ProjectOrbitShowcase';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -50,7 +52,7 @@ function WorkMediaFrame({ item }: { item: UnifiedWorkItem }) {
   return (
     <PerspectiveCard3D intensity={7}>
       <div className="relative rounded-2xl overflow-hidden border border-[#242219] bg-[#131210] shadow-2xl group">
-        <div className="aspect-video w-full overflow-hidden bg-[#0C0B09]">
+        <div className="aspect-[16/10] w-full overflow-hidden bg-[#0B0A08] p-2 sm:p-2.5 flex items-center justify-center">
           {item.videoSrc ? (
             <video
               ref={videoRef}
@@ -60,16 +62,16 @@ function WorkMediaFrame({ item }: { item: UnifiedWorkItem }) {
               loop
               muted
               playsInline
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              className="w-full h-full object-contain rounded-lg transition-transform duration-700 group-hover:scale-[1.015]"
             />
           ) : (
             <img
               src={item.imageSrc}
               alt={`${item.title} interface preview`}
               width={1280}
-              height={720}
+              height={800}
               decoding="async"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              className="w-full h-full object-contain rounded-lg transition-transform duration-700 group-hover:scale-[1.015]"
             />
           )}
         </div>
@@ -152,9 +154,9 @@ export function WorkChapter() {
         ease: 'none',
         scrollTrigger: {
           trigger: zigZag,
-          start: 'top center+=120',
-          end: 'bottom center',
-          scrub: 0.9,
+          start: 'top 65%',
+          end: 'bottom 85%',
+          scrub: 0.65,
         },
       });
     }, zigZagRef);
@@ -221,7 +223,7 @@ export function WorkChapter() {
             </defs>
             <path
               ref={svgGlowPathRef}
-              d="M 320 80 C 960 320, 960 560, 320 820 C -160 1040, 960 1260, 880 1560 C 800 1860, 180 2040, 260 2340 C 340 2640, 960 2800, 580 3140"
+              d="M 320 60 C 960 280, 960 520, 320 760 C -120 980, 960 1200, 880 1480 C 800 1760, 180 1980, 280 2260 C 380 2540, 980 2720, 880 2960 C 780 3100, 420 3140, 320 3170"
               fill="none"
               stroke="#E8521A"
               strokeOpacity="0.34"
@@ -231,7 +233,7 @@ export function WorkChapter() {
             />
             <path
               ref={svgCorePathRef}
-              d="M 320 80 C 960 320, 960 560, 320 820 C -160 1040, 960 1260, 880 1560 C 800 1860, 180 2040, 260 2340 C 340 2640, 960 2800, 580 3140"
+              d="M 320 60 C 960 280, 960 520, 320 760 C -120 980, 960 1200, 880 1480 C 800 1760, 180 1980, 280 2260 C 380 2540, 980 2720, 880 2960 C 780 3100, 420 3140, 320 3170"
               fill="none"
               stroke="#E8521A"
               strokeWidth="8"
@@ -323,21 +325,13 @@ export function WorkChapter() {
           </div>
         </div>
 
-        {/* Bottom Editorial Statement matching wishwa-work footer */}
-        <div className="pt-8 border-t border-[#242219] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-          <p className="font-display font-semibold text-xl sm:text-2xl text-[#9A9182] max-w-xl leading-snug">
-            Every system is built to bridge real distributed engineering, sharp 3D motion, and production reliability.
-          </p>
-          <a
-            href={PROFILE.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#EDEADF] hover:text-[#E8521A] transition-colors py-2 shrink-0"
-          >
-            <span>View All on GitHub</span>
-            <ArrowUpRight className="w-4 h-4 text-[#E8521A]" />
-          </a>
+        {/* Animated GitHub Octocat Video-Style Stage */}
+        <div className="pt-8 border-t border-[#242219]">
+          <GitHubOctocatStage />
         </div>
+
+        {/* Wishwa-Style Smooth Rotating Project Showcase + Center Line */}
+        <ProjectOrbitShowcase />
       </div>
     </section>
   );

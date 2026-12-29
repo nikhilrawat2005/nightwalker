@@ -7,7 +7,7 @@ import { jumpToSection } from '../ChapterMapNav';
 export function ContactFooterChapter({ onOpenResume }: { onOpenResume: () => void }) {
   return (
     <div id="act-contact" className="relative bg-[#0C0B09] pt-10 overflow-x-clip">
-      {/* Rising Cream Circular Dome Transition matching wishwa-contact */}
+      {/* Rising Cream Circular Dome Transition */}
       <div className="relative">
         <div
           aria-hidden="true"
@@ -109,54 +109,66 @@ export function ContactFooterChapter({ onOpenResume }: { onOpenResume: () => voi
         </div>
       </section>
 
-      {/* Dark Atmospheric Footer matching wishwa-footer */}
-      <footer
-        className="relative bg-[#0C0B09] text-[#EDEADF] px-4 sm:px-6 pt-16 pb-10 border-t border-[#1C1B14]"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(232, 82, 26, 0.16), transparent 70%)',
-        }}
-      >
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 font-mono-tech text-xs text-[#9A9182]">
+      {/* Full-Bleed Merged Horizon Atmospheric Footer */}
+      <footer className="relative bg-[#0C0B09] text-[#EDEADF] overflow-hidden min-h-[520px] sm:min-h-[600px] flex flex-col justify-between px-4 sm:px-6 pt-20 pb-10">
+        {/* Merged Horizon Background Image */}
+        <img
+          src="./assets/media/nikhil-footer-horizon.jpg"
+          alt="Nikhil Rawat overlooking Himalayan sunrise peaks"
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-70"
+        />
+
+        {/* Seamless Multi-Stop Gradient Blend into #0C0B09 */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, #0C0B09 0%, rgba(12,11,9,0.52) 28%, rgba(12,11,9,0.28) 54%, rgba(12,11,9,0.78) 84%, #0C0B09 100%), radial-gradient(ellipse 65% 55% at 50% 48%, rgba(232, 82, 26, 0.14), transparent 72%)',
+          }}
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto w-full flex-1 flex flex-col justify-between space-y-16">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 font-mono-tech text-xs text-[#EDEADF]/85">
             <div className="space-y-1">
-              <p className="text-[#EDEADF]">{PROFILE.email}</p>
-              <p>2026 Portfolio Edition</p>
+              <p className="text-[#EDEADF] font-semibold">{PROFILE.email}</p>
+              <p className="text-[#EDEADF]/65">2026 Portfolio Edition</p>
             </div>
             <div className="space-y-1 sm:text-center flex flex-col sm:items-center">
-              <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className="hover:text-[#E8521A] py-0.5">
+              <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className="hover:text-[#E8521A] py-0.5 transition-colors">
                 GitHub
               </a>
-              <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#E8521A] py-0.5">
+              <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#E8521A] py-0.5 transition-colors">
                 LinkedIn
               </a>
-              <a href={PROFILE.links.instaPhoto} target="_blank" rel="noopener noreferrer" className="hover:text-[#E8521A] py-0.5">
+              <a href={PROFILE.links.instaPhoto} target="_blank" rel="noopener noreferrer" className="hover:text-[#E8521A] py-0.5 transition-colors">
                 Instagram
               </a>
             </div>
             <div className="space-y-1 sm:text-right flex flex-col sm:items-end">
-              <button type="button" onClick={() => jumpToSection('act-work')} className="cursor-pointer hover:text-[#E8521A] py-0.5">
+              <button type="button" onClick={() => jumpToSection('act-work')} className="cursor-pointer hover:text-[#E8521A] py-0.5 transition-colors">
                 Work
               </button>
-              <button type="button" onClick={() => jumpToSection('act-skills')} className="cursor-pointer hover:text-[#E8521A] py-0.5">
+              <button type="button" onClick={() => jumpToSection('act-skills')} className="cursor-pointer hover:text-[#E8521A] py-0.5 transition-colors">
                 Skills
               </button>
-              <button type="button" onClick={() => jumpToSection('act-lens')} className="cursor-pointer hover:text-[#E8521A] py-0.5">
+              <button type="button" onClick={() => jumpToSection('act-lens')} className="cursor-pointer hover:text-[#E8521A] py-0.5 transition-colors">
                 Gallery
               </button>
             </div>
           </div>
 
-          <div className="text-center space-y-3 py-4">
-            <p className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-[#EDEADF]">
+          <div className="text-center space-y-3 py-6">
+            <p className="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-[#EDEADF] drop-shadow-[0_6px_28px_rgba(12,11,9,0.85)]">
               NIKHIL RAWAT
             </p>
-            <p className="font-mono-tech text-xs tracking-[0.25em] text-[#9A9182] uppercase">
+            <p className="font-mono-tech text-xs tracking-[0.28em] text-[#EDEADF]/80 uppercase drop-shadow">
               || ABESEC GHAZIABAD · RANIKHET ||
             </p>
           </div>
 
-          <div className="pt-6 border-t border-[#1C1B14] flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] text-[#9A9182]">
+          <div className="pt-6 border-t border-[#EDEADF]/15 flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] text-[#EDEADF]/80">
             <span>NR // ALL SYSTEMS VERIFIED</span>
             <button
               type="button"
