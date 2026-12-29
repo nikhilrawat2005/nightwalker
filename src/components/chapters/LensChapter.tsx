@@ -43,17 +43,8 @@ function HonorIcon({ icon }: { icon: HonorItem['icon'] }) {
   }
 }
 
-// Irregular, organic pinboard slots (uneven widths, heights, tilts, slight overlaps)
-const PINBOARD_LAYOUT = [
-  { w: 'w-44 sm:w-56', aspect: 'aspect-[4/5]', rot: -5.5, mt: 'mt-2' },
-  { w: 'w-52 sm:w-64', aspect: 'aspect-[16/10]', rot: 3.2, mt: '-mt-3' },
-  { w: 'w-40 sm:w-48', aspect: 'aspect-square', rot: -2.8, mt: 'mt-6' },
-  { w: 'w-48 sm:w-60', aspect: 'aspect-[3/4]', rot: 4.8, mt: 'mt-0' },
-  { w: 'w-56 sm:w-72', aspect: 'aspect-[16/9]', rot: -3.6, mt: 'mt-4' },
-  { w: 'w-36 sm:w-44', aspect: 'aspect-[3/4]', rot: 6.2, mt: '-mt-2' },
-  { w: 'w-48 sm:w-56', aspect: 'aspect-square', rot: -4.4, mt: 'mt-5' },
-  { w: 'w-52 sm:w-64', aspect: 'aspect-[4/3]', rot: 2.5, mt: 'mt-1' },
-];
+// Subtle organic pinboard tilts without forcing uniform aspect ratios
+const PINBOARD_TILTS = [-2.6, 2.1, -1.7, 2.8, -2.2, 1.8, -3.0, 2.4];
 
 export function LensChapter() {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
@@ -190,47 +181,40 @@ export function LensChapter() {
         </div>
       </motion.div>
 
-      {/* Monochrome Black & White Unstructured Pinboard (Zero Text, Uneven Scattered Shapes) */}
-      <div className="max-w-[90rem] mx-auto px-3 sm:px-6">
-        <div
-          className="relative rounded-3xl border border-white/15 bg-[#090909] p-5 sm:p-10 lg:p-14 shadow-2xl overflow-hidden"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 25% 20%, rgba(255,255,255,0.05), transparent 45%), radial-gradient(circle at 75% 80%, rgba(255,255,255,0.04), transparent 50%)',
-          }}
-        >
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 lg:gap-6">
+      {/* Full-Viewport Natural-Shape Pinboard (Zero Text, Natural Colors, Tight Gaps) */}
+      <div className="max-w-[96rem] mx-auto px-3 sm:px-5">
+        <div className="relative rounded-2xl border border-[#2C1824] bg-[#080709] p-3 sm:p-5 shadow-2xl overflow-hidden">
+          <div className="columns-3 sm:columns-5 lg:columns-7 xl:columns-9 gap-2 sm:gap-2.5 space-y-2 sm:space-y-2.5">
             {PINBOARD_PHOTOS.map((src, idx) => {
-              const slot = PINBOARD_LAYOUT[idx % PINBOARD_LAYOUT.length];
+              const rot = PINBOARD_TILTS[idx % PINBOARD_TILTS.length];
               return (
                 <motion.button
                   key={`${src}_${idx}`}
                   type="button"
                   onClick={() => setLightboxSrc(src)}
                   aria-label={`View pinned photograph ${idx + 1}`}
-                  initial={{ opacity: 0, scale: 0.88, rotate: slot.rot * 1.5 }}
-                  whileInView={{ opacity: 1, scale: 1, rotate: slot.rot }}
-                  whileHover={{ scale: 1.07, rotate: 0, zIndex: 30 }}
-                  viewport={{ once: true, margin: '-30px' }}
+                  initial={{ opacity: 0, scale: 0.9, rotate: rot * 1.4 }}
+                  whileInView={{ opacity: 1, scale: 1, rotate: rot }}
+                  whileHover={{ scale: 1.08, rotate: 0, zIndex: 30 }}
+                  viewport={{ once: true, margin: '-20px' }}
                   transition={{
                     type: 'spring',
-                    stiffness: 220,
-                    damping: 20,
-                    delay: (idx % 6) * 0.035,
+                    stiffness: 240,
+                    damping: 22,
+                    delay: (idx % 6) * 0.02,
                   }}
-                  className={`cursor-pointer relative ${slot.w} ${slot.aspect} ${slot.mt} p-1.5 sm:p-2 bg-white shadow-[0_18px_40px_rgba(0,0,0,0.85)] rounded-sm shrink-0`}
+                  className="cursor-pointer relative block w-full break-inside-avoid p-1 bg-[#F4F3EE] shadow-[0_10px_24px_rgba(0,0,0,0.8)] rounded-[2px]"
                 >
-                  {/* Pin dot */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#111] border border-white/70 shadow"
+                    className="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#5E1A3E] border border-[#F4F3EE]/80 shadow"
                   />
                   <img
                     src={src}
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-500"
+                    className="w-full h-auto block"
                   />
                 </motion.button>
               );
