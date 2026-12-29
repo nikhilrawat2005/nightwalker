@@ -51,10 +51,10 @@ function getScatteredSpot(idx: number) {
   const r2 = hashB - Math.floor(hashB);
   const r3 = hashC - Math.floor(hashC);
 
-  const leftPct = 3 + col * 13.2 + (r1 - 0.5) * 4.8;
-  const topPct = 4 + row * 16.5 + (r2 - 0.5) * 6.5;
-  const rot = (r3 - 0.5) * 26; // -13deg to +13deg
-  const zIndex = 5 + ((idx * 7) % 15);
+  const leftPct = 2.5 + col * 13.6 + (r1 - 0.5) * 2.2;
+  const topPct = 3 + row * 17.5 + (r2 - 0.5) * 3.0;
+  const rot = (r3 - 0.5) * 18; // -9deg to +9deg
+  const zIndex = 5 + ((idx * 7) % 12);
 
   return { leftPct, topPct, rot, zIndex };
 }
@@ -171,7 +171,7 @@ export function LensChapter() {
       {/* Single-Screen Randomly Dropped Table Scatter (All 35 Photos Visible in One Viewport) */}
       <div className="max-w-[96rem] mx-auto px-3 sm:px-6">
         <div
-          className="relative h-[68dvh] min-h-[480px] max-h-[720px] w-full rounded-2xl border border-[#242219] bg-[#080706] shadow-2xl overflow-hidden"
+          className="relative h-[74dvh] min-h-[520px] max-h-[780px] w-full rounded-2xl border border-[#242219] bg-[#080706] shadow-2xl overflow-hidden"
           style={{
             backgroundImage:
               'radial-gradient(circle at 50% 45%, rgba(232, 82, 26, 0.06), transparent 65%)',
@@ -200,7 +200,7 @@ export function LensChapter() {
                   top: `${spot.topPct}%`,
                   zIndex: spot.zIndex,
                 }}
-                className="cursor-pointer absolute w-[22vw] sm:w-[14vw] lg:w-[10.5vw] max-w-[165px] p-1 bg-[#EDEADF] shadow-[0_14px_30px_rgba(0,0,0,0.85)] rounded-[2px] will-change-transform"
+                className="cursor-pointer absolute w-[19vw] sm:w-[12.5vw] lg:w-[9.5vw] max-w-[148px] p-1 bg-[#EDEADF] shadow-[0_12px_26px_rgba(0,0,0,0.85)] rounded-[2px] will-change-transform"
               >
                 <img
                   src={src}
