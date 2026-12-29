@@ -1,12 +1,15 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Briefcase,
   Cloud,
   Database,
   ExternalLink,
   Linkedin,
+  Maximize2,
   ShieldCheck,
   Sparkles,
   Trophy,
@@ -39,28 +42,19 @@ function HonorIcon({ icon }: { icon: HonorItem['icon'] }) {
   }
 }
 
-// Deterministic organic scatter on a 7x5 table grid so all 35 photos fit in one screen
-// with realistic overlaps and no adjacent B&W or Mountain clusters
-function getScatteredSpot(idx: number) {
-  const col = idx % 7;
-  const row = Math.floor(idx / 7);
-  const hashA = Math.sin(idx * 12.9898) * 43758.5453;
-  const hashB = Math.sin(idx * 78.233) * 43758.5453;
-  const hashC = Math.sin(idx * 39.425) * 43758.5453;
-  const r1 = hashA - Math.floor(hashA);
-  const r2 = hashB - Math.floor(hashB);
-  const r3 = hashC - Math.floor(hashC);
-
-  const leftPct = 2.5 + col * 13.6 + (r1 - 0.5) * 2.2;
-  const topPct = 3 + row * 17.5 + (r2 - 0.5) * 3.0;
-  const rot = (r3 - 0.5) * 18; // -9deg to +9deg
-  const zIndex = 5 + ((idx * 7) % 12);
-
-  return { leftPct, topPct, rot, zIndex };
-}
-
 export function LensChapter() {
+  const [activeIdx, setActiveIdx] = useState(0);
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+
+  const total = PINBOARD_PHOTOS.length;
+  const activeSrc = PINBOARD_PHOTOS[activeIdx];
+  const prevSrc = PINBOARD_PHOTOS[(activeIdx - 1 + total) % total];
+  const nextSrc = PINBOARD_PHOTOS[(activeIdx + 1) % total];
+  const next2Src = PINBOARD_PHOTOS[(activeIdx + 2) % total];
+
+  const stepStack = (dir: -1 | 1) => {
+    setActiveIdx((i) => (i + dir + total) % total);
+  };
 
   return (
     <section
@@ -168,50 +162,119 @@ export function LensChapter() {
         </div>
       </motion.div>
 
-      {/* Single-Screen Randomly Dropped Table Scatter (All 35 Photos Visible in One Viewport) */}
-      <div className="max-w-[96rem] mx-auto px-3 sm:px-6">
-        <div
-          className="relative h-[74dvh] min-h-[520px] max-h-[780px] w-full rounded-2xl border border-[#242219] bg-[#080706] shadow-2xl overflow-hidden"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 50% 45%, rgba(232, 82, 26, 0.06), transparent 65%)',
-          }}
-        >
-          {PINBOARD_PHOTOS.map((src, idx) => {
-            const spot = getScatteredSpot(idx);
-            return (
-              <motion.button
-                key={`${src}_${idx}`}
+      {/* Option 1: Interactive Print Stack + Compact 33-Frame Contact Sheet (Fits 1 Screen) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="rounded-2xl border border-[#242219] bg-[#131210]/70 p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left: Tactile Print Stack */}
+          <div className="lg:col-span-6 flex flex-col items-center space-y-5">
+            <div className="relative w-full max-w-[400px] h-[320px] sm:h-[370px] flex items-center justify-center">
+              {/* Background peeking prints */}
+              <img
+                src={next2Src}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute max-h-[82%] max-w-[82%] w-auto object-contain p-1.5 bg-[#EDEADF]/85 rounded-[2px] shadow-xl -rotate-6 -translate-x-4 translate-y-2 opacity-55"
+              />
+              <img
+                src={prevSrc}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute max-h-[84%] max-w-[84%] w-auto object-contain p-1.5 bg-[#EDEADF]/90 rounded-[2px] shadow-xl rotate-6 translate-x-4 translate-y-1 opacity-70"
+              />
+              <img
+                src={nextSrc}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute max-h-[86%] max-w-[86%] w-auto object-contain p-1.5 bg-[#EDEADF]/95 rounded-[2px] shadow-xl -rotate-2 translate-x-2 opacity-85"
+              />
+
+              {/* Active Top Print */}
+              <AnimatePresence mode="popLayout">
+                <motion.button
+                  key={activeSrc}
+                  type="button"
+                  onClick={() => setLightboxSrc(activeSrc)}
+                  initial={{ opacity: 0, scale: 0.92, rotate: -4, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, rotate: -1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9, rotate: 5, x: -30 }}
+                  whileHover={{ scale: 1.03, rotate: 0 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                  aria-label={`Inspect photograph ${activeIdx + 1}`}
+                  className="cursor-pointer group relative z-20 p-1.5 sm:p-2 bg-[#EDEADF] rounded-[2px] shadow-[0_22px_50px_rgba(0,0,0,0.85)] max-h-[92%] max-w-[92%] flex items-center justify-center"
+                >
+                  <img
+                    src={activeSrc}
+                    alt={`Photograph ${activeIdx + 1}`}
+                    className="max-h-[290px] sm:max-h-[340px] w-auto object-contain block"
+                  />
+                  <span className="absolute bottom-3 right-3 p-1.5 rounded-md bg-[#0C0B09]/80 text-[#EDEADF] opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </span>
+                </motion.button>
+              </AnimatePresence>
+            </div>
+
+            {/* Stack Controls */}
+            <div className="flex items-center gap-4">
+              <button
                 type="button"
-                onClick={() => setLightboxSrc(src)}
-                aria-label={`View photograph ${idx + 1}`}
-                initial={{ opacity: 0, scale: 0.75, y: -30, rotate: spot.rot * 1.6 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0, rotate: spot.rot }}
-                whileHover={{ scale: 1.18, rotate: 0, zIndex: 80 }}
-                viewport={{ once: true, margin: '-20px' }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 240,
-                  damping: 20,
-                  delay: (idx % 10) * 0.025,
-                }}
-                style={{
-                  left: `${spot.leftPct}%`,
-                  top: `${spot.topPct}%`,
-                  zIndex: spot.zIndex,
-                }}
-                className="cursor-pointer absolute w-[19vw] sm:w-[12.5vw] lg:w-[9.5vw] max-w-[148px] p-1 bg-[#EDEADF] shadow-[0_12px_26px_rgba(0,0,0,0.85)] rounded-[2px] will-change-transform"
+                onClick={() => stepStack(-1)}
+                aria-label="Previous photograph"
+                className="cursor-pointer p-2.5 rounded-lg border border-[#242219] bg-[#0C0B09] text-[#EDEADF] hover:border-[#E8521A] hover:text-[#E8521A] transition-colors"
               >
-                <img
-                  src={src}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-auto block"
-                />
-              </motion.button>
-            );
-          })}
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+              <span className="font-mono-tech text-xs tracking-widest text-[#9A9182]">
+                <span className="text-[#E8521A] font-semibold">
+                  {String(activeIdx + 1).padStart(2, '0')}
+                </span>{' '}
+                / {String(total).padStart(2, '0')}
+              </span>
+              <button
+                type="button"
+                onClick={() => stepStack(1)}
+                aria-label="Next photograph"
+                className="cursor-pointer p-2.5 rounded-lg border border-[#242219] bg-[#0C0B09] text-[#EDEADF] hover:border-[#E8521A] hover:text-[#E8521A] transition-colors"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Right: Compact 33-Frame Contact Sheet (Zero Overlap, All 33 Visible) */}
+          <div className="lg:col-span-6 space-y-3">
+            <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9A9182]">
+              <span>35MM CONTACT SHEET</span>
+              <span>CLICK TO FOCUS · CLICK PRINT TO ZOOM</span>
+            </div>
+
+            <div className="grid grid-cols-6 sm:grid-cols-11 lg:grid-cols-6 gap-1.5 sm:gap-2">
+              {PINBOARD_PHOTOS.map((src, idx) => {
+                const isActive = idx === activeIdx;
+                return (
+                  <button
+                    key={`${src}_${idx}`}
+                    type="button"
+                    onClick={() => setActiveIdx(idx)}
+                    aria-label={`Select frame ${idx + 1}`}
+                    className={`cursor-pointer group relative aspect-square overflow-hidden rounded-[3px] border transition-all duration-200 ${
+                      isActive
+                        ? 'border-[#E8521A] ring-2 ring-[#E8521A]/50 scale-105 z-10'
+                        : 'border-[#242219] opacity-75 hover:opacity-100 hover:border-[#EDEADF]/50'
+                    }`}
+                  >
+                    <img
+                      src={src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -240,7 +303,7 @@ export function LensChapter() {
             <div className="max-h-[75dvh] rounded-xl overflow-hidden bg-black flex items-center justify-center">
               <img
                 src={lightboxSrc}
-                alt="Pinned photograph"
+                alt="Selected photograph"
                 width={1200}
                 height={900}
                 className="max-h-[75dvh] w-auto object-contain"
