@@ -10,7 +10,7 @@ export function SkillsChapter() {
   return (
     <section
       id="act-skills"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 bg-[#080709] border-t border-[#1F121A]"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 bg-[#04141E] border-t border-[#0E2C3E]"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left Statement Block matching wishwa.site Skills left pane */}
@@ -21,14 +21,14 @@ export function SkillsChapter() {
           transition={{ duration: 0.6 }}
           className="md:col-span-1 lg:col-span-5 space-y-6"
         >
-          <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#A69FA4]">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[#95BAC6]">
             // 03 // SKILLS
           </span>
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[2.15rem] uppercase leading-[1.12] tracking-tight text-[#F4F3EE]">
             Computer science engineer in Delhi NCR, building distributed AI systems, client platforms &amp; 3D web.
           </h2>
 
-          <div className="space-y-1.5 text-xs font-mono-tech text-[#A69FA4] border-l-2 border-[#C8E61E] pl-4">
+          <div className="space-y-1.5 text-xs font-mono-tech text-[#95BAC6] border-l-2 border-[#FF6D04] pl-4">
             <p className="text-[#F4F3EE]">{PROFILE.education.degree}</p>
             <p>{PROFILE.education.institution} ({PROFILE.education.period})</p>
             <p>{PROFILE.education.school12}</p>
@@ -38,15 +38,15 @@ export function SkillsChapter() {
           <button
             type="button"
             onClick={() => jumpToSection('act-contact')}
-            className="cursor-pointer inline-flex items-center gap-3 px-4 py-2.5 border border-[#F4F3EE]/35 text-[#F4F3EE] font-mono-tech text-xs uppercase tracking-[0.18em] hover:border-[#C8E61E] hover:text-[#C8E61E] transition-colors"
+            className="cursor-pointer inline-flex items-center gap-3 px-4 py-2.5 border border-[#F4F3EE]/35 text-[#F4F3EE] font-mono-tech text-xs uppercase tracking-[0.18em] hover:border-[#FF6D04] hover:text-[#FF6D04] transition-colors"
           >
             <span>Contact Me</span>
-            <Plus className="w-3.5 h-3.5 text-[#C8E61E]" />
+            <Plus className="w-3.5 h-3.5 text-[#FF6D04]" />
           </button>
         </motion.div>
 
         {/* Right Expandable Accordion Stack */}
-        <div className="md:col-span-1 lg:col-span-7 divide-y divide-[#2C1824] border-t border-b border-[#2C1824]">
+        <div className="md:col-span-1 lg:col-span-7 divide-y divide-[#12384F] border-t border-b border-[#12384F]">
           {TECHNICAL_SKILLS.map((cat, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -59,16 +59,16 @@ export function SkillsChapter() {
                 >
                   <span
                     className={`font-display font-bold text-2xl sm:text-3xl transition-colors ${
-                      isOpen ? 'text-[#F4F3EE]' : 'text-[#A69FA4] group-hover:text-[#F4F3EE]'
+                      isOpen ? 'text-[#F4F3EE]' : 'text-[#95BAC6] group-hover:text-[#F4F3EE]'
                     }`}
                   >
                     {cat.group}
                   </span>
-                  <span className="p-2 rounded-lg border border-[#2C1824] text-[#F4F3EE] group-hover:border-[#C8E61E] transition-colors">
+                  <span className="p-2 rounded-lg border border-[#12384F] text-[#F4F3EE] group-hover:border-[#FF6D04] transition-colors">
                     {isOpen ? (
-                      <Minus className="w-4 h-4 text-[#C8E61E]" />
+                      <Minus className="w-4 h-4 text-[#FF6D04]" />
                     ) : (
-                      <Plus className="w-4 h-4 text-[#A69FA4] group-hover:text-[#C8E61E]" />
+                      <Plus className="w-4 h-4 text-[#95BAC6] group-hover:text-[#FF6D04]" />
                     )}
                   </span>
                 </button>
@@ -78,7 +78,7 @@ export function SkillsChapter() {
                     {cat.items.map((item) => (
                       <span
                         key={item}
-                        className="px-3 py-1.5 rounded-md bg-[#110C10] border border-[#2C1824] font-mono-tech text-xs text-[#F4F3EE]"
+                        className="px-3 py-1.5 rounded-md bg-[#071E2C] border border-[#12384F] font-mono-tech text-xs text-[#F4F3EE]"
                       >
                         {item}
                       </span>

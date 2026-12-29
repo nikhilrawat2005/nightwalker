@@ -75,20 +75,20 @@ export function LensChapter() {
   return (
     <section
       id="act-lens"
-      className="relative py-16 lg:py-24 bg-[#080709] border-t border-[#1F121A] overflow-x-clip"
+      className="relative py-16 lg:py-24 bg-[#04141E] border-t border-[#0E2C3E] overflow-x-clip"
     >
       {/* Part 1: Compact Certificates & Achievements with Icons */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-20 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#A69FA4]">
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#95BAC6]">
               // 04 // CERTIFICATES &amp; ACHIEVEMENTS
             </span>
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#F4F3EE] tracking-tight">
               Certificates &amp; Achievements
             </h2>
           </div>
-          <span className="font-mono-tech text-xs text-[#5C4B54]">({HONORS_LEDGER.length})</span>
+          <span className="font-mono-tech text-xs text-[#456E7D]">({HONORS_LEDGER.length})</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -102,10 +102,10 @@ export function LensChapter() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.45, delay: idx * 0.04 }}
-              className="group cursor-pointer rounded-xl border border-[#2C1824] bg-[#110C10] p-4 flex items-start gap-3.5 hover:border-[#C8E61E]/70 hover:bg-[#170F15] transition-colors"
+              className="group cursor-pointer rounded-xl border border-[#12384F] bg-[#071E2C] p-4 flex items-start gap-3.5 hover:border-[#FF6D04]/70 hover:bg-[#0A2638] transition-colors"
             >
               {/* Icon or Certificate Badge Thumbnail */}
-              <div className="w-10 h-10 rounded-lg bg-[#080709] border border-[#2C1824] flex items-center justify-center text-[#C8E61E] shrink-0 overflow-hidden">
+              <div className="w-10 h-10 rounded-lg bg-[#04141E] border border-[#12384F] flex items-center justify-center text-[#FF6D04] shrink-0 overflow-hidden">
                 {row.badgeImg ? (
                   <img
                     src={row.badgeImg}
@@ -122,17 +122,17 @@ export function LensChapter() {
                   <h3 className="font-display font-bold text-sm text-[#F4F3EE] truncate">
                     {row.title}
                   </h3>
-                  <span className="font-mono-tech text-[10px] text-[#A69FA4] shrink-0">
+                  <span className="font-mono-tech text-[10px] text-[#95BAC6] shrink-0">
                     {row.year}
                   </span>
                 </div>
-                <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#C8E61E] truncate">
+                <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#FF6D04] truncate">
                   {row.role}
                 </p>
-                <p className="text-xs text-[#A69FA4] line-clamp-2">{row.detail}</p>
+                <p className="text-xs text-[#95BAC6] line-clamp-2">{row.detail}</p>
               </div>
 
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#5C4B54] group-hover:text-[#C8E61E] shrink-0 mt-0.5 transition-colors" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#456E7D] group-hover:text-[#FF6D04] shrink-0 mt-0.5 transition-colors" />
             </motion.a>
           ))}
         </div>
@@ -146,16 +146,16 @@ export function LensChapter() {
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         className="max-w-7xl mx-auto px-4 sm:px-6 mb-10"
       >
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#C8E61E]/50 to-transparent mb-12" />
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#FF6D04]/50 to-transparent mb-12" />
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#C8E61E]">
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#FF6D04]">
               // 05 // PHOTOGRAPHY
             </span>
             <h3 className="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-[#F4F3EE] tracking-tight leading-[0.95]">
               Captured Between Code &amp;{' '}
-              <span className="font-editorial italic font-normal text-[#C8E61E]">Dawn.</span>
+              <span className="font-editorial italic font-normal text-[#FF6D04]">Dawn.</span>
             </h3>
           </div>
 
@@ -163,7 +163,7 @@ export function LensChapter() {
             <button
               type="button"
               onClick={handleOpenAllPhotos}
-              className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C8E61E] text-[#080709] font-bold text-xs hover:bg-[#d8f536] transition-colors"
+              className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF6D04] text-[#04141E] font-bold text-xs hover:bg-[#ff852d] transition-colors"
             >
               <Camera className="w-3.5 h-3.5" />
               <span>Open Full Light Table</span>
@@ -172,7 +172,7 @@ export function LensChapter() {
               href={PROFILE.links.instaPhoto}
               target="_blank"
               rel="noopener noreferrer"
-              className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#2C1824] text-xs font-mono-tech text-[#F4F3EE] hover:border-[#C8E61E] transition-colors"
+              className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#12384F] text-xs font-mono-tech text-[#F4F3EE] hover:border-[#FF6D04] transition-colors"
             >
               <span>@nikhil_through_lens</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -183,7 +183,7 @@ export function LensChapter() {
 
       {/* Full-Viewport Natural-Shape Pinboard (Zero Text, Natural Colors, Tight Gaps) */}
       <div className="max-w-[96rem] mx-auto px-3 sm:px-5">
-        <div className="relative rounded-2xl border border-[#2C1824] bg-[#080709] p-3 sm:p-5 shadow-2xl overflow-hidden">
+        <div className="relative rounded-2xl border border-[#12384F] bg-[#04141E] p-3 sm:p-5 shadow-2xl overflow-hidden">
           <div className="columns-3 sm:columns-5 lg:columns-7 xl:columns-9 gap-2 sm:gap-2.5 space-y-2 sm:space-y-2.5">
             {PINBOARD_PHOTOS.map((src, idx) => {
               const rot = PINBOARD_TILTS[idx % PINBOARD_TILTS.length];
@@ -207,7 +207,7 @@ export function LensChapter() {
                 >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#5E1A3E] border border-[#F4F3EE]/80 shadow"
+                    className="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#64DBE8] border border-[#F4F3EE]/80 shadow"
                   />
                   <img
                     src={src}
@@ -229,7 +229,7 @@ export function LensChapter() {
           role="dialog"
           aria-modal="true"
           onClick={() => setLightboxSrc(null)}
-          className="fixed inset-0 z-50 bg-[#080709]/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-[#04141E]/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -240,7 +240,7 @@ export function LensChapter() {
                 type="button"
                 onClick={() => setLightboxSrc(null)}
                 aria-label="Close photo preview"
-                className="cursor-pointer min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg border border-[#2C1824] text-[#F4F3EE] hover:border-[#C8E61E]"
+                className="cursor-pointer min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg border border-[#12384F] text-[#F4F3EE] hover:border-[#FF6D04]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -263,12 +263,12 @@ export function LensChapter() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-[#080709]/95 backdrop-blur-md overflow-y-auto p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-[#04141E]/95 backdrop-blur-md overflow-y-auto p-4 sm:p-8"
         >
           <div className="max-w-6xl mx-auto space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#2C1824] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#12384F] pb-4">
               <div>
-                <span className="font-mono-tech text-xs text-[#C8E61E]">COMPLETE LIGHT TABLE</span>
+                <span className="font-mono-tech text-xs text-[#FF6D04]">COMPLETE LIGHT TABLE</span>
                 <h3 className="font-display font-bold text-2xl text-[#F4F3EE]">
                   All Curated Photographs ({allPhotos.length})
                 </h3>
@@ -276,7 +276,7 @@ export function LensChapter() {
               <div className="flex items-center gap-2">
                 <a
                   href="./photos.html"
-                  className="cursor-pointer px-3.5 py-2 rounded-lg border border-[#2C1824] font-mono-tech text-xs text-[#C8E61E]"
+                  className="cursor-pointer px-3.5 py-2 rounded-lg border border-[#12384F] font-mono-tech text-xs text-[#FF6D04]"
                 >
                   Open Classic Light Table
                 </a>
@@ -284,7 +284,7 @@ export function LensChapter() {
                   type="button"
                   aria-label="Close light table"
                   onClick={() => setAllPhotosOpen(false)}
-                  className="cursor-pointer min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg border border-[#2C1824] text-[#F4F3EE]"
+                  className="cursor-pointer min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg border border-[#12384F] text-[#F4F3EE]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -300,13 +300,13 @@ export function LensChapter() {
                     setAllPhotosOpen(false);
                     setLightboxSrc(p.src);
                   }}
-                  className="cursor-pointer text-left cinema-panel rounded-xl p-3 space-y-2 hover:border-[#C8E61E]/55"
+                  className="cursor-pointer text-left cinema-panel rounded-xl p-3 space-y-2 hover:border-[#FF6D04]/55"
                 >
-                  <div className="aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#080709]">
+                  <div className="aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#04141E]">
                     <img src={p.src} alt={p.alt} width={800} height={600} decoding="async" className="w-full h-full object-cover" />
                   </div>
                   <p className="font-display font-semibold text-sm text-[#F4F3EE]">{p.title}</p>
-                  <p className="text-xs text-[#A69FA4] line-clamp-2">{p.caption}</p>
+                  <p className="text-xs text-[#95BAC6] line-clamp-2">{p.caption}</p>
                 </button>
               ))}
             </div>

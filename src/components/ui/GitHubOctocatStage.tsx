@@ -12,7 +12,7 @@ export function GitHubOctocatStage() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Visit Nikhil Rawat on GitHub"
-      className="group relative block rounded-2xl overflow-hidden border border-[#2C1824] bg-[#0B0A08] p-5 sm:p-7 hover:border-[#C8E61E]/60 transition-colors duration-300"
+      className="group relative block rounded-2xl overflow-hidden border border-[#12384F] bg-[#051824] p-5 sm:p-7 hover:border-[#FF6D04]/60 transition-colors duration-300"
     >
       {/* Subtle radial glow */}
       <div
@@ -20,20 +20,20 @@ export function GitHubOctocatStage() {
         className="pointer-events-none absolute inset-0 opacity-70 group-hover:opacity-100 transition-opacity duration-500"
         style={{
           background:
-            'radial-gradient(circle at 50% 55%, rgba(94, 26, 62, 0.16), transparent 65%)',
+            'radial-gradient(circle at 50% 55%, rgba(100, 219, 232, 0.16), transparent 65%)',
         }}
       />
 
       <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6">
         {/* Left: Looping Animated Octocat SVG */}
-        <div className="relative w-36 h-36 sm:w-44 sm:h-44 shrink-0 flex items-center justify-center rounded-2xl bg-[#110C10] border border-[#2C1824] overflow-hidden">
+        <div className="relative w-36 h-36 sm:w-44 sm:h-44 shrink-0 flex items-center justify-center rounded-2xl bg-[#071E2C] border border-[#12384F] overflow-hidden">
           {/* Subtle grid */}
           <div
             aria-hidden="true"
             className="absolute inset-0 opacity-20"
             style={{
               backgroundImage:
-                'linear-gradient(to right, #2C1824 1px, transparent 1px), linear-gradient(to bottom, #2C1824 1px, transparent 1px)',
+                'linear-gradient(to right, #12384F 1px, transparent 1px), linear-gradient(to bottom, #12384F 1px, transparent 1px)',
               backgroundSize: '18px 18px',
             }}
           />
@@ -42,7 +42,7 @@ export function GitHubOctocatStage() {
           <motion.span
             animate={{ y: [8, -14, 8], opacity: [0.25, 0.9, 0.25] }}
             transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute top-3 left-3 font-mono-tech text-[9px] text-[#C8E61E]"
+            className="absolute top-3 left-3 font-mono-tech text-[9px] text-[#FF6D04]"
           >
             git push
           </motion.span>
@@ -65,7 +65,7 @@ export function GitHubOctocatStage() {
             <motion.path
               d="M 34 86 C 14 86, 10 66, 22 58 C 28 54, 30 62, 24 67 C 19 72, 24 80, 35 80"
               fill="none"
-              stroke="#C8E61E"
+              stroke="#FF6D04"
               strokeWidth="4.5"
               strokeLinecap="round"
               style={{ transformOrigin: '35px 83px' }}
@@ -90,14 +90,14 @@ export function GitHubOctocatStage() {
               {/* Right Ear */}
               <path d="M 84 40 L 86 20 L 70 31 Z" fill="#F4F3EE" />
               {/* Inner Ears */}
-              <path d="M 38 37 L 37 25 L 47 32 Z" fill="#5E1A3E" />
-              <path d="M 82 37 L 83 25 L 73 32 Z" fill="#5E1A3E" />
+              <path d="M 38 37 L 37 25 L 47 32 Z" fill="#64DBE8" />
+              <path d="M 82 37 L 83 25 L 73 32 Z" fill="#64DBE8" />
 
               {/* Head Circle */}
               <ellipse cx="60" cy="48" rx="26" ry="21" fill="#F4F3EE" />
 
               {/* Face Visor */}
-              <rect x="40" y="39" width="40" height="17" rx="8.5" fill="#110C10" />
+              <rect x="40" y="39" width="40" height="17" rx="8.5" fill="#071E2C" />
 
               {/* Blinking Eyes */}
               <motion.ellipse
@@ -105,7 +105,7 @@ export function GitHubOctocatStage() {
                 cy="47.5"
                 rx="3.2"
                 ry="4"
-                fill="#C8E61E"
+                fill="#FF6D04"
                 animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
                 transition={{ duration: 3.6, repeat: Infinity, times: [0, 0.88, 0.92, 0.96, 1] }}
               />
@@ -114,7 +114,7 @@ export function GitHubOctocatStage() {
                 cy="47.5"
                 rx="3.2"
                 ry="4"
-                fill="#C8E61E"
+                fill="#FF6D04"
                 animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
                 transition={{ duration: 3.6, repeat: Infinity, times: [0, 0.88, 0.92, 0.96, 1] }}
               />
@@ -124,14 +124,14 @@ export function GitHubOctocatStage() {
 
         {/* Right: Editorial Copy & Link */}
         <div className="flex-1 space-y-3 text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#110C10] border border-[#2C1824] font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#C8E61E]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C8E61E] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#071E2C] border border-[#12384F] font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#FF6D04]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6D04] animate-pulse" />
             <span>OPEN SOURCE // GITHUB</span>
           </div>
           <p className="font-display font-semibold text-xl sm:text-2xl text-[#F4F3EE] leading-snug">
             Every system is built to bridge real distributed engineering, sharp motion, and production reliability.
           </p>
-          <div className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#C8E61E] group-hover:text-[#F4F3EE] transition-colors pt-1">
+          <div className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#FF6D04] group-hover:text-[#F4F3EE] transition-colors pt-1">
             <span>View All Repositories on GitHub</span>
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>

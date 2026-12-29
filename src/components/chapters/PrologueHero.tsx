@@ -62,14 +62,14 @@ export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 60% 45% at 50% 45%, rgba(94, 26, 62, 0.36), transparent 70%)',
+            'radial-gradient(ellipse 60% 45% at 50% 45%, rgba(100, 219, 232, 0.36), transparent 70%)',
         }}
       />
 
       {/* Massive Faint Watermark Type */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none hidden md:block absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-display font-extrabold text-[17vw] leading-none text-[#160C12] tracking-tighter"
+        className="pointer-events-none select-none hidden md:block absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-display font-extrabold text-[17vw] leading-none text-[#0A2638] tracking-tighter"
       >
         SYSTEMS
       </div>
@@ -78,7 +78,7 @@ export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
       <div
         ref={seamRef}
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(92vw,72rem)] h-[2px] bg-gradient-to-r from-[#5E1A3E] via-[#C8E61E] to-[#5E1A3E] opacity-0 scale-x-0 z-10"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(92vw,72rem)] h-[2px] bg-gradient-to-r from-[#64DBE8] via-[#FF6D04] to-[#64DBE8] opacity-0 scale-x-0 z-10"
       />
 
       <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col items-center text-center space-y-10">
@@ -86,7 +86,7 @@ export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#A69FA4]"
+          className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#95BAC6]"
         >
           // 00 // PORTFOLIO 2026 · DELHI NCR &amp; RANIKHET
         </motion.div>
@@ -98,7 +98,7 @@ export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
           </div>
           <span
             ref={centerWordRef}
-            className="block text-[#5E1A3E] drop-shadow-[0_0_32px_rgba(94,26,62,0.65)] will-change-transform my-1 sm:my-0"
+            className="block text-[#64DBE8] drop-shadow-[0_0_32px_rgba(100, 219, 232,0.65)] will-change-transform my-1 sm:my-0"
           >
             Rawat
           </span>
@@ -111,13 +111,13 @@ export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.14 }}
-          className="border-t border-[#2C1824] pt-6 space-y-5 max-w-2xl w-full flex flex-col items-center"
+          className="border-t border-[#12384F] pt-6 space-y-5 max-w-2xl w-full flex flex-col items-center"
         >
-          <p className="font-mono-tech text-xs sm:text-sm text-[#A69FA4] leading-relaxed lowercase">
+          <p className="font-mono-tech text-xs sm:text-sm text-[#95BAC6] leading-relaxed lowercase">
             systems engineer building distributed ai platforms, vision pipelines, shipped freelance products, and mountain frames.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#A69FA4]">
+          <div className="flex flex-wrap items-center justify-center gap-4 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#95BAC6]">
             <a
               href={PROFILE.links.github}
               target="_blank"
@@ -126,7 +126,7 @@ export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
             >
               <SplitHoverText text="GitHub" />
             </a>
-            <span className="text-[#5C4B54]">|</span>
+            <span className="text-[#456E7D]">|</span>
             <a
               href={PROFILE.links.linkedin}
               target="_blank"
@@ -135,7 +135,7 @@ export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
             >
               <SplitHoverText text="LinkedIn" />
             </a>
-            <span className="text-[#5C4B54]">|</span>
+            <span className="text-[#456E7D]">|</span>
             <a
               href={PROFILE.links.leetcode}
               target="_blank"
@@ -144,15 +144,15 @@ export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
             >
               <SplitHoverText text="LeetCode" />
             </a>
-            <span className="text-[#5C4B54]">|</span>
-            <span className="text-[#A69FA4]">Delhi NCR, India</span>
+            <span className="text-[#456E7D]">|</span>
+            <span className="text-[#95BAC6]">Delhi NCR, India</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               type="button"
               onClick={() => jumpToSection('act-work')}
-              className="cursor-pointer inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#C8E61E] text-[#080709] font-bold text-sm hover:bg-[#d8f536] transition-colors"
+              className="cursor-pointer inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#FF6D04] text-[#04141E] font-bold text-sm hover:bg-[#ff852d] transition-colors"
             >
               <span>Explore Work (7)</span>
               <ArrowDownRight className="w-4 h-4" />
@@ -161,9 +161,9 @@ export function PrologueHero({ onOpenResume }: { onOpenResume: () => void }) {
             <button
               type="button"
               onClick={onOpenResume}
-              className="cursor-pointer inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#110C10] border border-[#2C1824] text-[#F4F3EE] text-sm font-semibold hover:border-[#C8E61E] transition-colors"
+              className="cursor-pointer inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#071E2C] border border-[#12384F] text-[#F4F3EE] text-sm font-semibold hover:border-[#FF6D04] transition-colors"
             >
-              <FileText className="w-4 h-4 text-[#C8E61E]" />
+              <FileText className="w-4 h-4 text-[#FF6D04]" />
               <span>Resume PDF</span>
             </button>
           </div>

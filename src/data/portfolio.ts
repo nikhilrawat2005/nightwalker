@@ -294,7 +294,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'Nikhil Rawat',
     subtitle: 'AI Systems Engineer, Freelance Builder & Ranikhet Lens',
     texture: './assets/media/nikhil-mountain-hero.webp',
-    accent: '#C8E61E',
+    accent: '#FF6D04',
     targetSection: 'act-prologue',
   },
   {
@@ -304,7 +304,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'BoB (Bob & Builder)',
     subtitle: '3 Clients · 11 x 16GB Runners · 99.9% Uptime',
     texture: './assets/media/bob.png',
-    accent: '#C8E61E',
+    accent: '#FF6D04',
     targetSection: 'act-work',
   },
   {
@@ -314,7 +314,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'Find Me ArcFace Engine',
     subtitle: '5,000+ Indexed Photos · 98.5%+ Precision · FAISS',
     texture: './assets/media/findme-live.webp',
-    accent: '#C8E61E',
+    accent: '#FF6D04',
     targetSection: 'act-work',
   },
   {
@@ -324,7 +324,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'Bloom Career Platform',
     subtitle: '400+ Live Listings · 11 Domain Scrapers',
     texture: './assets/media/nexora.png',
-    accent: '#C8E61E',
+    accent: '#FF6D04',
     targetSection: 'act-work',
   },
   {
@@ -334,7 +334,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'Pookie Wishes Commerce',
     subtitle: 'Automated Custom Gift Reels · Razorpay & Shiprocket',
     texture: './assets/media/pookiewishes.png',
-    accent: '#C8E61E',
+    accent: '#FF6D04',
     targetSection: 'act-work',
   },
   {
@@ -344,7 +344,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'Yagya Foods',
     subtitle: '35 Artisan Selections · D2C Storefront',
     texture: './assets/media/yagya.png',
-    accent: '#C8E61E',
+    accent: '#FF6D04',
     targetSection: 'act-work',
   },
   {
@@ -354,7 +354,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'The Falcon Tour',
     subtitle: 'Next.js 16 Travel Platform · 35+ Destinations',
     texture: './assets/media/thefalcontour.png',
-    accent: '#C8E61E',
+    accent: '#FF6D04',
     targetSection: 'act-work',
   },
   {
@@ -364,7 +364,7 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     title: 'Abracore Global Pvt. Ltd.',
     subtitle: 'Enterprise HSE Advisory · 18 Services · CRM Backend',
     texture: './assets/media/abracoreglobal.png',
-    accent: '#C8E61E',
+    accent: '#FF6D04',
     targetSection: 'act-work',
   },
 ];

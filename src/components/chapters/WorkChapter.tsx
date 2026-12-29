@@ -51,8 +51,8 @@ function WorkMediaFrame({ item }: { item: UnifiedWorkItem }) {
 
   return (
     <PerspectiveCard3D intensity={7}>
-      <div className="relative rounded-2xl overflow-hidden border border-[#2C1824] bg-[#110C10] shadow-2xl group">
-        <div className="aspect-[16/10] w-full overflow-hidden bg-[#0B0A08] p-2 sm:p-2.5 flex items-center justify-center">
+      <div className="relative rounded-2xl overflow-hidden border border-[#12384F] bg-[#071E2C] shadow-2xl group">
+        <div className="aspect-[16/10] w-full overflow-hidden bg-[#051824] p-2 sm:p-2.5 flex items-center justify-center">
           {item.videoSrc ? (
             <video
               ref={videoRef}
@@ -82,7 +82,7 @@ function WorkMediaFrame({ item }: { item: UnifiedWorkItem }) {
               type="button"
               onClick={togglePlay}
               aria-label={playing ? `Pause ${item.title} video` : `Play ${item.title} video`}
-              className="cursor-pointer p-2.5 rounded-lg bg-[#080709]/85 border border-[#2C1824] text-[#F4F3EE] hover:border-[#C8E61E]"
+              className="cursor-pointer p-2.5 rounded-lg bg-[#04141E]/85 border border-[#12384F] text-[#F4F3EE] hover:border-[#FF6D04]"
             >
               {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             </button>
@@ -90,7 +90,7 @@ function WorkMediaFrame({ item }: { item: UnifiedWorkItem }) {
               type="button"
               onClick={toggleMute}
               aria-label={muted ? `Unmute ${item.title} video` : `Mute ${item.title} video`}
-              className="cursor-pointer p-2.5 rounded-lg bg-[#080709]/85 border border-[#2C1824] text-[#F4F3EE] hover:border-[#C8E61E]"
+              className="cursor-pointer p-2.5 rounded-lg bg-[#04141E]/85 border border-[#12384F] text-[#F4F3EE] hover:border-[#FF6D04]"
             >
               {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
             </button>
@@ -167,22 +167,22 @@ export function WorkChapter() {
   return (
     <section
       id="act-work"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 bg-[#080709] border-t border-[#1F121A] overflow-x-clip"
+      className="relative py-20 sm:py-28 px-4 sm:px-6 bg-[#04141E] border-t border-[#0E2C3E] overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto space-y-16 sm:space-y-24 relative z-10">
         {/* Selected Work Header matching wishwa-work-top */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#2C1824] pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#12384F] pb-8">
           <div className="space-y-3 max-w-2xl">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#A69FA4]">
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#95BAC6]">
               // 02 // SELECTED WORK
             </span>
             <h2 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-[#F4F3EE]">
               Projects that{' '}
-              <span className="font-editorial italic font-normal text-[#C8E61E] block sm:inline">
+              <span className="font-editorial italic font-normal text-[#FF6D04] block sm:inline">
                 ship.
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#A69FA4]">
+            <p className="text-sm sm:text-base text-[#95BAC6]">
               Curated systems, computer vision engines, automated digital business, and shipped client productions.
             </p>
           </div>
@@ -190,9 +190,9 @@ export function WorkChapter() {
           <button
             type="button"
             onClick={() => setTelemetryOpen((v) => !v)}
-            className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#2C1824] bg-[#110C10] text-xs font-mono-tech uppercase tracking-wider text-[#F4F3EE] hover:border-[#C8E61E] transition-colors self-start"
+            className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#12384F] bg-[#071E2C] text-xs font-mono-tech uppercase tracking-wider text-[#F4F3EE] hover:border-[#FF6D04] transition-colors self-start"
           >
-            <Cpu className="w-4 h-4 text-[#C8E61E]" />
+            <Cpu className="w-4 h-4 text-[#FF6D04]" />
             <span>{telemetryOpen ? 'Hide Pipeline Stageshow' : 'Open Pipeline Stageshow'}</span>
           </button>
         </div>
@@ -225,7 +225,7 @@ export function WorkChapter() {
               ref={svgGlowPathRef}
               d="M 320 60 C 960 280, 960 520, 320 760 C -120 980, 960 1200, 880 1480 C 800 1760, 180 1980, 280 2260 C 380 2540, 980 2720, 880 2960 C 780 3100, 420 3140, 320 3170"
               fill="none"
-              stroke="#5E1A3E"
+              stroke="#64DBE8"
               strokeOpacity="0.88"
               strokeWidth="26"
               strokeLinecap="round"
@@ -235,7 +235,7 @@ export function WorkChapter() {
               ref={svgCorePathRef}
               d="M 320 60 C 960 280, 960 520, 320 760 C -120 980, 960 1200, 880 1480 C 800 1760, 180 1980, 280 2260 C 380 2540, 980 2720, 880 2960 C 780 3100, 420 3140, 320 3170"
               fill="none"
-              stroke="#C8E61E"
+              stroke="#FF6D04"
               strokeWidth="5"
               strokeLinecap="round"
             />
@@ -266,20 +266,20 @@ export function WorkChapter() {
                   }`}
                 >
                   <div className="flex items-center gap-2.5 font-mono-tech text-xs">
-                    <span className="text-[#C8E61E] font-bold">// {item.index}</span>
-                    <span className="text-[#5C4B54]">·</span>
-                    <span className="text-[#A69FA4] uppercase tracking-wider">{item.eyebrow}</span>
+                    <span className="text-[#FF6D04] font-bold">// {item.index}</span>
+                    <span className="text-[#456E7D]">·</span>
+                    <span className="text-[#95BAC6] uppercase tracking-wider">{item.eyebrow}</span>
                   </div>
 
                   <h3 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#F4F3EE] tracking-tight">
                     {item.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base text-[#A69FA4] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#95BAC6] leading-relaxed">
                     {item.summary}
                   </p>
 
-                  <div className="rounded-xl bg-[#110C10]/90 border border-[#2C1824] px-3.5 py-2.5 font-mono-tech text-[11px] text-[#C8E61E]">
+                  <div className="rounded-xl bg-[#071E2C]/90 border border-[#12384F] px-3.5 py-2.5 font-mono-tech text-[11px] text-[#FF6D04]">
                     {item.impact}
                   </div>
 
@@ -287,7 +287,7 @@ export function WorkChapter() {
                     {item.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded-md bg-[#170F15] border border-[#2C1824]"
+                        className="px-2.5 py-1 rounded-md bg-[#0A2638] border border-[#12384F]"
                       >
                         {tech}
                       </span>
@@ -300,7 +300,7 @@ export function WorkChapter() {
                         href={item.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="cursor-pointer inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F4F3EE] hover:text-[#C8E61E] transition-colors py-1.5"
+                        className="cursor-pointer inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#F4F3EE] hover:text-[#FF6D04] transition-colors py-1.5"
                       >
                         <Github className="w-4 h-4" />
                         <span>Source Code</span>
@@ -311,7 +311,7 @@ export function WorkChapter() {
                         href={item.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="cursor-pointer inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#C8E61E] hover:text-[#F4F3EE] transition-colors py-1.5"
+                        className="cursor-pointer inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#FF6D04] hover:text-[#F4F3EE] transition-colors py-1.5"
                       >
                         <span>Live Production</span>
                         <ArrowUpRight className="w-4 h-4" />
@@ -326,7 +326,7 @@ export function WorkChapter() {
         </div>
 
         {/* Animated GitHub Octocat Video-Style Stage */}
-        <div className="pt-8 border-t border-[#2C1824]">
+        <div className="pt-8 border-t border-[#12384F]">
           <GitHubOctocatStage />
         </div>
 

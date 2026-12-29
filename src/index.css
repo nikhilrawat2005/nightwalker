@@ -2,17 +2,17 @@
 @import "lenis/dist/lenis.css";
 
 :root {
-  --bg: #080709;
-  --bg-surface: #110C10;
-  --bg-card: #170F15;
-  --border: #2C1824;
-  --border-light: #1F121A;
+  --bg: #04141E;
+  --bg-surface: #071E2C;
+  --bg-card: #0A2638;
+  --border: #12384F;
+  --border-light: #0E2C3E;
   --cream: #F4F3EE;
-  --cream-dim: #A69FA4;
-  --cream-muted: #5C4B54;
-  --burgundy: #5E1A3E;
-  --accent: #C8E61E;
-  --accent-dim: rgba(200, 230, 30, 0.14);
+  --cream-dim: #95BAC6;
+  --cream-muted: #456E7D;
+  --burgundy: #64DBE8;
+  --accent: #FF6D04;
+  --accent-dim: rgba(255, 109, 4, 0.14);
 
   --font-display: 'Syne', sans-serif;
   --font-serif-editorial: 'Instrument Serif', Georgia, serif;
@@ -60,17 +60,17 @@ body {
 
 /* Surface glass cards */
 .cinema-panel {
-  background: rgba(17, 12, 16, 0.86);
+  background: rgba(7, 30, 44, 0.86);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
 }
 
 .cinema-panel-accent {
-  background: rgba(94, 26, 62, 0.22);
+  background: rgba(100, 219, 232, 0.22);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(200, 230, 30, 0.32);
+  border: 1px solid rgba(255, 109, 4, 0.32);
 }
 
 .preserve-3d {
@@ -83,14 +83,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #080709;
+  background: #04141E;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #5E1A3E;
+  background: #64DBE8;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C8E61E;
+  background: #FF6D04;
 }

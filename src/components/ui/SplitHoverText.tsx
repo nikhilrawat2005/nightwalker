@@ -10,7 +10,7 @@ export function SplitHoverText({ text, className = '' }: { text: string; classNa
       </span>
       <span
         aria-hidden="true"
-        className="inline-flex absolute inset-0 text-[#C8E61E] translate-y-full transition-transform duration-300 ease-out group-hover/split:translate-y-0"
+        className="inline-flex absolute inset-0 text-[#FF6D04] translate-y-full transition-transform duration-300 ease-out group-hover/split:translate-y-0"
       >
         {text.split('').map((ch, idx) => (
           <span key={`b-${idx}`} className="inline-block">
