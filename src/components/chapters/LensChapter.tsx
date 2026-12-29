@@ -1,15 +1,12 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import {
-  ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   Briefcase,
   Cloud,
   Database,
   ExternalLink,
   Linkedin,
-  Maximize2,
   ShieldCheck,
   Sparkles,
   Trophy,
@@ -42,19 +39,15 @@ function HonorIcon({ icon }: { icon: HonorItem['icon'] }) {
   }
 }
 
+const FILM_STRIPS = [
+  { photos: PINBOARD_PHOTOS.slice(0, 9), dir: 'ltr' as const, tilt: '-rotate-2', delay: '0s' },
+  { photos: PINBOARD_PHOTOS.slice(9, 17), dir: 'rtl' as const, tilt: 'rotate-[1.6deg]', delay: '-5s' },
+  { photos: PINBOARD_PHOTOS.slice(17, 25), dir: 'ltr' as const, tilt: '-rotate-[1.4deg]', delay: '-9s' },
+  { photos: PINBOARD_PHOTOS.slice(25, 33), dir: 'rtl' as const, tilt: 'rotate-2', delay: '-3s' },
+];
+
 export function LensChapter() {
-  const [activeIdx, setActiveIdx] = useState(0);
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
-
-  const total = PINBOARD_PHOTOS.length;
-  const activeSrc = PINBOARD_PHOTOS[activeIdx];
-  const prevSrc = PINBOARD_PHOTOS[(activeIdx - 1 + total) % total];
-  const nextSrc = PINBOARD_PHOTOS[(activeIdx + 1) % total];
-  const next2Src = PINBOARD_PHOTOS[(activeIdx + 2) % total];
-
-  const stepStack = (dir: -1 | 1) => {
-    setActiveIdx((i) => (i + dir + total) % total);
-  };
 
   return (
     <section
@@ -162,120 +155,48 @@ export function LensChapter() {
         </div>
       </motion.div>
 
-      {/* Option 1: Interactive Print Stack + Compact 33-Frame Contact Sheet (Fits 1 Screen) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="rounded-2xl border border-[#242219] bg-[#131210]/70 p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left: Tactile Print Stack */}
-          <div className="lg:col-span-6 flex flex-col items-center space-y-5">
-            <div className="relative w-full max-w-[400px] h-[320px] sm:h-[370px] flex items-center justify-center">
-              {/* Background peeking prints */}
-              <img
-                src={next2Src}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute max-h-[82%] max-w-[82%] w-auto object-contain p-1.5 bg-[#EDEADF]/85 rounded-[2px] shadow-xl -rotate-6 -translate-x-4 translate-y-2 opacity-55"
-              />
-              <img
-                src={prevSrc}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute max-h-[84%] max-w-[84%] w-auto object-contain p-1.5 bg-[#EDEADF]/90 rounded-[2px] shadow-xl rotate-6 translate-x-4 translate-y-1 opacity-70"
-              />
-              <img
-                src={nextSrc}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute max-h-[86%] max-w-[86%] w-auto object-contain p-1.5 bg-[#EDEADF]/95 rounded-[2px] shadow-xl -rotate-2 translate-x-2 opacity-85"
-              />
+      {/* 4 Tilted 35mm Film Roll Strips Bouncing Side-to-Side */}
+      <div className="w-full py-4 space-y-4 overflow-hidden select-none">
+        {FILM_STRIPS.map((strip, rowIdx) => (
+          <div
+            key={rowIdx}
+            className={`film-strip relative w-[108%] -ml-[4%] bg-[#080706] border-y border-[#242219] py-2 shadow-2xl ${strip.tilt}`}
+          >
+            {/* Top 35mm Sprocket Holes */}
+            <div aria-hidden="true" className="film-sprockets h-2 w-full mb-1.5" />
 
-              {/* Active Top Print */}
-              <AnimatePresence mode="popLayout">
-                <motion.button
-                  key={activeSrc}
-                  type="button"
-                  onClick={() => setLightboxSrc(activeSrc)}
-                  initial={{ opacity: 0, scale: 0.92, rotate: -4, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, rotate: -1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9, rotate: 5, x: -30 }}
-                  whileHover={{ scale: 1.03, rotate: 0 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-                  aria-label={`Inspect photograph ${activeIdx + 1}`}
-                  className="cursor-pointer group relative z-20 p-1.5 sm:p-2 bg-[#EDEADF] rounded-[2px] shadow-[0_22px_50px_rgba(0,0,0,0.85)] max-h-[92%] max-w-[92%] flex items-center justify-center"
-                >
-                  <img
-                    src={activeSrc}
-                    alt={`Photograph ${activeIdx + 1}`}
-                    className="max-h-[290px] sm:max-h-[340px] w-auto object-contain block"
-                  />
-                  <span className="absolute bottom-3 right-3 p-1.5 rounded-md bg-[#0C0B09]/80 text-[#EDEADF] opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Maximize2 className="w-3.5 h-3.5" />
-                  </span>
-                </motion.button>
-              </AnimatePresence>
-            </div>
-
-            {/* Stack Controls */}
-            <div className="flex items-center gap-4">
-              <button
-                type="button"
-                onClick={() => stepStack(-1)}
-                aria-label="Previous photograph"
-                className="cursor-pointer p-2.5 rounded-lg border border-[#242219] bg-[#0C0B09] text-[#EDEADF] hover:border-[#E8521A] hover:text-[#E8521A] transition-colors"
+            {/* Bouncing Film Frames */}
+            <div className="overflow-hidden flex justify-center">
+              <div
+                className={`flex items-center gap-2.5 px-4 w-max will-change-transform ${
+                  strip.dir === 'ltr' ? 'film-track-ltr' : 'film-track-rtl'
+                }`}
+                style={{ animationDelay: strip.delay }}
               >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-              <span className="font-mono-tech text-xs tracking-widest text-[#9A9182]">
-                <span className="text-[#E8521A] font-semibold">
-                  {String(activeIdx + 1).padStart(2, '0')}
-                </span>{' '}
-                / {String(total).padStart(2, '0')}
-              </span>
-              <button
-                type="button"
-                onClick={() => stepStack(1)}
-                aria-label="Next photograph"
-                className="cursor-pointer p-2.5 rounded-lg border border-[#242219] bg-[#0C0B09] text-[#EDEADF] hover:border-[#E8521A] hover:text-[#E8521A] transition-colors"
-              >
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Right: Compact 33-Frame Contact Sheet (Zero Overlap, All 33 Visible) */}
-          <div className="lg:col-span-6 space-y-3">
-            <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#9A9182]">
-              <span>35MM CONTACT SHEET</span>
-              <span>CLICK TO FOCUS · CLICK PRINT TO ZOOM</span>
-            </div>
-
-            <div className="grid grid-cols-6 sm:grid-cols-11 lg:grid-cols-6 gap-1.5 sm:gap-2">
-              {PINBOARD_PHOTOS.map((src, idx) => {
-                const isActive = idx === activeIdx;
-                return (
+                {strip.photos.map((src, idx) => (
                   <button
                     key={`${src}_${idx}`}
                     type="button"
-                    onClick={() => setActiveIdx(idx)}
-                    aria-label={`Select frame ${idx + 1}`}
-                    className={`cursor-pointer group relative aspect-square overflow-hidden rounded-[3px] border transition-all duration-200 ${
-                      isActive
-                        ? 'border-[#E8521A] ring-2 ring-[#E8521A]/50 scale-105 z-10'
-                        : 'border-[#242219] opacity-75 hover:opacity-100 hover:border-[#EDEADF]/50'
-                    }`}
+                    onClick={() => setLightboxSrc(src)}
+                    aria-label={`Inspect film frame ${rowIdx * 8 + idx + 1}`}
+                    className="cursor-pointer group relative shrink-0 h-24 sm:h-32 p-1 bg-[#131210] border border-[#242219] rounded-[2px] hover:border-[#E8521A] hover:scale-105 transition-transform duration-300"
                   >
                     <img
                       src={src}
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover"
+                      className="h-full w-auto object-contain block"
                     />
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
+
+            {/* Bottom 35mm Sprocket Holes */}
+            <div aria-hidden="true" className="film-sprockets h-2 w-full mt-1.5" />
           </div>
-        </div>
+        ))}
       </div>
 
       {/* Photo Lightbox Modal */}
@@ -303,7 +224,7 @@ export function LensChapter() {
             <div className="max-h-[75dvh] rounded-xl overflow-hidden bg-black flex items-center justify-center">
               <img
                 src={lightboxSrc}
-                alt="Selected photograph"
+                alt="Selected film frame"
                 width={1200}
                 height={900}
                 className="max-h-[75dvh] w-auto object-contain"
