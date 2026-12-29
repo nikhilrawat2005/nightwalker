@@ -15,8 +15,8 @@
   --accent-dim: rgba(232, 82, 26, 0.14);
 
   --font-display: 'Syne', sans-serif;
-  --font-serif-editorial: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-serif-editorial: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Syne', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 

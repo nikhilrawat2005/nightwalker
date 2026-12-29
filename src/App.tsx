@@ -1,5 +1,4 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { MotionConfig } from 'motion/react';
 import { ChapterMapNav } from './components/ChapterMapNav';
 import { SmoothScroll } from './components/SmoothScroll';
 import { PrologueHero } from './components/chapters/PrologueHero';
@@ -8,7 +7,6 @@ import { WorkChapter } from './components/chapters/WorkChapter';
 import { SkillsChapter } from './components/chapters/SkillsChapter';
 import { LensChapter } from './components/chapters/LensChapter';
 import { ContactFooterChapter } from './components/chapters/ContactFooterChapter';
-import { ResumeSpecModal } from './components/ResumeSpecModal';
 import { EditorialCursor } from './components/ui/EditorialCursor';
 
 const CinemaStage3D = lazy(() =>
@@ -20,7 +18,6 @@ const CHAPTER_IDS = ['act-prologue', 'act-about', 'act-work', 'act-skills', 'act
 export function App() {
   const scrollProgressRef = useRef(0);
   const [activeChapter, setActiveChapter] = useState('act-prologue');
-  const [resumeOpen, setResumeOpen] = useState(false);
 
   useEffect(() => {
     const sections = CHAPTER_IDS.map((id) => document.getElementById(id)).filter(
@@ -45,9 +42,8 @@ export function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <SmoothScroll scrollProgressRef={scrollProgressRef}>
-        <div className="relative min-h-[100dvh] text-[#EDEADF]">
+    <SmoothScroll scrollProgressRef={scrollProgressRef}>
+      <div className="relative min-h-screen text-[#EDEADF]">
         <div className="cinema-grain" aria-hidden="true" />
         <EditorialCursor />
 
@@ -55,21 +51,18 @@ export function App() {
           <CinemaStage3D scrollProgressRef={scrollProgressRef} />
         </Suspense>
 
-        <ChapterMapNav activeChapter={activeChapter} onOpenResume={() => setResumeOpen(true)} />
+        <ChapterMapNav activeChapter={activeChapter} />
 
         <main className="relative z-10">
-          <PrologueHero onOpenResume={() => setResumeOpen(true)} />
-          <AboutChapter onOpenResume={() => setResumeOpen(true)} />
+          <PrologueHero />
+          <AboutChapter />
           <WorkChapter />
           <SkillsChapter />
           <LensChapter />
-          <ContactFooterChapter onOpenResume={() => setResumeOpen(true)} />
+          <ContactFooterChapter />
         </main>
-
-        <ResumeSpecModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
-        </div>
-      </SmoothScroll>
-    </MotionConfig>
+      </div>
+    </SmoothScroll>
   );
 }
 

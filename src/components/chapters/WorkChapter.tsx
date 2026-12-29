@@ -2,9 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Cpu, Github, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUpRight, Github, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { FLAGSHIP_PROJECTS, VENTURES_AND_FREELANCE } from '../../data/portfolio';
-import { BobTelemetryStage } from '../stageshow/BobTelemetryStage';
 import { GitHubOctocatStage } from '../ui/GitHubOctocatStage';
 import { PerspectiveCard3D } from '../ui/PerspectiveCard3D';
 import { ProjectOrbitShowcase } from '../ui/ProjectOrbitShowcase';
@@ -17,7 +16,6 @@ interface UnifiedWorkItem {
   eyebrow: string;
   title: string;
   summary: string;
-  impact: string;
   stack: string[];
   repoUrl?: string;
   liveUrl?: string;
@@ -51,7 +49,7 @@ function WorkMediaFrame({ item }: { item: UnifiedWorkItem }) {
 
   return (
     <PerspectiveCard3D intensity={7}>
-      <div className="relative rounded-2xl overflow-hidden border border-[#242219] bg-[#131210] shadow-2xl group">
+      <div className="relative rounded-xl overflow-hidden border border-[#242219] bg-[#0C0B09] shadow-2xl group">
         <div className="aspect-[16/10] w-full overflow-hidden bg-[#0C0B09] p-2 sm:p-2.5 flex items-center justify-center">
           {item.videoSrc ? (
             <video
@@ -62,7 +60,7 @@ function WorkMediaFrame({ item }: { item: UnifiedWorkItem }) {
               loop
               muted
               playsInline
-              className="w-full h-full object-contain rounded-lg transition-transform duration-700 group-hover:scale-[1.015]"
+              className="w-full h-full object-contain rounded-lg transition-transform duration-700 ease-out group-hover:scale-[1.015]"
             />
           ) : (
             <img
@@ -71,7 +69,7 @@ function WorkMediaFrame({ item }: { item: UnifiedWorkItem }) {
               width={1280}
               height={800}
               decoding="async"
-              className="w-full h-full object-contain rounded-lg transition-transform duration-700 group-hover:scale-[1.015]"
+              className="w-full h-full object-contain rounded-lg transition-transform duration-700 ease-out group-hover:scale-[1.015]"
             />
           )}
         </div>
@@ -105,8 +103,6 @@ export function WorkChapter() {
   const zigZagRef = useRef<HTMLDivElement>(null);
   const svgGlowPathRef = useRef<SVGPathElement>(null);
   const svgCorePathRef = useRef<SVGPathElement>(null);
-  const [telemetryOpen, setTelemetryOpen] = useState(true);
-  const [telemetryTab, setTelemetryTab] = useState<'bob' | 'findme' | 'bloom'>('bob');
 
   const items: UnifiedWorkItem[] = useMemo(() => {
     const mappedFlagships: UnifiedWorkItem[] = FLAGSHIP_PROJECTS.map((p) => ({
@@ -115,8 +111,7 @@ export function WorkChapter() {
       eyebrow: `SYSTEM // ${p.period}`,
       title: p.name,
       summary: p.bullets[0] || p.tagline,
-      impact: p.metrics.map((m) => `${m.value} ${m.label}`).join(' · '),
-      stack: p.stack.slice(0, 6),
+      stack: p.stack.slice(0, 5),
       repoUrl: p.repoUrl,
       liveUrl: p.liveUrl,
       imageSrc: p.previewImage,
@@ -128,10 +123,9 @@ export function WorkChapter() {
       eyebrow: `${v.badge} // ${v.period}`,
       title: v.name,
       summary: v.summary,
-      impact: v.impact,
-      stack: v.stack.slice(0, 6),
+      stack: v.stack.slice(0, 5),
       liveUrl: v.liveUrl,
-      imageSrc: v.posterPhoto || './assets/media/pookie-hero.webp',
+      imageSrc: v.posterPhoto || './assets/media/pookiewishes.png',
       videoSrc: v.videoSrc,
     }));
 
@@ -167,45 +161,27 @@ export function WorkChapter() {
   return (
     <section
       id="act-work"
-      className="relative py-20 sm:py-28 px-4 sm:px-6 bg-[#0C0B09] border-t border-[#1C1B14] overflow-x-clip"
+      className="relative py-24 sm:py-32 px-4 sm:px-6 bg-[#0C0B09] border-t border-[#1C1B14] overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto space-y-16 sm:space-y-24 relative z-10">
-        {/* Selected Work Header matching wishwa-work-top */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#242219] pb-8">
-          <div className="space-y-3 max-w-2xl">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#9A9182]">
-              // 02 // SELECTED WORK
+      <div className="max-w-7xl mx-auto space-y-20 sm:space-y-28 relative z-10">
+        {/* Selected Work Header matching wishwa.site */}
+        <div className="space-y-3 max-w-2xl border-b border-[#242219] pb-8">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#9A9182]">
+            // 02 // SELECTED WORK
+          </span>
+          <h2 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-[#EDEADF]">
+            Projects that{' '}
+            <span className="font-editorial italic font-normal text-[#E8521A] block sm:inline">
+              ship.
             </span>
-            <h2 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-[#EDEADF]">
-              Projects that{' '}
-              <span className="font-editorial italic font-normal text-[#E8521A] block sm:inline">
-                ship.
-              </span>
-            </h2>
-            <p className="text-sm sm:text-base text-[#9A9182]">
-              Curated systems, computer vision engines, automated digital business, and shipped client productions.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setTelemetryOpen((v) => !v)}
-            className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#242219] bg-[#131210] text-xs font-mono-tech uppercase tracking-wider text-[#EDEADF] hover:border-[#E8521A] transition-colors self-start"
-          >
-            <Cpu className="w-4 h-4 text-[#E8521A]" />
-            <span>{telemetryOpen ? 'Hide Pipeline Stageshow' : 'Open Pipeline Stageshow'}</span>
-          </button>
+          </h2>
+          <p className="text-sm sm:text-base text-[#9A9182]">
+            Curated systems, computer vision engines, automated digital business, and shipped client productions.
+          </p>
         </div>
 
-        {/* Collapsible Live Stageshow Architecture Walkthrough */}
-        {telemetryOpen && (
-          <div className="max-w-4xl">
-            <BobTelemetryStage activeTab={telemetryTab} onSelectTab={setTelemetryTab} />
-          </div>
-        )}
-
         {/* Alternating Asymmetric Zig-Zag Rows with Scroll-Drawn Vermilion Ribbon */}
-        <div ref={zigZagRef} className="relative space-y-20 sm:space-y-28">
+        <div ref={zigZagRef} className="relative">
           <svg
             aria-hidden="true"
             viewBox="0 0 1200 3200"
@@ -240,97 +216,88 @@ export function WorkChapter() {
               strokeLinecap="round"
             />
           </svg>
-          <div className="relative z-10 space-y-20 sm:space-y-28">
-          {items.map((item, idx) => {
-            const reversed = idx % 2 === 1;
-            return (
-              <motion.article
-                key={item.id}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-70px' }}
-                transition={{ duration: 0.6 }}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
-              >
-                <div
-                  className={`md:col-span-1 lg:col-span-6 ${
-                    reversed ? 'md:order-2' : 'md:order-1'
-                  }`}
+
+          <div className="relative z-10 flex flex-col gap-20 lg:gap-[26vh]">
+            {items.map((item, idx) => {
+              const reversed = idx % 2 === 1;
+              return (
+                <motion.article
+                  key={item.id}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-70px' }}
+                  transition={{ duration: 0.6 }}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center min-h-[52vh]"
                 >
-                  <WorkMediaFrame item={item} />
-                </div>
-
-                <div
-                  className={`md:col-span-1 lg:col-span-6 space-y-4 ${
-                    reversed ? 'md:order-1' : 'md:order-2'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5 font-mono-tech text-xs">
-                    <span className="text-[#E8521A] font-bold">// {item.index}</span>
-                    <span className="text-[#4A4840]">·</span>
-                    <span className="text-[#9A9182] uppercase tracking-wider">{item.eyebrow}</span>
+                  <div className={`lg:col-span-6 ${reversed ? 'lg:order-2' : 'lg:order-1'}`}>
+                    <WorkMediaFrame item={item} />
                   </div>
 
-                  <h3 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#EDEADF] tracking-tight">
-                    {item.title}
-                  </h3>
+                  <div
+                    className={`lg:col-span-6 flex flex-col justify-center ${
+                      reversed ? 'lg:order-1 lg:pr-10' : 'lg:order-2 lg:pl-10'
+                    }`}
+                  >
+                    <span className="font-mono-tech text-xs tracking-widest font-semibold text-[#E8521A] mb-3 block">
+                      // {item.index} · {item.eyebrow}
+                    </span>
 
-                  <p className="text-sm sm:text-base text-[#9A9182] leading-relaxed">
-                    {item.summary}
-                  </p>
+                    <h3 className="font-display font-bold text-3xl sm:text-4xl text-[#EDEADF] tracking-tight mb-4">
+                      {item.title}
+                    </h3>
 
-                  <div className="rounded-xl bg-[#131210]/90 border border-[#242219] px-3.5 py-2.5 font-mono-tech text-[11px] text-[#E8521A]">
-                    {item.impact}
+                    <p className="text-sm sm:text-base text-[#9A9182] leading-relaxed mb-6">
+                      {item.summary}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 mb-7 font-mono-tech text-[11px] uppercase tracking-wider text-[#EDEADF]/75">
+                      {item.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded bg-[#18170F] border border-[#242219]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-6 mt-auto">
+                      {item.repoUrl && (
+                        <a
+                          href={item.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="cursor-pointer inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#EDEADF] hover:text-[#E8521A] transition-colors py-1"
+                        >
+                          <Github className="w-4 h-4" />
+                          <span>Source Code</span>
+                        </a>
+                      )}
+                      {item.liveUrl && (
+                        <a
+                          href={item.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="cursor-pointer inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#E8521A] hover:text-[#EDEADF] transition-colors py-1"
+                        >
+                          <span>Live Production</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      )}
+                    </div>
                   </div>
-
-                  <div className="flex flex-wrap gap-2 pt-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#EDEADF]/80">
-                    {item.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded-md bg-[#18170F] border border-[#242219]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-4 pt-2">
-                    {item.repoUrl && (
-                      <a
-                        href={item.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="cursor-pointer inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#EDEADF] hover:text-[#E8521A] transition-colors py-1.5"
-                      >
-                        <Github className="w-4 h-4" />
-                        <span>Source Code</span>
-                      </a>
-                    )}
-                    {item.liveUrl && (
-                      <a
-                        href={item.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="cursor-pointer inline-flex items-center gap-1.5 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#E8521A] hover:text-[#EDEADF] transition-colors py-1.5"
-                      >
-                        <span>Live Production</span>
-                        <ArrowUpRight className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </motion.article>
-            );
-          })}
+                </motion.article>
+              );
+            })}
           </div>
         </div>
 
-        {/* Animated GitHub Octocat Video-Style Stage */}
+        {/* Animated GitHub Octocat Motion Card */}
         <div className="pt-8 border-t border-[#242219]">
           <GitHubOctocatStage />
         </div>
 
-        {/* Wishwa-Style Smooth Rotating Project Showcase + Center Line */}
+        {/* Diagonal 1.5-Circle Orbiting Project Showcase */}
         <ProjectOrbitShowcase />
       </div>
     </section>

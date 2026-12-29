@@ -4,11 +4,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PROFILE } from '../../data/portfolio';
-import { PerspectiveCard3D } from '../ui/PerspectiveCard3D';
+import { jumpToSection } from '../ChapterMapNav';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function AboutChapter({ onOpenResume }: { onOpenResume: () => void }) {
+export function AboutChapter() {
   const sectionRef = useRef<HTMLElement>(null);
   const parallaxImgRef = useRef<HTMLImageElement>(null);
 
@@ -40,95 +40,86 @@ export function AboutChapter({ onOpenResume }: { onOpenResume: () => void }) {
     <section
       ref={sectionRef}
       id="act-about"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 bg-[#0C0B09] border-t border-[#1C1B14] overflow-hidden"
+      className="relative min-h-[100dvh] bg-[#0C0B09] border-t border-[#1C1B14] overflow-hidden flex items-center py-20 lg:py-28"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        {/* Left Editorial Column matching wishwa.site About composition */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-20">
+        {/* Left Editorial Column matching wishwa.site */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="md:col-span-1 lg:col-span-6 space-y-8"
+          className="lg:col-span-7 flex flex-col gap-10"
         >
           <div className="space-y-4">
             <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#9A9182]">
               // 01 // ABOUT
             </span>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#EDEADF] leading-[1.1] tracking-tight">
+            <h2 className="font-display font-light text-3xl sm:text-4xl lg:text-5xl text-[#EDEADF] leading-[1.15] tracking-tight">
               As a{' '}
               <span className="font-editorial italic font-normal text-[#E8521A]">
                 systems builder
               </span>
-              , I craft distributed web worlds, blending AI precision and{' '}
-              <span className="font-editorial italic font-normal text-[#E8521A]">real craft.</span>
+              , I craft tailor-made web experiences, blending AI precision and{' '}
+              <span className="font-editorial italic font-normal">real craft.</span>
             </h2>
           </div>
 
-          <div className="flex items-start gap-6 pt-2">
-            <span className="font-mono-tech text-xs text-[#4A4840] pt-1">(20)</span>
-            <div className="space-y-4 max-w-md text-sm sm:text-base text-[#9A9182] leading-relaxed">
-              <p>
-                My name is Nikhil Rawat. Studying Computer Science at ABES Engineering College while shipping multi-client AI platforms, ArcFace computer vision engines, and revenue-generating storefronts.
+          <div className="flex items-start gap-8 mt-2">
+            <span className="font-mono-tech text-xs text-[#4A4840] shrink-0 pt-1">(20)</span>
+            <div className="flex flex-col gap-5 max-w-[400px]">
+              <p className="text-sm sm:text-base text-[#EDEADF] font-normal leading-[1.7]">
+                My name is Nikhil Rawat. I build distributed AI platforms, ArcFace computer vision engines, and production client websites from Delhi NCR.
               </p>
-              <p>
-                From orchestrating 11 ephemeral 16 GB GitHub cloud runners in BoB to shipping Yagya Foods, The Falcon Tour, Abracore Global, and my own surprise commerce venture Pookie Wishes, I obsess over clean systems and unforgettable interfaces.
+              <p className="text-sm sm:text-base text-[#9A9182] font-normal leading-[1.7]">
+                From orchestrating 11 cloud runners in BoB to shipping Yagya Foods, The Falcon Tour, Abracore Global, and Pookie Wishes, I obsess over clean systems and unforgettable interfaces.
               </p>
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={onOpenResume}
-                  className="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.2em] text-[#EDEADF] hover:text-[#E8521A] transition-colors py-2 group"
-                >
-                  <span>Full Resume Spec</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#E8521A] transition-transform duration-300 group-hover:translate-x-1" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => jumpToSection('act-contact')}
+                className="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.2em] text-[#EDEADF] hover:text-[#E8521A] transition-colors mt-2 w-fit group"
+              >
+                <span>Get in touch</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#E8521A] transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
             </div>
           </div>
         </motion.div>
 
-        {/* Right Sweeping Curved Arch Cutout with Wishwa-Style Parallax */}
-        <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="md:col-span-1 lg:col-span-6"
-        >
-          <PerspectiveCard3D intensity={7}>
-            <div className="relative rounded-tl-[160px] rounded-bl-[160px] rounded-tr-3xl rounded-br-3xl overflow-hidden border border-[#242219] bg-[#18170F] max-w-lg ml-auto shadow-2xl">
-              <div className="aspect-[4/4.8] w-full relative overflow-hidden">
-                <img
-                  ref={parallaxImgRef}
-                  src={PROFILE.portrait}
-                  alt="Nikhil Rawat on Himalayan mountain ridge"
-                  width={760}
-                  height={920}
-                  className="w-full h-[124%] -top-[12%] relative object-cover object-top scale-105 will-change-transform"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background:
-                      'radial-gradient(circle at 25% 50%, rgba(232, 82, 26, 0.24), transparent 65%), linear-gradient(180deg, rgba(12, 11, 9,0.05) 50%, rgba(12, 11, 9,0.88) 100%)',
-                  }}
-                />
-              </div>
+        {/* Mobile/Tablet Portrait */}
+        <div className="lg:hidden w-full overflow-hidden rounded-xl border border-[#242219]">
+          <div className="relative aspect-[4/5] w-full">
+            <img
+              src={PROFILE.portrait}
+              alt="Nikhil Rawat on Himalayan mountain ridge"
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        </div>
+      </div>
 
-              <div className="absolute bottom-5 left-28 sm:left-32 right-5 flex items-center justify-between gap-2">
-                <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#EDEADF]">
-                  GHZ · RANIKHET
-                </span>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0C0B09]/85 border border-[#E8521A]/50 font-mono-tech text-[10px] uppercase tracking-widest text-[#EDEADF]">
-                  <span className="w-2 h-2 rounded-full bg-[#4ADE80] animate-pulse" />
-                  OPEN TO WORK
-                </span>
-              </div>
-            </div>
-          </PerspectiveCard3D>
-        </motion.div>
+      {/* Desktop Edge-Bleeding Tall Parallax Portrait matching wishwa.site */}
+      <div className="hidden lg:block absolute top-0 right-0 h-full w-[42%] overflow-hidden z-10 pointer-events-none">
+        <div className="relative w-full h-[140%] -top-[20%]">
+          <img
+            ref={parallaxImgRef}
+            src={PROFILE.portrait}
+            alt="Nikhil Rawat on Himalayan mountain ridge"
+            className="w-full h-full object-cover object-center scale-105 will-change-transform"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#0C0B09] via-[#0C0B09]/25 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-[#0C0B09] to-transparent"
+        />
+        <div className="absolute bottom-8 left-10 flex items-center gap-2.5 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#EDEADF]">
+          <span className="w-2 h-2 rounded-full bg-[#4ADE80] animate-pulse" />
+          <span>OPEN TO WORK</span>
+        </div>
       </div>
     </section>
   );

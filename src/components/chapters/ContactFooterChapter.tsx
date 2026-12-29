@@ -1,10 +1,10 @@
-import { ArrowUp, ExternalLink, FileText, Mail, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUp, ExternalLink, Mail, Phone } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio';
 import { SplitHoverText } from '../ui/SplitHoverText';
 import { PerspectiveCard3D } from '../ui/PerspectiveCard3D';
 import { jumpToSection } from '../ChapterMapNav';
 
-export function ContactFooterChapter({ onOpenResume }: { onOpenResume: () => void }) {
+export function ContactFooterChapter() {
   return (
     <div id="act-contact" className="relative bg-[#0C0B09] pt-10 overflow-x-clip">
       {/* Rising Cream Circular Dome Transition matching wishwa.site */}
@@ -15,17 +15,17 @@ export function ContactFooterChapter({ onOpenResume }: { onOpenResume: () => voi
         />
       </div>
 
-      {/* High-Contrast Light Cream Canvas */}
+      {/* Inverted High-Contrast Light Cream Canvas matching wishwa.site */}
       <section className="bg-[#EDEADF] text-[#0C0B09] px-4 sm:px-6 pb-20 sm:pb-28 -mt-2">
         <div className="max-w-7xl mx-auto space-y-12">
-          <h2 className="font-display font-extrabold text-5xl sm:text-7xl lg:text-[7.5rem] leading-[0.88] tracking-tighter text-[#0C0B09]">
+          <h2 className="font-display font-black uppercase text-5xl sm:text-7xl lg:text-[7.5rem] leading-[0.88] tracking-tight text-[#0C0B09]">
             CONTACT
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start pt-4 border-t border-[#0C0B09]/15">
             {/* Left Links Column */}
             <div className="md:col-span-1 lg:col-span-4 space-y-6">
-              <div className="space-y-2.5 flex flex-col items-start">
+              <div className="space-y-1.5 flex flex-col items-start">
                 {[
                   { label: 'GitHub', href: PROFILE.links.github },
                   { label: 'LinkedIn', href: PROFILE.links.linkedin },
@@ -66,7 +66,7 @@ export function ContactFooterChapter({ onOpenResume }: { onOpenResume: () => voi
             {/* Center Merged Horizon Portrait Frame */}
             <div className="md:col-span-1 lg:col-span-4">
               <PerspectiveCard3D intensity={8}>
-                <div className="relative aspect-square max-w-sm mx-auto rounded-2xl overflow-hidden border border-[#0C0B09]/15 bg-[#18170F] shadow-2xl">
+                <div className="relative aspect-[4/5] max-w-sm mx-auto rounded overflow-hidden border border-[#242219]/10 bg-[#131210] shadow-md">
                   <img
                     src="./assets/media/nikhil-footer-horizon.jpg"
                     alt="Nikhil Rawat overlooking Himalayan sunrise peaks"
@@ -74,44 +74,34 @@ export function ContactFooterChapter({ onOpenResume }: { onOpenResume: () => voi
                     height={1040}
                     className="w-full h-full object-cover object-center"
                   />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 pointer-events-none"
-                    style={{
-                      background:
-                        'linear-gradient(160deg, rgba(232,82,26,0.22) 0%, rgba(232,82,26,0.08) 45%, rgba(12,11,9,0.5) 100%)',
-                    }}
-                  />
                 </div>
               </PerspectiveCard3D>
             </div>
 
-            {/* Right Availability Brief + Resume Button */}
+            {/* Right Availability Brief */}
             <div className="md:col-span-2 lg:col-span-4 space-y-6 lg:text-right">
               <p className="font-sans font-semibold text-lg sm:text-xl text-[#0C0B09] leading-snug">
-                Available for SDE roles, AI systems architecture, and high-craft full-stack client builds.
+                Available for SDE roles, <span className="font-editorial italic font-semibold">AI systems</span>, and high-craft full-stack builds.
               </p>
               <p className="font-mono-tech text-xs text-[#4A4840]">
-                {PROFILE.education.institution} · {PROFILE.location}
+                {PROFILE.location} · {PROFILE.hometown}
               </p>
               <div className="flex lg:justify-end">
-                <button
-                  type="button"
-                  onClick={onOpenResume}
-                  className="cursor-pointer inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#0C0B09] text-[#EDEADF] font-bold text-sm hover:bg-[#E8521A] hover:text-[#0C0B09] transition-colors"
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.2em] text-[#0C0B09] hover:text-[#E8521A] transition-colors py-2 group"
                 >
-                  <FileText className="w-4 h-4 text-[#E8521A]" />
-                  <span>Open Printable Resume Spec</span>
-                </button>
+                  <span>Say Hello</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Full-Bleed Merged Horizon Atmospheric Footer */}
+      {/* Full-Bleed Merged Horizon Atmospheric Footer with Aurora Flow */}
       <footer className="relative bg-[#0C0B09] text-[#EDEADF] overflow-hidden min-h-[520px] sm:min-h-[600px] flex flex-col justify-between px-4 sm:px-6 pt-20 pb-10">
-        {/* Merged Horizon Background Image */}
         <img
           src="./assets/media/nikhil-footer-horizon.jpg"
           alt="Nikhil Rawat overlooking Himalayan sunrise peaks"
@@ -119,17 +109,16 @@ export function ContactFooterChapter({ onOpenResume }: { onOpenResume: () => voi
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-70"
         />
 
-        {/* Seamless Multi-Stop Gradient Blend into #0C0B09 */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, #0C0B09 0%, rgba(12, 11, 9,0.52) 28%, rgba(12, 11, 9,0.28) 54%, rgba(12, 11, 9,0.8) 84%, #0C0B09 100%)',
+              'linear-gradient(180deg, #0C0B09 0%, rgba(12,11,9,0.52) 28%, rgba(12,11,9,0.28) 54%, rgba(12,11,9,0.8) 84%, #0C0B09 100%)',
           }}
         />
 
-        {/* Wishwa-style Animated Aurora Gradient Blobs */}
+        {/* Animated Aurora Gradient Blobs */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden opacity-45">
           <div className="aurora-blob-1 absolute -top-16 left-1/4 w-96 h-72 rounded-full bg-[#E8521A]/20 blur-[110px]" />
           <div className="aurora-blob-2 absolute top-1/3 right-1/4 w-80 h-80 rounded-full bg-[#E8521A]/18 blur-[120px]" />
@@ -168,7 +157,7 @@ export function ContactFooterChapter({ onOpenResume }: { onOpenResume: () => voi
           </div>
 
           <div className="text-center space-y-3 py-6">
-            <p className="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-[#EDEADF] drop-shadow-[0_6px_28px_rgba(12, 11, 9,0.85)]">
+            <p className="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-[#EDEADF] drop-shadow-[0_6px_28px_rgba(12,11,9,0.85)]">
               NIKHIL RAWAT
             </p>
             <p className="font-mono-tech text-xs tracking-[0.28em] text-[#EDEADF]/80 uppercase drop-shadow">
