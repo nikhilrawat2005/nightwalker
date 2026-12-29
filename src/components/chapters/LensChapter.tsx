@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Camera, ExternalLink, Film, Maximize2, X } from 'lucide-react';
+import { Camera, ExternalLink, Maximize2, X } from 'lucide-react';
 import { FEATURED_PHOTOS, HONORS_LEDGER, loadScriptGlobal, PROFILE, type PhotoCapture } from '../../data/portfolio';
 import { PhotoCarousel3D } from '../three/PhotoCarousel3D';
 
@@ -130,14 +130,14 @@ export function LensChapter() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-3 max-w-2xl">
           <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#E8521A]">
-            // 05 // PHOTOGRAPHY &amp; FILM REELS
+            // 05 // PHOTOGRAPHY
           </span>
           <h3 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-[#EDEADF] tracking-tight">
             Captured Between Code &amp;{' '}
             <span className="font-editorial italic font-normal text-[#E8521A]">Dawn.</span>
           </h3>
           <p className="text-sm sm:text-base text-[#9A9182]">
-            Original Himalayan ridgelines from Ranikhet, monochrome Delhi streets, and real Hyperframes film reels.
+            Original Himalayan ridgelines from Ranikhet and monochrome Delhi street frames.
           </p>
         </div>
 
@@ -171,31 +171,6 @@ export function LensChapter() {
           ref={trackRef}
           className="px-4 sm:px-6 lg:pl-16 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-nowrap gap-5 lg:w-max"
         >
-          {/* Hyperframes Film Reel */}
-          <article className="cinema-panel-accent rounded-2xl p-4 w-full lg:w-[440px] shrink-0 flex flex-col justify-between gap-3">
-            <div className="aspect-video rounded-xl overflow-hidden bg-[#0C0B09] border border-[#242219]">
-              <video
-                src="./assets/media/abes-campus.mp4"
-                poster="./assets/photos/IMG_20260131_174910606.jpg"
-                controls
-                muted
-                playsInline
-                preload="metadata"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] text-[#E8521A] uppercase tracking-wider">
-                <Film className="w-3.5 h-3.5" />
-                HYPERFRAMES MOTION REEL
-              </span>
-              <h4 className="font-display font-bold text-lg text-[#EDEADF]">ABESEC Launch &amp; Motion Cut</h4>
-              <p className="text-xs text-[#9A9182]">
-                Programmatically choreographed HTML-to-MP4 film built using Hyperframes &amp; BoB Brag Studio.
-              </p>
-            </div>
-          </article>
-
           {/* Real Photographs */}
           {FEATURED_PHOTOS.map((photo) => (
             <button

@@ -68,7 +68,7 @@ export function AboutChapter({ onOpenResume }: { onOpenResume: () => void }) {
               <div className="aspect-[4/4.8] w-full relative overflow-hidden">
                 <img
                   src={PROFILE.portrait}
-                  alt="Nikhil Rawat formal studio portrait"
+                  alt="Nikhil Rawat on Himalayan mountain ridge"
                   width={760}
                   height={920}
                   className="w-full h-full object-cover object-top"
