@@ -331,7 +331,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
             {/* Terminal Output Viewport */}
             <div
               ref={terminalScrollRef}
-              className="h-[195px] sm:h-[255px] overflow-hidden px-3.5 sm:px-5 py-3 font-mono-tech text-[11px] sm:text-[12.5px] leading-[1.65] bg-[#080706]"
+              className="h-[185px] sm:h-[255px] overflow-hidden px-3 sm:px-5 py-2.5 sm:py-3 font-mono-tech text-[10px] sm:text-[12.5px] leading-[1.6] sm:leading-[1.65] bg-[#080706]"
             >
               <div className="space-y-1">
                 {lines.map((line) => (
@@ -395,7 +395,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
                       <div
                         key={`${rIdx}-${kIdx}`}
                         style={{ flex: `${flexGrow} 1 0%` }}
-                        className={`h-[16px] sm:h-[21px] rounded-[3px] flex items-center justify-center font-mono-tech text-[6px] sm:text-[7.5px] font-medium tracking-tight transition-all duration-75 ${
+                        className={`h-[14px] sm:h-[21px] rounded-[2.5px] sm:rounded-[3px] flex items-center justify-center font-mono-tech text-[5.5px] sm:text-[7.5px] font-medium tracking-tight transition-all duration-75 ${
                           isPressed
                             ? 'bg-[#E8521A] text-[#0C0B09] translate-y-[1px] shadow-[0_0_10px_rgba(232,82,26,0.75)]'
                             : 'bg-[#EDEADF] text-[#131210] shadow-[0_1.5px_0_#9A9182]'

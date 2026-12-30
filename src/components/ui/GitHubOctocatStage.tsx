@@ -55,9 +55,11 @@ export function GitHubOctocatStage() {
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', onPointerMove, { passive: true });
     document.addEventListener('mouseleave', onPointerLeave);
     return () => {
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', onPointerMove);
       document.removeEventListener('mouseleave', onPointerLeave);
     };
   }, [rawEyeX, rawEyeY, rawHeadX, rawHeadY]);

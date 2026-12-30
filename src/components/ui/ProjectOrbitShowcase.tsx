@@ -97,10 +97,11 @@ export function ProjectOrbitShowcase() {
           const p = self.progress; // 0 -> 1
           const vw = window.innerWidth;
           const vh = window.innerHeight;
-          const radiusX = Math.min(vw * 0.4, 490);
-          const radiusY = Math.min(vh * 0.21, 165);
-          const edgeX = vw * 0.68;
-          const diagSlope = 0.2;
+          const isMobile = vw < 640;
+          const radiusX = isMobile ? vw * 0.36 : Math.min(vw * 0.4, 490);
+          const radiusY = isMobile ? Math.min(vh * 0.22, 160) : Math.min(vh * 0.21, 165);
+          const edgeX = vw * (isMobile ? 0.78 : 0.68);
+          const diagSlope = isMobile ? 0.16 : 0.2;
 
           if (centerLineRef.current) {
             const lineAlpha = gsap.utils.clamp(0, 1, (p - 0.06) / 0.12);
@@ -242,7 +243,7 @@ export function ProjectOrbitShowcase() {
         <span className="font-mono-tech text-[10px] uppercase tracking-[0.26em] text-[#E8521A]">
           // BEYOND THE FLAGSHIPS
         </span>
-        <h3 className="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl tracking-tight text-[#EDEADF]">
+        <h3 className="font-display font-extrabold text-xl sm:text-4xl lg:text-5xl tracking-tight text-[#EDEADF]">
           That&apos;s not all{' '}
           <span className="font-editorial italic font-normal text-[#E8521A]">I have done.</span>
         </h3>
@@ -255,7 +256,7 @@ export function ProjectOrbitShowcase() {
           ref={(el) => {
             cardsRef.current[idx] = el;
           }}
-          className="absolute w-[140px] sm:w-[175px] md:w-[190px] aspect-[16/10] rounded-xl overflow-hidden border border-[#E8521A]/45 bg-[#0C0B09] will-change-transform"
+          className="absolute w-[98px] sm:w-[165px] md:w-[185px] aspect-[16/10] rounded-lg sm:rounded-xl overflow-hidden border border-[#E8521A]/45 bg-[#0C0B09] will-change-transform"
           style={{
             boxShadow:
               '0 12px 32px rgba(0, 0, 0, 0.75), 0 0 12px rgba(232, 82, 26, 0.16)',
