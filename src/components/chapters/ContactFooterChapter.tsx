@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, ArrowUp, ExternalLink, Mail, Phone, RotateCw } from 'lucide-react';
+import { ArrowRight, ArrowUp, ExternalLink, Mail, MessageCircle, Phone, RotateCw } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio';
 import { SplitHoverText } from '../ui/SplitHoverText';
 import { jumpToSection } from '../ChapterMapNav';
@@ -17,6 +17,11 @@ const POETRY_LINES = [
 
 export function ContactFooterChapter() {
   const [flipped, setFlipped] = useState(false);
+
+  const whatsappDigits = PROFILE.phone.replace(/\D/g, '');
+  const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+    'Hi Nikhil, I visited your portfolio and would love to connect!'
+  )}`;
 
   return (
     <div id="act-contact" className="relative bg-[#0C0B09] pt-10 overflow-x-clip">
@@ -180,9 +185,13 @@ export function ContactFooterChapter() {
               </div>
               <div className="flex lg:justify-end">
                 <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.2em] text-[#0C0B09] hover:text-[#E8521A] transition-colors py-2 group"
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Say Hello to Nikhil on WhatsApp"
+                  className="cursor-pointer inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#0C0B09] text-[#EDEADF] font-mono-tech text-xs uppercase tracking-[0.2em] hover:bg-[#E8521A] hover:text-[#0C0B09] transition-colors group"
                 >
+                  <MessageCircle className="w-4 h-4" />
                   <span>Say Hello</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
