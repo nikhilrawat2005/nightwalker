@@ -125,7 +125,7 @@ export function WorkChapter() {
       summary: v.summary,
       stack: v.stack.slice(0, 5),
       liveUrl: v.liveUrl,
-      imageSrc: v.posterPhoto || './assets/media/pookiewishes.png',
+      imageSrc: v.posterPhoto || './assets/media/pookiewishes.webp',
       videoSrc: v.videoSrc,
     }));
 

@@ -100,7 +100,7 @@ export function ContactFooterChapter() {
                     style={{ backfaceVisibility: 'hidden' }}
                   >
                     <img
-                      src="./assets/media/nikhil-footer-bg.jpg"
+                      src="./assets/media/nikhil-footer-bg.webp"
                       alt="Nikhil Rawat monochrome portrait"
                       width={780}
                       height={1040}
@@ -195,7 +195,7 @@ export function ContactFooterChapter() {
       {/* Full-Bleed Merged Horizon Atmospheric Footer with Aurora Flow */}
       <footer className="relative bg-[#0C0B09] text-[#EDEADF] overflow-hidden min-h-[520px] sm:min-h-[600px] flex flex-col justify-between px-4 sm:px-6 pt-20 pb-10">
         <img
-          src="./assets/media/nikhil-footer-horizon.jpg"
+          src="./assets/media/nikhil-footer-horizon.webp"
           alt="Nikhil Rawat overlooking Himalayan sunrise peaks"
           aria-hidden="true"
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center opacity-70"

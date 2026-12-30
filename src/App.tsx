@@ -8,16 +8,27 @@ import { SkillsChapter } from './components/chapters/SkillsChapter';
 import { LensChapter } from './components/chapters/LensChapter';
 import { ContactFooterChapter } from './components/chapters/ContactFooterChapter';
 import { EditorialCursor } from './components/ui/EditorialCursor';
+import { LaptopPreloader } from './components/ui/LaptopPreloader';
 
 const CinemaStage3D = lazy(() =>
   import('./components/three/CinemaStage3D').then((m) => ({ default: m.CinemaStage3D }))
 );
 
 const CHAPTER_IDS = ['act-prologue', 'act-about', 'act-work', 'act-skills', 'act-lens', 'act-contact'];
+const PRELOAD_ASSETS = [
+  './assets/media/nikhil-mountain-hero.webp',
+  './assets/media/bob.webp',
+  './assets/media/findme-live.webp',
+  './assets/media/nexora.webp',
+  './assets/media/pookiewishes.webp',
+  './assets/media/nikhil-footer-bg.webp',
+  './assets/media/nikhil-footer-horizon.webp',
+];
 
 export function App() {
   const scrollProgressRef = useRef(0);
   const [activeChapter, setActiveChapter] = useState('act-prologue');
+  const [introDone, setIntroDone] = useState(false);
 
   useEffect(() => {
     const sections = CHAPTER_IDS.map((id) => document.getElementById(id)).filter(
@@ -43,6 +54,12 @@ export function App() {
 
   return (
     <SmoothScroll scrollProgressRef={scrollProgressRef}>
+      {!introDone && (
+        <LaptopPreloader
+          preloadUrls={PRELOAD_ASSETS}
+          onComplete={() => setIntroDone(true)}
+        />
+      )}
       <div className="relative min-h-screen text-[#EDEADF]">
         <div className="cinema-grain" aria-hidden="true" />
         <EditorialCursor />

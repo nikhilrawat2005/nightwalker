@@ -3,7 +3,7 @@ window.GALLERY = {
   sample: false,
   items: [
     {
-      img: "assets/photos/1000088115.jpg.jpeg",
+      img: "assets/photos/1000088115.webp",
       title: "Midnight Streetlamp & Moving Shadows",
       date: "14 Feb 2026",
       featured: true,
@@ -11,28 +11,28 @@ window.GALLERY = {
       alt: "Street lit softly by ambient night lights"
     },
     {
-      img: "assets/photos/1000076042.jpg.jpeg",
+      img: "assets/photos/1000076042.webp",
       title: "Night Strangers & Solitude",
       date: "14 Feb 2026",
       caption: "Being alone doesn't necessarily mean the absence of something. Sometimes, it is the presence of yourself.",
       alt: "Night street scene with ambient glow"
     },
     {
-      img: "assets/photos/1000086173.jpg.jpeg",
+      img: "assets/photos/1000086173.webp",
       title: "The Quiet Hours",
       date: "14 Feb 2026",
       caption: "Nobody is asking who you are or what you have been through. For a moment, you can simply exist without explaining yourself.",
       alt: "Quiet road at midnight under streetlights"
     },
     {
-      img: "assets/photos/1000103695.jpg.jpeg",
+      img: "assets/photos/1000103695.webp",
       title: "Raat Saja Baithe Hain",
       date: "14 Feb 2026",
       caption: "Ki ab na ghabra tu andhere se, hum raat saja baithe hain... Tu baahein khol kar toh dekh, ye sab tujhe apna bana baithe hain.",
       alt: "Atmospheric street photography capture at night"
     },
     {
-      img: "assets/photos/IMG_20260131_174910606.jpg",
+      img: "assets/photos/IMG_20260131_174910606.webp",
       title: "The Mountain at Dusk",
       place: "Uttarakhand",
       cat: "Mountains",
@@ -42,7 +42,7 @@ window.GALLERY = {
       alt: "Himalayan mountain ridgelines layered in evening mist"
     },
     {
-      img: "assets/photos/IMG_20260131_141736567.jpg",
+      img: "assets/photos/IMG_20260131_141736567.webp",
       title: "Prayer Flags & Peaks",
       place: "Uttarakhand",
       cat: "Mountains",
@@ -51,7 +51,7 @@ window.GALLERY = {
       alt: "Colorful prayer flags fluttering against snow capped mountain peaks"
     },
     {
-      img: "assets/photos/IMG_20260130_174343405_HDR_AE (1).jpg",
+      img: "assets/photos/IMG_20260130_174343405_HDR_AE (1).webp",
       title: "The Lone Traveller",
       place: "Uttarakhand",
       cat: "Roads",
@@ -60,7 +60,7 @@ window.GALLERY = {
       alt: "A quiet mountain trail leading into the horizon"
     },
     {
-      img: "assets/photos/IMG_20260130_174202243_HDR_AE.jpg",
+      img: "assets/photos/IMG_20260130_174202243_HDR_AE.webp",
       title: "म्यूर पहाड़ Trail",
       place: "Uttarakhand",
       cat: "Mountains",
@@ -69,7 +69,7 @@ window.GALLERY = {
       alt: "Mountain trail traversing rugged slopes"
     },
     {
-      img: "assets/photos/IMG_20260131_141743171 (1).jpg",
+      img: "assets/photos/IMG_20260131_141743171 (1).webp",
       title: "Endless Valleys",
       place: "Uttarakhand",
       cat: "Mountains",
@@ -118,7 +118,7 @@ window.GALLERY = {
       alt: "Long covered footbridge stretching toward a bright end with a lone figure far ahead"
     },
     {
-      img: "assets/photos/IMG_20260130_165639985 (1).jpg",
+      img: "assets/photos/IMG_20260130_165639985 (1).webp",
       title: "Golden Pine & Ridge",
       place: "Uttarakhand",
       cat: "Nature",
@@ -127,7 +127,7 @@ window.GALLERY = {
       alt: "Sunlight piercing through mountain pines"
     },
     {
-      img: "assets/photos/IMG_20260130_171157653.jpg",
+      img: "assets/photos/IMG_20260130_171157653.webp",
       title: "Hills in Afternoon Light",
       place: "Uttarakhand",
       cat: "Mountains",
@@ -136,7 +136,7 @@ window.GALLERY = {
       alt: "Warm light touching mountain ridges"
     },
     {
-      img: "assets/photos/IMG_20260130_174433512.jpg",
+      img: "assets/photos/IMG_20260130_174433512.webp",
       title: "Valley Horizon",
       place: "Uttarakhand",
       cat: "Mountains",
@@ -145,7 +145,7 @@ window.GALLERY = {
       alt: "Wide view of mountain valley at twilight"
     },
     {
-      img: "assets/photos/IMG_20260131_125743724.jpg",
+      img: "assets/photos/IMG_20260131_125743724.webp",
       title: "Steep Ascent",
       place: "Uttarakhand",
       cat: "Mountains",
@@ -154,7 +154,7 @@ window.GALLERY = {
       alt: "Ascending trail through mountain terrain"
     },
     {
-      img: "assets/photos/IMG_20260131_151851217.jpg",
+      img: "assets/photos/IMG_20260131_151851217.webp",
       title: "Terraces & Mist",
       place: "Uttarakhand",
       cat: "Roads",
@@ -163,7 +163,7 @@ window.GALLERY = {
       alt: "Mountain village terraces shrouded in gentle fog"
     },
     {
-      img: "assets/photos/IMG_20260131_174018546.jpg",
+      img: "assets/photos/IMG_20260131_174018546.webp",
       title: "Dusk Descending",
       place: "Uttarakhand",
       cat: "Nature",
@@ -172,7 +172,7 @@ window.GALLERY = {
       alt: "Evening glow spreading across Himalayan slopes"
     },
     {
-      img: "assets/photos/IMG_20260131_175323926 (1).jpg",
+      img: "assets/photos/IMG_20260131_175323926 (1).webp",
       title: "Silence of the Pines",
       place: "Uttarakhand",
       cat: "Nature",
@@ -251,7 +251,7 @@ window.GALLERY = {
       alt: "Black and white photo of a small bird on a wire between leafy branches"
     },
     {
-      img: "assets/photos/IMG_20260203_123321156 (2).jpg",
+      img: "assets/photos/IMG_20260203_123321156 (2).webp",
       title: "Forest Pathway",
       place: "Uttarakhand",
       cat: "Roads",
@@ -260,7 +260,7 @@ window.GALLERY = {
       alt: "Forest trail through tall trees"
     },
     {
-      img: "assets/photos/IMG_20260203_123345549.jpg",
+      img: "assets/photos/IMG_20260203_123345549.webp",
       title: "Deep Forest Silence",
       place: "Uttarakhand",
       cat: "Nature",
