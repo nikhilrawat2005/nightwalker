@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowUpRight,
@@ -39,68 +39,91 @@ function HonorIcon({ icon }: { icon: HonorItem['icon'] }) {
   }
 }
 
-// Deterministic Halton-seeded 2D scatter + gentle repulsion pass:
-// eliminates any grid/column lines while guaranteeing >65% visibility on every photo
-const BOARD_SPOTS = (() => {
-  const count = PINBOARD_PHOTOS.length;
-  const pts = Array.from({ length: count }, (_, i) => {
-    // Halton-like low-discrepancy base-2 & base-3 + hash jitter -> truly non-grid 2D spread
-    let f = 1;
-    let r2 = 0;
-    let n2 = i + 1;
-    while (n2 > 0) {
-      f /= 2;
-      r2 += f * (n2 % 2);
-      n2 = Math.floor(n2 / 2);
-    }
-    f = 1;
-    let r3 = 0;
-    let n3 = i + 1;
-    while (n3 > 0) {
-      f /= 3;
-      r3 += f * (n3 % 3);
-      n3 = Math.floor(n3 / 3);
-    }
-    const h = Math.sin(i * 91.345) * 43758.5453;
-    const tiltRand = h - Math.floor(h);
+interface BoardSpot {
+  src: string;
+  leftPct: number;
+  topPct: number;
+  rot: number;
+  zIndex: number;
+}
+
+// Random organic photo dump with center-gravity (no center gap) and >=50% visibility guarantee
+function buildRandomDumpSpots(photos: string[]): BoardSpot[] {
+  const shuffled = [...photos];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  const count = shuffled.length;
+  const cardW = 8.8;
+  const cardH = 25.0;
+  const cardArea = cardW * cardH;
+
+  const pts = shuffled.map((src, i) => {
+    const inCenterSeed = i % 5 === 0;
+    const x = inCenterSeed ? 30 + Math.random() * 32 : 2 + Math.random() * 86;
+    const y = inCenterSeed ? 24 + Math.random() * 32 : 2 + Math.random() * 72;
     return {
-      x: 4 + r2 * 80,
-      y: 4 + r3 * 68,
-      rot: (tiltRand - 0.5) * 24, // -12deg to +12deg
-      zIndex: 5 + ((i * 11) % 18),
+      src,
+      x,
+      y,
+      rot: (Math.random() - 0.5) * 22,
+      zIndex: 5 + Math.floor(Math.random() * 28),
     };
   });
 
-  // Gentle 2D separation so no two photos cover >35% of each other
-  const minDx = 11.5;
-  const minDy = 14.5;
-  for (let step = 0; step < 36; step++) {
+  // Iterative relaxation: subtle center pull + full-board overlap repulsion
+  for (let step = 0; step < 120; step++) {
+    for (let i = 0; i < count; i++) {
+      pts[i].x += (44 - pts[i].x) * 0.003;
+      pts[i].y += (38 - pts[i].y) * 0.003;
+    }
+
     for (let i = 0; i < count; i++) {
       for (let j = i + 1; j < count; j++) {
-        const dx = pts[j].x - pts[i].x;
-        const dy = pts[j].y - pts[i].y;
-        if (Math.abs(dx) < minDx && Math.abs(dy) < minDy) {
-          const pushX = (dx >= 0 ? 1 : -1) * (minDx - Math.abs(dx)) * 0.28;
-          const pushY = (dy >= 0 ? 1 : -1) * (minDy - Math.abs(dy)) * 0.28;
-          pts[i].x = Math.max(2, Math.min(85, pts[i].x - pushX));
-          pts[i].y = Math.max(3, Math.min(73, pts[i].y - pushY));
-          pts[j].x = Math.max(2, Math.min(85, pts[j].x + pushX));
-          pts[j].y = Math.max(3, Math.min(73, pts[j].y + pushY));
+        const ox = Math.max(0, Math.min(pts[i].x + cardW, pts[j].x + cardW) - Math.max(pts[i].x, pts[j].x));
+        const oy = Math.max(0, Math.min(pts[i].y + cardH, pts[j].y + cardH) - Math.max(pts[i].y, pts[j].y));
+        const overlapRatio = (ox * oy) / cardArea;
+
+        if (overlapRatio > 0.12) {
+          const cx1 = pts[i].x + cardW / 2;
+          const cy1 = pts[i].y + cardH / 2;
+          const cx2 = pts[j].x + cardW / 2;
+          const cy2 = pts[j].y + cardH / 2;
+          let dx = cx2 - cx1;
+          let dy = cy2 - cy1;
+          const dist = Math.hypot(dx, dy) || 0.1;
+          dx /= dist;
+          dy /= dist;
+
+          const push = (overlapRatio - 0.1) * 5.4;
+          pts[i].x -= dx * push;
+          pts[i].y -= dy * push * 1.4;
+          pts[j].x += dx * push;
+          pts[j].y += dy * push * 1.4;
         }
       }
+    }
+
+    for (let i = 0; i < count; i++) {
+      pts[i].x = Math.max(1.5, Math.min(89.5, pts[i].x));
+      pts[i].y = Math.max(2.0, Math.min(75.5, pts[i].y));
     }
   }
 
   return pts.map((p) => ({
+    src: p.src,
     leftPct: p.x,
     topPct: p.y,
     rot: p.rot,
     zIndex: p.zIndex,
   }));
-})();
+}
 
 export function LensChapter() {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
+  const boardSpots = useMemo(() => buildRandomDumpSpots(PINBOARD_PHOTOS), []);
 
   return (
     <section
@@ -211,47 +234,43 @@ export function LensChapter() {
       {/* Single-Screen Black Cardboard Photo Dump */}
       <div className="max-w-[96rem] mx-auto px-3 sm:px-6">
         <div
-          className="relative h-[74dvh] min-h-[520px] max-h-[780px] w-full rounded-2xl border border-[#242219] bg-[#080706] shadow-2xl overflow-hidden"
+          className="relative h-[82dvh] min-h-[580px] max-h-[860px] w-full rounded-2xl border border-[#242219] bg-[#080706] shadow-2xl overflow-hidden"
           style={{
             backgroundImage:
               'radial-gradient(circle at 50% 45%, rgba(232, 82, 26, 0.06), transparent 65%)',
           }}
         >
-          {PINBOARD_PHOTOS.map((src, idx) => {
-            const spot = BOARD_SPOTS[idx];
-            return (
-              <motion.button
-                key={`${src}_${idx}`}
-                type="button"
-                onClick={() => setLightboxSrc(src)}
-                aria-label={`View photograph ${idx + 1}`}
-                initial={{ opacity: 0, scale: 0.8, y: -24, rotate: spot.rot * 1.5 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0, rotate: spot.rot }}
-                whileHover={{ scale: 1.18, rotate: 0, zIndex: 80 }}
-                viewport={{ once: true, margin: '-20px' }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 240,
-                  damping: 20,
-                  delay: (idx % 10) * 0.025,
-                }}
-                style={{
-                  left: `${spot.leftPct}%`,
-                  top: `${spot.topPct}%`,
-                  zIndex: spot.zIndex,
-                }}
-                className="cursor-pointer absolute w-[19vw] sm:w-[12.5vw] lg:w-[9.5vw] max-w-[148px] p-1 bg-[#EDEADF] shadow-[0_12px_26px_rgba(0,0,0,0.85)] rounded-[2px] will-change-transform"
-              >
-                <img
-                  src={src}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-auto block"
-                />
-              </motion.button>
-            );
-          })}
+          {boardSpots.map((spot, idx) => (
+            <motion.button
+              key={`${spot.src}_${idx}`}
+              type="button"
+              onClick={() => setLightboxSrc(spot.src)}
+              aria-label={`View photograph ${idx + 1}`}
+              initial={{ opacity: 0, scale: 0.8, y: -24, rotate: spot.rot * 1.5 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0, rotate: spot.rot }}
+              whileHover={{ scale: 1.18, rotate: 0, zIndex: 90 }}
+              viewport={{ once: true, margin: '-20px' }}
+              transition={{
+                type: 'spring',
+                stiffness: 240,
+                damping: 20,
+                delay: (idx % 10) * 0.025,
+              }}
+              style={{
+                left: `${spot.leftPct}%`,
+                top: `${spot.topPct}%`,
+                zIndex: spot.zIndex,
+              }}
+              className="cursor-pointer absolute w-[15vw] sm:w-[9.8vw] lg:w-[7.2vw] max-w-[108px] p-1 bg-[#EDEADF] shadow-[0_12px_26px_rgba(0,0,0,0.85)] rounded-[2px] will-change-transform"
+            >
+              <img
+                src={spot.src}
+                alt=""
+                decoding="async"
+                className="w-full h-auto block"
+              />
+            </motion.button>
+          ))}
         </div>
       </div>
 

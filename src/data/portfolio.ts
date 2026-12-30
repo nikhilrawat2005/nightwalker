@@ -475,41 +475,54 @@ export const HONORS_LEDGER: HonorItem[] = [
   },
 ];
 
-// Interleaved for 7-column pinboard (33 photos): no B&W adjacent to B&W, no Mountain adjacent to Mountain
+// 46 curated photographs for the single-screen random photo dump
 export const PINBOARD_PHOTOS: string[] = [
-  './assets/photos/IMG_20260131_174910606.jpg',             // 0: Mountain
-  './assets/photos/5.webp',                               // 1: B&W
-  './assets/photos/IMG_20260131_141736567.jpg',             // 2: Mountain
-  './assets/photos/1000165039_jpg.webp',                  // 3: Urban
-  './assets/photos/IMG_20260130_174343405_HDR_AE (1).jpg', // 4: Mountain
-  './assets/photos/1000086173.jpg.jpeg',                  // 5: Urban
-  './assets/photos/20260330_154104959.webp',              // 6: B&W
-  './assets/photos/1000165021_jpg.webp',                  // 7: Urban
-  './assets/photos/IMG_20260130_174202243_HDR_AE.jpg',    // 8: Mountain
-  './assets/photos/20251206_111444886_2.webp',            // 9: Urban
-  './assets/photos/IMG_20260130_171157653.jpg',             // 10: Mountain
-  './assets/photos/20251230_121916120_6.webp',            // 11: Urban
-  './assets/photos/IMG_20260130_174433512.jpg',             // 12: Mountain
-  './assets/photos/20260329_061127620_1.webp',            // 13: Urban
-  './assets/photos/20260325_173659294.webp',              // 14: B&W
-  './assets/photos/1000165014.jpg.jpeg',                  // 15: Urban
-  './assets/photos/IMG_20260131_125743724.jpg',             // 16: Mountain
-  './assets/photos/1000165020.jpg.jpeg',                  // 17: Urban
-  './assets/photos/IMG_20260131_151851217.jpg',             // 18: Mountain
-  './assets/photos/4.jpeg',                               // 19: Urban
-  './assets/photos/IMG_20260131_174018546.jpg',             // 20: Mountain
-  './assets/photos/IMG_20251210_094951464 (1).jpg',         // 21: Urban
-  './assets/photos/20260325_173931176.webp',              // 22: B&W
-  './assets/photos/IMG_20251214_102233003 (1).jpg',         // 23: Urban
-  './assets/photos/IMG_20260131_175323926 (1).jpg',         // 24: Mountain
-  './assets/photos/IMG_20260111_150001299 (1).jpg',         // 25: Urban
-  './assets/photos/IMG_20260203_123321156 (2).jpg',         // 26: Mountain
-  './assets/photos/IMG_20260113_115008491 (2).jpg',         // 27: Urban
-  './assets/photos/IMG_20260118_120955768.jpg',             // 28: Urban
-  './assets/photos/IMG_20260306_192604401 (1).jpg',         // 29: Urban
-  './assets/photos/20260327_070727328.webp',              // 30: B&W
-  './assets/photos/IMG_20260331_184654828.jpg',             // 31: Urban
-  './assets/photos/20260327_070927995.webp',              // 32: B&W
+  './assets/photos/dump/012.jpg',
+  './assets/photos/dump/014.jpg',
+  './assets/photos/dump/017.jpg',
+  './assets/photos/dump/025.jpg',
+  './assets/photos/dump/027.jpg',
+  './assets/photos/dump/033.jpg',
+  './assets/photos/dump/034.jpg',
+  './assets/photos/dump/036.jpg',
+  './assets/photos/dump/042.jpg',
+  './assets/photos/dump/045.jpg',
+  './assets/photos/dump/047.jpg',
+  './assets/photos/dump/048.jpg',
+  './assets/photos/dump/049.jpg',
+  './assets/photos/dump/054.jpg',
+  './assets/photos/dump/055.jpg',
+  './assets/photos/dump/065.jpg',
+  './assets/photos/dump/068.jpg',
+  './assets/photos/dump/074.jpg',
+  './assets/photos/dump/085.jpg',
+  './assets/photos/dump/087.jpg',
+  './assets/photos/dump/088.jpg',
+  './assets/photos/dump/095.jpg',
+  './assets/photos/dump/096.jpg',
+  './assets/photos/dump/098.jpg',
+  './assets/photos/dump/103.jpg',
+  './assets/photos/dump/119.jpg',
+  './assets/photos/dump/121.jpg',
+  './assets/photos/dump/123.jpg',
+  './assets/photos/dump/125.jpg',
+  './assets/photos/dump/134.jpg',
+  './assets/photos/dump/135.jpg',
+  './assets/photos/dump/138.jpg',
+  './assets/photos/dump/139.jpg',
+  './assets/photos/dump/143.jpg',
+  './assets/photos/dump/148.jpg',
+  './assets/photos/dump/170.jpg',
+  './assets/photos/dump/171.jpg',
+  './assets/photos/dump/181.jpg',
+  './assets/photos/dump/184.jpg',
+  './assets/photos/dump/197.jpg',
+  './assets/photos/dump/205.jpg',
+  './assets/photos/dump/208.jpg',
+  './assets/photos/dump/214.jpg',
+  './assets/photos/dump/215.jpg',
+  './assets/photos/dump/222.jpg',
+  './assets/photos/dump/237.jpg',
 ];
 
 export async function loadScriptGlobal<T>(src: string, globalKey: string): Promise<T | null> {
