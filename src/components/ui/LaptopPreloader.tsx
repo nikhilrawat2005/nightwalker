@@ -119,7 +119,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
     }
   }, [lines, typingCmd]);
 
-  // Main ~22s git sequence + concurrent asset & 3D chunk preloading
+  // Main ~8s git sequence + concurrent asset & 3D chunk preloading
   useEffect(() => {
     let cancelled = false;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -132,7 +132,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
 
     const wait = (ms: number) =>
       new Promise<void>((resolve) => {
-        const id = window.setTimeout(resolve, Math.round(ms * 0.48));
+        const id = window.setTimeout(resolve, Math.round(ms * 0.37));
         if (cancelled) window.clearTimeout(id);
       });
 
@@ -168,7 +168,10 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
             })
         ),
       ];
-      await Promise.race([Promise.all(tasks), wait(10000)]);
+      await Promise.race([
+        Promise.all(tasks),
+        new Promise<void>((resolve) => window.setTimeout(resolve, 7500)),
+      ]);
     })();
 
     const runSequence = async () => {
@@ -263,7 +266,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
       role="status"
       initial={{ y: 0 }}
       animate={isPullingUp ? { y: '-100%' } : { y: 0 }}
-      transition={{ duration: 0.95, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
       onAnimationComplete={() => {
         if (isPullingUp) onComplete();
       }}
