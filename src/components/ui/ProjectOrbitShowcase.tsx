@@ -59,61 +59,66 @@ export function ProjectOrbitShowcase() {
             });
           }
 
-          // Distribute cards around a single 2π ring with tight, even gaps and zero wrap-overlap
-          const staggerStep = 0.67 / (count + 0.67 * Math.max(1, count - 1));
-          const cardSpan = 1 - staggerStep * Math.max(1, count - 1);
-
           cardsRef.current.forEach((el, idx) => {
             if (!el) return;
-            const startAt = idx * staggerStep;
-            const t = gsap.utils.clamp(0, 1, (p - startAt) / cardSpan);
 
-            if (t <= 0.004 || t >= 0.996) {
-              const ex = t < 0.5 ? edgeX : -edgeX;
-              gsap.set(el, { opacity: 0, x: ex, y: ex * diagSlope });
-              return;
-            }
+            // Every card owns an exact 36° slot on the ring so all 10 stay evenly spaced
+            const slotAngle = (idx / count) * Math.PI * 2;
+            const ringX = Math.cos(slotAngle) * radiusX;
+            const ringY = Math.sin(slotAngle) * radiusY + ringX * diagSlope;
 
             let x = 0;
             let y = 0;
-            let scale = 0.86;
+            let scale = 0.84;
             let rotateY = 0;
-            let rotateZ = -6;
+            let rotateZ = -5;
             let opacity = 1;
             let zIndex = 10;
 
-            if (t < 0.16) {
-              // Phase 1: Diagonal train entry from bottom-right -> (radiusX, radiusX * diagSlope)
-              const k = t / 0.16;
+            if (p < 0.18) {
+              // Phase 1: All 10 cards ripple smoothly from bottom-right into their exact circle slots
+              const microDelay = (idx / count) * 0.06;
+              const k = gsap.utils.clamp(0, 1, (p - microDelay) / (0.18 - microDelay));
               const smoothK = k * k * (3 - 2 * k);
-              x = gsap.utils.interpolate(edgeX, radiusX, smoothK);
-              y = x * diagSlope;
-              scale = gsap.utils.interpolate(0.74, 0.88, smoothK);
-              rotateY = gsap.utils.interpolate(-22, -10, smoothK);
-              rotateZ = -6;
-              opacity = gsap.utils.clamp(0, 1, k * 2.5);
-              zIndex = 15;
-            } else if (t <= 0.84) {
-              // Phase 2: 1 full circle (2π) around the center sentence so cards never overlap each other
-              const k = (t - 0.16) / 0.68; // 0 -> 1
-              const angle = k * Math.PI * 2; // 0 -> 2π (cleanly spaced ring)
+              const startX = edgeX + idx * 45;
+              const startY = startX * diagSlope;
+              x = gsap.utils.interpolate(startX, ringX, smoothK);
+              y = gsap.utils.interpolate(startY, ringY, smoothK);
+              const depth = Math.sin(slotAngle);
+              scale = gsap.utils.interpolate(0.7, 0.84 + depth * 0.1, smoothK);
+              rotateY = gsap.utils.interpolate(-22, -depth * 16, smoothK);
+              rotateZ = -5 + Math.cos(slotAngle) * 3.5 * smoothK;
+              opacity = gsap.utils.clamp(0, 1, k * 2.2);
+              zIndex = Math.round(20 + depth * 12);
+            } else if (p <= 0.82) {
+              // Phase 2: All 10 cards stay visible together and complete 1.5 circles (3π)
+              const k = (p - 0.18) / 0.64; // 0 -> 1
+              const angle = slotAngle + k * Math.PI * 3; // +3π (1.5 full circles)
               x = Math.cos(angle) * radiusX;
               y = Math.sin(angle) * radiusY + x * diagSlope;
               const depth = Math.sin(angle);
               scale = 0.84 + depth * 0.1;
-              rotateY = -Math.sin(angle) * 16;
+              rotateY = -depth * 16;
               rotateZ = -5 + Math.cos(angle) * 3.5;
+              opacity = 1;
               zIndex = Math.round(20 + depth * 12);
             } else {
-              // Phase 3: Diagonal train exit from (-radiusX, -radiusX * diagSlope) -> top-left
-              const k = (t - 0.84) / 0.16;
+              // Phase 3: After 1.5 circles, all 10 cards exit together toward top-left
+              const endAngle = slotAngle + Math.PI * 3;
+              const endX = Math.cos(endAngle) * radiusX;
+              const endY = Math.sin(endAngle) * radiusY + endX * diagSlope;
+              const microDelay = (idx / count) * 0.05;
+              const k = gsap.utils.clamp(0, 1, (p - 0.82 - microDelay) / (0.18 - microDelay));
               const smoothK = k * k * (3 - 2 * k);
-              x = gsap.utils.interpolate(-radiusX, -edgeX, smoothK);
-              y = x * diagSlope;
-              scale = gsap.utils.interpolate(0.88, 0.72, smoothK);
-              rotateY = gsap.utils.interpolate(10, 24, smoothK);
-              rotateZ = -6;
-              opacity = gsap.utils.clamp(0, 1, (1 - k) * 2.5);
+              const exitX = -edgeX - idx * 45;
+              const exitY = exitX * diagSlope;
+              x = gsap.utils.interpolate(endX, exitX, smoothK);
+              y = gsap.utils.interpolate(endY, exitY, smoothK);
+              const depth = Math.sin(endAngle);
+              scale = gsap.utils.interpolate(0.84 + depth * 0.1, 0.7, smoothK);
+              rotateY = gsap.utils.interpolate(-depth * 16, 24, smoothK);
+              rotateZ = -5;
+              opacity = gsap.utils.clamp(0, 1, (1 - k) * 2.2);
               zIndex = 15;
             }
 
