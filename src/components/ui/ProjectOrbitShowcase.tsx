@@ -44,10 +44,10 @@ export function ProjectOrbitShowcase() {
           const p = self.progress; // 0 -> 1
           const vw = window.innerWidth;
           const vh = window.innerHeight;
-          const radiusX = Math.min(vw * 0.33, 390);
-          const radiusY = Math.min(vh * 0.25, 185);
+          const radiusX = Math.min(vw * 0.35, 415);
+          const radiusY = Math.min(vh * 0.27, 205);
           const edgeX = vw * 0.66;
-          const diagSlope = 0.24; // positive x -> lower (bottom-right), negative x -> higher (top-left)
+          const diagSlope = 0.22; // positive x -> lower (bottom-right), negative x -> higher (top-left)
 
           // Center line appears as cards enter the orbit and remains visible
           if (centerLineRef.current) {
@@ -59,7 +59,7 @@ export function ProjectOrbitShowcase() {
             });
           }
 
-          const staggerStep = 0.044;
+          const staggerStep = Math.min(0.058, 0.52 / Math.max(1, count - 1));
           const cardSpan = 1 - staggerStep * Math.max(1, count - 1);
 
           cardsRef.current.forEach((el, idx) => {
@@ -93,15 +93,15 @@ export function ProjectOrbitShowcase() {
               opacity = gsap.utils.clamp(0, 1, k * 2.5);
               zIndex = 15;
             } else if (t <= 0.84) {
-              // Phase 2: 1.5 circles (3π) around the center sentence on a diagonal plane
+              // Phase 2: 1 full circle (2π) around the center sentence so cards never overlap each other
               const k = (t - 0.16) / 0.68; // 0 -> 1
-              const angle = k * Math.PI * 3; // 0 -> 3π (starts right, ends left)
+              const angle = k * Math.PI * 2; // 0 -> 2π (cleanly spaced ring)
               x = Math.cos(angle) * radiusX;
               y = Math.sin(angle) * radiusY + x * diagSlope;
               const depth = Math.sin(angle);
-              scale = 0.88 + depth * 0.12;
-              rotateY = -Math.sin(angle) * 18;
-              rotateZ = -6 + Math.cos(angle) * 4;
+              scale = 0.84 + depth * 0.1;
+              rotateY = -Math.sin(angle) * 16;
+              rotateZ = -5 + Math.cos(angle) * 3.5;
               zIndex = Math.round(20 + depth * 12);
             } else {
               // Phase 3: Diagonal train exit from (-radiusX, -radiusX * diagSlope) -> top-left
@@ -170,7 +170,7 @@ export function ProjectOrbitShowcase() {
           ref={(el) => {
             cardsRef.current[idx] = el;
           }}
-          className="absolute w-[150px] sm:w-[195px] aspect-[16/10] rounded-xl overflow-hidden border border-[#E8521A]/55 bg-[#0C0B09] will-change-transform"
+          className="absolute w-[118px] sm:w-[152px] md:w-[162px] aspect-[16/10] rounded-xl overflow-hidden border border-[#E8521A]/55 bg-[#0C0B09] will-change-transform"
           style={{
             boxShadow:
               '0 0 18px rgba(232, 82, 26, 0.32), 0 0 7px rgba(232, 82, 26, 0.14)',
