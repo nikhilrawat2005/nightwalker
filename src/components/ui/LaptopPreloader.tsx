@@ -132,7 +132,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
 
     const wait = (ms: number) =>
       new Promise<void>((resolve) => {
-        const id = window.setTimeout(resolve, Math.round(ms * 0.8));
+        const id = window.setTimeout(resolve, Math.round(ms * 0.48));
         if (cancelled) window.clearTimeout(id);
       });
 
