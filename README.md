@@ -1,32 +1,72 @@
-# Nikhil Rawat // 3D Systems, Ventures & Photography Portfolio
+# Nikhil Rawat — Portfolio
 
-An editorial dark-and-cream 3D interactive portfolio built with **React 19 + TypeScript + Vite 6 + Tailwind CSS v4 + Three.js (`@react-three/fiber` & `@react-three/drei`) + GSAP ScrollTrigger + Lenis Smooth Scroll**.
+> AI Systems Engineer, Freelance Product Builder & Street/Mountain Photographer.
+
+An editorial dark-and-cream interactive portfolio built with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, **Three.js (`@react-three/fiber` & `@react-three/drei`)**, **Motion**, **GSAP ScrollTrigger**, and **Lenis Smooth Scroll**.
 
 ---
 
-## Architecture & Chapters
+## Architecture & Flow
 
 ```mermaid
 flowchart TB
-    STAGE["CinemaStage3D (Persistent WebGL Backdrop)\nScroll-reactive Three.js wireframe mountain ridges + metallic monoliths + orbital rings"]
-    HERO["00 // PrologueHero\nStacked Syne display typography + Himalayan Peak interactive 3D arch portrait + 8-artifact Orbit Stage"]
-    ABOUT["01 // AboutChapter\nAsymmetric curved arch studio portrait + editorial serif-sans manifesto"]
-    WORK["02 // WorkChapter\nScroll-drawn vermilion SVG spline + alternating showcases:\nBoB AI OS · Find Me · Bloom · Pookie Wishes · Yagya Foods · The Falcon Tour · Abracore Global\n+ Interactive BobTelemetryStage UI"]
-    SKILLS["03 // SkillsChapter\nExpandable engineering capability accordion & ABESEC CSE profile"]
-    LENS["04-05 // LensChapter\nInverted cream certification ledger + Interactive 3D Spatial Photo Exhibition + Hyperframes Film Reel"]
-    CONTACT["06 // ContactFooterChapter\nRising cream circular dome canvas + Print-ready ATS Resume Spec modal"]
+    PRE["LaptopPreloader\nStarfield + Curved Unibody Laptop + #EDEADF Keystrokes\nSimulated git add/commit/push while preloading 3D & WebP assets"]
+    STAGE["CinemaStage3D (Persistent WebGL Backdrop)\nScroll-reactive Three.js wireframe terrain & orbital artifacts"]
+    HERO["00 // PrologueHero\nScroll-split display typography + smoky editorial reveal"]
+    ABOUT["01 // AboutChapter\nEngineering manifesto & studio profile"]
+    WORK["02 // WorkChapter\nScroll-drawn vermilion SVG spline + Flagship Systems & Freelance Productions"]
+    SKILLS["03 // SkillsChapter\nExpandable capability matrix + cursor-tracking GitHubOctocatStage"]
+    LENS["04 // LensChapter\nHonors & certifications ledger + 46-photo organic pinboard & archive"]
+    CONTACT["05 // ContactFooterChapter\nInteractive 3D flip portrait card + Himalayan horizon aurora footer"]
 
-    STAGE -.-> HERO --> ABOUT --> WORK --> SKILLS --> LENS --> CONTACT
+    PRE -->|Upward Curtain Pull| HERO --> ABOUT --> WORK --> SKILLS --> LENS --> CONTACT
+    STAGE -.-> HERO
 ```
 
 ---
 
-## Highlights
+## Key Features
 
-- **Interactive Three.js 3D Stages:** Above-the-fold draggable 8-artifact 3D ring (`HeroCanvas3D.tsx`), curved 3D museum exhibition (`PhotoCarousel3D.tsx`), cursor-tracked 3D card tilt (`PerspectiveCard3D.tsx`), and scroll-driven 3D terrain backdrop (`CinemaStage3D.tsx`), all capped at `dpr={[1, 1.5]}` with `WebGLErrorBoundary`, `IntersectionObserver` idle pausing, and `prefers-reduced-motion` fallbacks.
-- **Kinetic Scroll Choreography:** Lenis (`autoRaf: false`) synchronized to `gsap.ticker`, powering the scroll-drawn SVG spline in `WorkChapter.tsx` and horizontal desktop Light Table strip in `LensChapter.tsx`.
-- **Authentic Media Showcase:** Embedded live captures and `.mp4` reels across **BoB**, **Find Me**, **Bloom**, **Pookie Wishes**, **Yagya Foods**, **The Falcon Tour**, and **Abracore Global Pvt. Ltd.**
-- **Print-Ready ATS Resume Spec:** Instant 1-page printable resume modal (`ResumeSpecModal.tsx`).
+- **Curved Laptop Git-Deploy Preloader (`LaptopPreloader.tsx`):**
+  - Full-screen `#0C0B09` canvas with a twinkling `#EDEADF` starfield behind a curved unibody laptop.
+  - Light `#EDEADF` QWERTY keyboard deck with live `#E8521A` key illumination and press depression synced to typed `git add`, `git commit`, and `git push` commands.
+  - Concurrently preloads `CinemaStage3D`, web fonts, and critical `.webp` media before pulling upward to reveal `PrologueHero`.
+- **Cursor-Tracking GitHub Stage (`GitHubOctocatStage.tsx`):**
+  - Interactive Octocat card with spring-interpolated eye tracking, head/ear parallax, natural blinking, and live `TRACK // LOCKED` telemetry.
+- **Persistent 3D Stage & Kinetic Scroll (`CinemaStage3D.tsx`, `SmoothScroll.tsx`):**
+  - Lenis (`autoRaf: false`) synchronized to `gsap.ticker` for scroll-linked 3D camera/terrain motion, `PrologueHero` split typography, and `WorkChapter` SVG spline drawing.
+- **WebP Asset Pipeline (`public/assets/`, `tools/optimize_images.py`):**
+  - All raster photography and project media are optimized to `.webp` (`191.27 MB` → `9.47 MB` across 79 converted images; `16.5 MB` total `dist/assets/`).
+
+---
+
+## Featured Work & Ventures
+
+| Category | Projects |
+| --- | --- |
+| **Flagship AI Systems** | **BoB (Bob & Builder)** · **Find Me** (ArcFace 512-D + FAISS) · **Bloom** |
+| **Digital Venture** | **Pookie Wishes** |
+| **Freelance Productions** | **Yagya Foods** · **The Falcon Tour** · **Abracore Global Pvt. Ltd.** |
+
+---
+
+## Project Structure
+
+```text
+├── public/
+│   ├── assets/          # Optimized .webp photos, project media & PDF certificates
+│   ├── js/photos.js     # Photography archive metadata
+│   └── photos.html      # Dedicated street & mountain gallery page
+├── src/
+│   ├── components/
+│   │   ├── chapters/    # PrologueHero, AboutChapter, WorkChapter, SkillsChapter, LensChapter, ContactFooterChapter
+│   │   ├── three/       # CinemaStage3D, WebGLErrorBoundary
+│   │   └── ui/          # LaptopPreloader, GitHubOctocatStage, PerspectiveCard3D, ProjectOrbitShowcase, EditorialCursor
+│   ├── data/            # portfolio.ts (projects, skills, honors, pinboard photos)
+│   └── App.tsx
+└── tools/
+    └── optimize_images.py
+```
 
 ---
 
@@ -34,6 +74,7 @@ flowchart TB
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # tsc -b && vite build -> dist/
+npm run dev      # Start Vite dev server
+npm run build    # Type-check (tsc -b) + production bundle -> dist/
+npm run preview  # Preview production build locally
 ```
