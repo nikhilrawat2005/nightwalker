@@ -148,7 +148,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
       setActiveKey('ENTER');
       await wait(190);
       setActiveKey(null);
-      pushLine(`nikhil@nightwalker:~/portfolio$ ${cmd}`, 'cmd');
+      pushLine(`nikhil@dev:~/nikhil-portfolio$ ${cmd}`, 'cmd');
       setTypingCmd('');
       await wait(260);
     };
@@ -173,8 +173,8 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
 
     const runSequence = async () => {
       if (reduced) {
-        pushLine('nikhil@nightwalker:~/portfolio$ git push origin main', 'cmd');
-        pushLine('✓ Nightwalker ready.', 'success');
+        pushLine('nikhil@dev:~/nikhil-portfolio$ git push origin main', 'cmd');
+        pushLine('✓ Portfolio ready.', 'success');
         setProgress(100);
         await assetsReadyPromise;
         await wait(450);
@@ -183,33 +183,32 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
       }
 
       // 0.0s - 1.5s: Boot prompt
-      pushLine('Nightwalker OS v2.0 — initializing workspace...', 'muted');
+      pushLine('Nikhil Rawat — Portfolio Runtime v2.0', 'muted');
       setProgress(6);
       await wait(950);
-      pushLine('branch: main  |  remote: origin/main', 'muted');
+      pushLine('workspace: ~/nikhil-portfolio  |  branch: main', 'muted');
       await wait(650);
 
       // 1.6s - 4.0s: git add .
       await typeCommand('git add .', 95);
       setProgress(18);
-      pushLine('staged: 94 optimized .webp assets, 6 cinema chapters, 3D stage', 'muted');
+      pushLine('staged: AI systems, freelance productions & street photography', 'muted');
       await wait(700);
 
       // 4.7s - 10.6s: git commit
       await typeCommand(
-        'git commit -m "chore: ship nightwalker — AI systems, motion & street lens"',
+        'git commit -m "feat: ship AI platforms, client products & 3D portfolio"',
         68
       );
       setProgress(42);
 
       const commitStream: Array<{ text: string; tone: TerminalLine['tone']; delay: number }> = [
-        { text: '[main 8f4a21c] chore: ship nightwalker — AI systems, motion & street lens', tone: 'accent', delay: 420 },
-        { text: ' 94 files changed, 4820 insertions(+), 142 deletions(-)', tone: 'muted', delay: 380 },
-        { text: ' create mode 100644 src/components/three/CinemaStage3D.tsx', tone: 'muted', delay: 340 },
-        { text: ' create mode 100644 src/components/chapters/PrologueHero.tsx', tone: 'muted', delay: 340 },
-        { text: ' create mode 100644 src/components/chapters/WorkChapter.tsx', tone: 'muted', delay: 320 },
-        { text: ' create mode 100644 src/components/chapters/LensChapter.tsx', tone: 'muted', delay: 320 },
-        { text: ' compress assets/photos/*.webp (194MB -> fast webp stream)', tone: 'muted', delay: 440 },
+        { text: '[main 8f4a21c] feat: ship AI platforms, client products & 3D portfolio', tone: 'accent', delay: 420 },
+        { text: ' + flagship/   BoB AI OS · Find Me (ArcFace) · Bloom', tone: 'muted', delay: 380 },
+        { text: ' + freelance/  Yagya Foods · The Falcon Tour · Abracore Global', tone: 'muted', delay: 380 },
+        { text: ' + ventures/   Pookie Wishes · Street Photography Archive', tone: 'muted', delay: 360 },
+        { text: ' + engine/     React 19 · Three.js Cinema Stage · GSAP Motion', tone: 'muted', delay: 360 },
+        { text: ' + media/      79 frames optimized to fast WebP stream', tone: 'muted', delay: 420 },
       ];
 
       for (const item of commitStream) {
@@ -226,16 +225,13 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
       setProgress(70);
 
       const pushStream: Array<{ text: string; tone: TerminalLine['tone']; delay: number; pct: number }> = [
-        { text: 'Enumerating objects: 148, done.', tone: 'muted', delay: 480, pct: 74 },
-        { text: 'Counting objects: 100% (148/148), done.', tone: 'muted', delay: 440, pct: 78 },
-        { text: 'Delta compression using up to 8 threads', tone: 'muted', delay: 440, pct: 82 },
-        { text: 'Compressing objects: 100% (94/94), done.', tone: 'muted', delay: 500, pct: 86 },
-        { text: 'Writing objects: 100% (148/148), 8.42 MiB | 14.20 MiB/s, done.', tone: 'muted', delay: 620, pct: 90 },
-        { text: 'Total 148 (delta 38), reused 112 (delta 24), pack-reused 0', tone: 'muted', delay: 440, pct: 93 },
-        { text: 'remote: Resolving deltas: 100% (38/38), done.', tone: 'muted', delay: 480, pct: 95 },
-        { text: 'remote: Hydrating 3D stage & WebP gallery... [████████████] 100%', tone: 'accent', delay: 520, pct: 98 },
-        { text: 'To github.com:nikhilrawat2005/nightwalker.git', tone: 'muted', delay: 420, pct: 99 },
-        { text: '   3a9c10e..8f4a21c  main -> main', tone: 'accent', delay: 460, pct: 100 },
+        { text: 'Enumerating & compressing production modules... done.', tone: 'muted', delay: 480, pct: 75 },
+        { text: '✓ BoB AI OS & Find Me Vision Pipeline        [verified]', tone: 'muted', delay: 460, pct: 80 },
+        { text: '✓ Yagya Foods · Falcon Tour · Abracore       [verified]', tone: 'muted', delay: 460, pct: 85 },
+        { text: '✓ Pookie Wishes & Photography Archive        [verified]', tone: 'muted', delay: 460, pct: 90 },
+        { text: 'Hydrating 3D Cinema Stage & WebP gallery...  [████████████] 100%', tone: 'accent', delay: 560, pct: 95 },
+        { text: 'To github.com:nikhilrawat2005/nikhil-portfolio.git', tone: 'muted', delay: 420, pct: 98 },
+        { text: '   main -> main  (production live)', tone: 'accent', delay: 460, pct: 100 },
       ];
 
       for (const item of pushStream) {
@@ -246,7 +242,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
       }
 
       await assetsReadyPromise;
-      pushLine('✓ Deployed to production. Opening Nightwalker...', 'success');
+      pushLine('✓ Ready. Welcome to Nikhil Rawat — Portfolio.', 'success');
       await wait(700);
 
       if (!cancelled) {
@@ -263,7 +259,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
 
   return (
     <motion.div
-      aria-label="Loading Nightwalker Portfolio"
+      aria-label="Loading Nikhil Rawat Portfolio"
       role="status"
       initial={{ y: 0 }}
       animate={isPullingUp ? { y: '-100%' } : { y: 0 }}
@@ -325,7 +321,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
                 <span className="w-2.5 h-2.5 rounded-full bg-[#4A4840]/80" />
               </div>
               <span className="font-mono-tech text-[10px] sm:text-[11px] text-[#9A9182] tracking-wider">
-                nightwalker — zsh — git deploy
+                nikhil-portfolio — zsh — deploy
               </span>
               <span className="font-mono-tech text-[10px] text-[#E8521A]">
                 {progress}%
@@ -357,7 +353,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
 
                 {/* Active typing prompt */}
                 <div className="text-[#EDEADF] flex items-center flex-wrap">
-                  <span className="text-[#E8521A] mr-2">nikhil@nightwalker:~/portfolio$</span>
+                  <span className="text-[#E8521A] mr-2">nikhil@dev:~/nikhil-portfolio$</span>
                   <span>{typingCmd}</span>
                   <span className="inline-block w-[7px] h-[14px] ml-0.5 bg-[#EDEADF] animate-pulse" />
                 </div>
@@ -435,7 +431,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
       {/* Subtle Bottom Progress Strip */}
       <div className="relative z-10 mt-4 flex items-center gap-3 font-mono-tech text-[11px] text-[#9A9182] tracking-widest uppercase">
         <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E8521A] animate-pulse" />
-        <span>Deploying Portfolio Experience</span>
+        <span>Loading Nikhil Rawat Portfolio</span>
         <span className="text-[#EDEADF]">{progress}%</span>
       </div>
     </motion.div>
