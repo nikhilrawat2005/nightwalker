@@ -75,24 +75,24 @@ export function ProjectOrbitShowcase() {
             let opacity = 1;
             let zIndex = 10;
 
-            if (p < 0.18) {
-              // Phase 1: All 10 cards ripple smoothly from bottom-right into their exact circle slots
-              const microDelay = (idx / count) * 0.06;
-              const k = gsap.utils.clamp(0, 1, (p - microDelay) / (0.18 - microDelay));
+            if (p < 0.24) {
+              // Phase 1: Train entry one-by-one from bottom-right -> ring slot
+              const startAt = idx * 0.018;
+              const k = gsap.utils.clamp(0, 1, (p - startAt) / 0.078);
               const smoothK = k * k * (3 - 2 * k);
-              const startX = edgeX + idx * 45;
-              const startY = startX * diagSlope;
-              x = gsap.utils.interpolate(startX, ringX, smoothK);
-              y = gsap.utils.interpolate(startY, ringY, smoothK);
+              const entryX = edgeX;
+              const entryY = entryX * diagSlope;
+              x = gsap.utils.interpolate(entryX, ringX, smoothK);
+              y = gsap.utils.interpolate(entryY, ringY, smoothK);
               const depth = Math.sin(slotAngle);
               scale = gsap.utils.interpolate(0.7, 0.84 + depth * 0.1, smoothK);
-              rotateY = gsap.utils.interpolate(-22, -depth * 16, smoothK);
+              rotateY = gsap.utils.interpolate(-24, -depth * 16, smoothK);
               rotateZ = -5 + Math.cos(slotAngle) * 3.5 * smoothK;
-              opacity = gsap.utils.clamp(0, 1, k * 2.2);
+              opacity = k <= 0.01 ? 0 : gsap.utils.clamp(0, 1, k * 2.5);
               zIndex = Math.round(20 + depth * 12);
-            } else if (p <= 0.82) {
+            } else if (p <= 0.76) {
               // Phase 2: All 10 cards stay visible together and complete 1.5 circles (3π)
-              const k = (p - 0.18) / 0.64; // 0 -> 1
+              const k = (p - 0.24) / 0.52; // 0 -> 1
               const angle = slotAngle + k * Math.PI * 3; // +3π (1.5 full circles)
               x = Math.cos(angle) * radiusX;
               y = Math.sin(angle) * radiusY + x * diagSlope;
@@ -103,14 +103,14 @@ export function ProjectOrbitShowcase() {
               opacity = 1;
               zIndex = Math.round(20 + depth * 12);
             } else {
-              // Phase 3: After 1.5 circles, all 10 cards exit together toward top-left
+              // Phase 3: Train exit one-by-one from ring -> top-left
               const endAngle = slotAngle + Math.PI * 3;
               const endX = Math.cos(endAngle) * radiusX;
               const endY = Math.sin(endAngle) * radiusY + endX * diagSlope;
-              const microDelay = (idx / count) * 0.05;
-              const k = gsap.utils.clamp(0, 1, (p - 0.82 - microDelay) / (0.18 - microDelay));
+              const startAt = 0.76 + idx * 0.018;
+              const k = gsap.utils.clamp(0, 1, (p - startAt) / 0.078);
               const smoothK = k * k * (3 - 2 * k);
-              const exitX = -edgeX - idx * 45;
+              const exitX = -edgeX;
               const exitY = exitX * diagSlope;
               x = gsap.utils.interpolate(endX, exitX, smoothK);
               y = gsap.utils.interpolate(endY, exitY, smoothK);
@@ -118,7 +118,7 @@ export function ProjectOrbitShowcase() {
               scale = gsap.utils.interpolate(0.84 + depth * 0.1, 0.7, smoothK);
               rotateY = gsap.utils.interpolate(-depth * 16, 24, smoothK);
               rotateZ = -5;
-              opacity = gsap.utils.clamp(0, 1, (1 - k) * 2.2);
+              opacity = k >= 0.99 ? 0 : gsap.utils.clamp(0, 1, (1 - k) * 2.5);
               zIndex = 15;
             }
 
