@@ -387,6 +387,16 @@ export const SHOWCASE_ARTIFACTS_3D: ShowcaseArtifact3D[] = [
     accent: '#E8521A',
     targetSection: 'act-work',
   },
+  {
+    id: 'aether',
+    label: 'Aether',
+    category: '03 // AUTONOMOUS AI',
+    title: 'Aether Curation Engine',
+    subtitle: '14 Ingestion Sources · Autonomous AI & Tech Synthesis',
+    texture: './assets/media/aether.webp',
+    accent: '#E8521A',
+    targetSection: 'act-work',
+  },
 ];
 
 export const CREDENTIALS: CredentialItem[] = [
