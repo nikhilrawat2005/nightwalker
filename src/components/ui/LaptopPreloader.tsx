@@ -267,7 +267,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
       onAnimationComplete={() => {
         if (isPullingUp) onComplete();
       }}
-      className="fixed inset-0 z-[100] bg-[#0C0B09] flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 select-none"
+      className="fixed inset-0 z-[100] bg-[#0C0B09] flex flex-col items-center justify-center overflow-hidden overscroll-none touch-none px-4 sm:px-6 select-none"
     >
       {/* White/cream little twinkling stars behind the laptop */}
       <canvas

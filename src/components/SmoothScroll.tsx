@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,9 +8,12 @@ gsap.registerPlugin(ScrollTrigger);
 interface SmoothScrollProps {
   children: ReactNode;
   scrollProgressRef: React.MutableRefObject<number>;
+  enabled?: boolean;
 }
 
-export function SmoothScroll({ children, scrollProgressRef }: SmoothScrollProps) {
+export function SmoothScroll({ children, scrollProgressRef, enabled = true }: SmoothScrollProps) {
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
@@ -42,14 +45,34 @@ export function SmoothScroll({ children, scrollProgressRef }: SmoothScrollProps)
 
     const win = window as unknown as { __lenis?: Lenis };
     win.__lenis = lenis;
+    lenisRef.current = lenis;
+    if (!enabled) {
+      lenis.stop();
+    }
 
     return () => {
       gsap.ticker.remove(tick);
       lenis.off('scroll', onLenisScroll);
       lenis.destroy();
+      lenisRef.current = null;
       delete win.__lenis;
     };
   }, [scrollProgressRef]);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    if (!enabled) {
+      window.scrollTo(0, 0);
+      html.style.overflow = 'hidden';
+      body.style.overflow = 'hidden';
+      lenisRef.current?.stop();
+    } else {
+      html.style.overflow = '';
+      body.style.overflow = '';
+      lenisRef.current?.start();
+    }
+  }, [enabled]);
 
   return <>{children}</>;
 }

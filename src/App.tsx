@@ -53,7 +53,7 @@ export function App() {
   }, []);
 
   return (
-    <SmoothScroll scrollProgressRef={scrollProgressRef}>
+    <SmoothScroll scrollProgressRef={scrollProgressRef} enabled={introDone}>
       {!introDone && (
         <LaptopPreloader
           preloadUrls={PRELOAD_ASSETS}
