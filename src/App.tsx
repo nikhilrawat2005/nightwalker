@@ -9,6 +9,7 @@ import { LensChapter } from './components/chapters/LensChapter';
 import { ContactFooterChapter } from './components/chapters/ContactFooterChapter';
 import { EditorialCursor } from './components/ui/EditorialCursor';
 import { LaptopPreloader } from './components/ui/LaptopPreloader';
+import { PINBOARD_PHOTOS } from './data/portfolio';
 
 const CinemaStage3D = lazy(() =>
   import('./components/three/CinemaStage3D').then((m) => ({ default: m.CinemaStage3D }))
@@ -21,8 +22,10 @@ const PRELOAD_ASSETS = [
   './assets/media/findme-live.webp',
   './assets/media/nexora.webp',
   './assets/media/pookiewishes.webp',
+  './assets/media/aether.webp',
   './assets/media/nikhil-footer-bg.webp',
   './assets/media/nikhil-footer-horizon.webp',
+  ...PINBOARD_PHOTOS,
 ];
 
 export function App() {

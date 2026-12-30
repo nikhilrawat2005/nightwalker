@@ -168,7 +168,7 @@ export function LaptopPreloader({ onComplete, preloadUrls = [] }: LaptopPreloade
             })
         ),
       ];
-      await Promise.all(tasks);
+      await Promise.race([Promise.all(tasks), wait(10000)]);
     })();
 
     const runSequence = async () => {
