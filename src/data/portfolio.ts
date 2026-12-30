@@ -466,11 +466,11 @@ export const HONORS_LEDGER: HonorItem[] = [
     href: 'https://lnkd.in/p/gZ3UGGX8',
   },
   {
-    title: 'LinkedIn Highlight',
-    role: 'Achievement Post',
-    detail: 'Verified engineering milestone & recognition shared on LinkedIn.',
-    year: '2026',
-    icon: 'linkedin',
+    title: 'ABES POV Winner',
+    role: 'Photography Competition',
+    detail: 'Won the November edition of the Point of View (POV) Infrastructure Photography Competition by ABES Engineering College & Picturesque Club.',
+    year: '2025',
+    icon: 'trophy',
     href: 'https://lnkd.in/p/gRJEguZw',
   },
 ];
