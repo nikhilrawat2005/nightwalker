@@ -111,7 +111,13 @@ export function ProjectOrbitShowcase() {
             });
           }
 
-          const staggerStep = 0.042;
+          // Keep total angular spread across all cards < 360° (86% of 2π) so no two cards ever overlap on the 3π orbit
+          const phase2Ratio = 0.72;
+          const totalRevs = 1.5; // 3π
+          const stepInPhase2 = 0.86 / (totalRevs * Math.max(1, count - 1));
+          const staggerStep =
+            (stepInPhase2 * phase2Ratio) /
+            (1 + stepInPhase2 * phase2Ratio * Math.max(1, count - 1));
           const cardSpan = 1 - staggerStep * Math.max(1, count - 1);
 
           cardsRef.current.forEach((el, idx) => {
