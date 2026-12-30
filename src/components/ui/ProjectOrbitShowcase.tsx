@@ -44,8 +44,8 @@ export function ProjectOrbitShowcase() {
           const p = self.progress; // 0 -> 1
           const vw = window.innerWidth;
           const vh = window.innerHeight;
-          const radiusX = Math.min(vw * 0.35, 415);
-          const radiusY = Math.min(vh * 0.27, 205);
+          const radiusX = Math.min(vw * 0.34, 385);
+          const radiusY = Math.min(vh * 0.26, 195);
           const edgeX = vw * 0.66;
           const diagSlope = 0.22; // positive x -> lower (bottom-right), negative x -> higher (top-left)
 
@@ -59,7 +59,8 @@ export function ProjectOrbitShowcase() {
             });
           }
 
-          const staggerStep = Math.min(0.058, 0.52 / Math.max(1, count - 1));
+          // Distribute cards around a single 2π ring with tight, even gaps and zero wrap-overlap
+          const staggerStep = 0.67 / (count + 0.67 * Math.max(1, count - 1));
           const cardSpan = 1 - staggerStep * Math.max(1, count - 1);
 
           cardsRef.current.forEach((el, idx) => {
